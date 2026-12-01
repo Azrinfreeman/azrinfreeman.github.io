@@ -113,7 +113,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     highlights: [
       'Every Stripe API call and callback verified in Postman before C# client integration.',
       'Server-side status verification prevents client-side entitlement tampering.',
-      'Packaged into a reusable template so new apps can integrate subscriptions cleanly.',
+      'New apps can reuse the subscription flow from the template.',
     ],
     disclosureNote:
       'Tested working prototype and reusable template, verified in testing but not launched to live end-users.',
@@ -311,7 +311,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Built a fast Flutter booking manager supporting recurring appointments, per-client views, local notifications, and portable JSON export/import.',
     highlights: [
       'Ideal foundation for SME booking apps or Laravel-synced clinic schedules.',
-      'Clean offline-capable architecture ready to extend with REST APIs.',
+      'Works offline and can be extended with REST APIs.',
     ],
     similarEstimateType: 'flutter-app',
   },

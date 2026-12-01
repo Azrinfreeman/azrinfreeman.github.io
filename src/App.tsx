@@ -33,6 +33,10 @@ export function App() {
   const handleToggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
+    }
     setTheme(nextTheme);
     try {
       localStorage.setItem('theme', nextTheme);

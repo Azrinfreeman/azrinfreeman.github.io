@@ -18,17 +18,18 @@
     <meta property="og:image" content="https://azrinfreeman.github.io/media/posters/evergreen.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f3f5f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12191b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f5f5" />
     <script>
+      var stored;
       try {
-        var stored = localStorage.getItem('theme');
-        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) {
-          document.documentElement.classList.add('dark');
-        }
+        stored = localStorage.getItem('theme');
       } catch {
-        // Light from the palette is the default when browser storage is unavailable.
+        // Use the system theme when browser storage is unavailable.
+      }
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#12191b';
       }
     </script>
   </head>

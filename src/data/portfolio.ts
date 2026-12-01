@@ -87,11 +87,11 @@ export const AUDIENCE_PRESETS: AudiencePreset[] = [
 ];
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'mobile', label: 'Mobile (Flutter)' },
+  { id: 'all', label: 'All projects' },
+  { id: 'mobile', label: 'Flutter apps' },
   { id: 'backend', label: 'Backend & Stripe' },
   { id: 'edtech', label: 'EdTech, Unity & AR' },
-  { id: 'tools', label: 'AI Bots, Web & Desktop' },
+  { id: 'tools', label: 'AI bots, web & desktop' },
 ];
 
 interface RawSyncedProject {

@@ -46,7 +46,7 @@ export function BackendPlayground() {
     <section id="playground" className="page-width-narrow page-section" aria-labelledby="playground-title">
       <h2 id="playground-title" className="section-title">Backend playground</h2>
       <p className="supporting-text mt-2 max-w-2xl">
-        Try a simulated API for sign-in, appointments and Stripe Checkout. Requests stay in this tab. Use sample data.
+        Send the sample requests to sign in, book an appointment and try Stripe Checkout. The demo runs in this tab.
       </p>
 
       <ol className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Demo flow progress">
@@ -58,10 +58,7 @@ export function BackendPlayground() {
             aria-current={endpoint === id ? 'step' : undefined}
           >
             <span className="pg-step-dot" aria-hidden="true">{index + 1}</span>
-            {PLAYGROUND_REQUESTS[id].label === 'Laravel sign-in' ? 'Sign in'
-              : PLAYGROUND_REQUESTS[id].label === 'Book an appointment' ? 'Book slot'
-              : PLAYGROUND_REQUESTS[id].label === 'Create a Stripe Checkout session' ? 'Checkout'
-              : 'Webhook'}
+            {PLAYGROUND_REQUESTS[id].stepLabel}
           </li>
         ))}
       </ol>
@@ -130,18 +127,26 @@ export function BackendPlayground() {
               </pre>
             </>
           )}
-          <h3 className="divider mt-5 border-t pt-4 font-bold">Webhook events</h3>
+          <h3 id="webhook-events-title" className="divider mt-5 border-t pt-4 font-bold">Webhook events</h3>
           {events.length ? (
-            <ol className="mt-2 text-sm" aria-label="Recorded webhook events">
-              <li className="supporting-text pg-log-row font-semibold" aria-hidden="true">
-                <span>Type</span><span>ID</span><span>Session</span>
-              </li>
-              {events.map((event) => (
-                <li key={event.id} className="pg-log-row font-mono">
-                  <span>{event.type}</span><span>{event.id}</span><span>{event.sessionId}</span>
-                </li>
-              ))}
-            </ol>
+            <table className="pg-log mt-2 w-full table-fixed text-left text-sm" aria-labelledby="webhook-events-title">
+              <thead className="supporting-text">
+                <tr>
+                  <th scope="col" className="w-2/5 font-semibold">Type</th>
+                  <th scope="col" className="font-semibold">ID</th>
+                  <th scope="col" className="font-semibold">Session</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono">
+                {events.map((event) => (
+                  <tr key={event.id}>
+                    <td>{event.type}</td>
+                    <td>{event.id}</td>
+                    <td>{event.sessionId}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ) : (
             <p className="supporting-text mt-2 text-sm">No events recorded.</p>
           )}

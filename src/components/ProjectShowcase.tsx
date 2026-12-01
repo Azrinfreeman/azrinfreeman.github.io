@@ -88,7 +88,7 @@ export function ProjectShowcase({
             const count = category.id === 'all'
               ? PROJECTS.length
               : PROJECTS.filter((project) => project.category === category.id).length;
-            return { id: category.id, label: `${category.label} ${count}` };
+            return { id: category.id, label: `${category.label} (${count})` };
           })}
           activeId={activeCategory}
           onSelect={onSelectCategory}

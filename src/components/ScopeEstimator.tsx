@@ -179,12 +179,15 @@ export function ScopeEstimator({
             <button
               type="button"
               aria-expanded={briefOpen}
+              aria-controls="estimate-brief"
               onClick={() => setBriefOpen((open) => !open)}
               className="flex min-h-11 w-full items-center justify-between py-3 text-sm font-semibold"
             >
               Preview your brief
             </button>
             <div
+              id="estimate-brief"
+              inert={!briefOpen}
               className="grid overflow-hidden"
               style={{
                 gridTemplateRows: briefOpen ? '1fr' : '0fr',
