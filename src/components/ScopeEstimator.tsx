@@ -25,6 +25,7 @@ export function ScopeEstimator({
   const [designReadiness, setDesignReadiness] = useState<DesignReadiness>('ready-specs');
   const [customNote, setCustomNote] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
+  const [briefOpen, setBriefOpen] = useState(false);
 
   const option = ESTIMATOR_OPTIONS.find((item) => item.id === selectedType) ?? ESTIMATOR_OPTIONS[0];
   const tierData = option.tiers[tier];
@@ -82,7 +83,7 @@ export function ScopeEstimator({
         </div>
       </div>
 
-      <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
         <div className="min-w-0 space-y-5">
           <div>
             <label htmlFor="estimator-type" className="font-semibold">Project type</label>
@@ -151,7 +152,7 @@ export function ScopeEstimator({
           </div>
         </div>
 
-        <section aria-labelledby="estimate-summary" className="panel min-w-0 p-4 sm:p-6">
+        <section aria-labelledby="estimate-summary" className="panel lg:sticky lg:top-24 min-w-0 p-4 sm:p-6">
           <h3 id="estimate-summary" className="display-title">Project estimate</h3>
           <dl className="mt-4 grid gap-2" aria-live="polite" aria-atomic="true">
             <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
@@ -162,9 +163,9 @@ export function ScopeEstimator({
               <dt className="supporting-text">Timeline</dt>
               <dd className="font-semibold">{tierData.timeline}</dd>
             </div>
-            <div className="divider mt-2 border-t border-dashed pt-3">
+            <div className="divider mt-2 border-t pt-3">
               <dt className="supporting-text text-sm">Estimated range</dt>
-              <dd className="quote-amount mt-1" data-testid="estimator-price">{priceRange}</dd>
+              <dd key={priceRange} className="quote-amount price-settle mt-1" data-testid="estimator-price">{priceRange}</dd>
             </div>
           </dl>
           <p className="supporting-text mt-2 text-sm">I confirm a fixed quote after reviewing your requirements.</p>
@@ -174,10 +175,27 @@ export function ScopeEstimator({
             <p className="supporting-text mt-1 text-sm leading-relaxed">{tierData.deliverableHint}</p>
           </div>
 
-          <details className="divider mt-4 border-t">
-            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Preview your brief</summary>
-            <p className="supporting-text whitespace-pre-wrap [overflow-wrap:anywhere] text-sm leading-relaxed">{briefText}</p>
-          </details>
+          <div className="divider mt-4 border-t">
+            <button
+              type="button"
+              aria-expanded={briefOpen}
+              onClick={() => setBriefOpen((open) => !open)}
+              className="flex min-h-11 w-full items-center justify-between py-3 text-sm font-semibold"
+            >
+              Preview your brief
+            </button>
+            <div
+              className="grid overflow-hidden"
+              style={{
+                gridTemplateRows: briefOpen ? '1fr' : '0fr',
+                transition: 'grid-template-rows 220ms var(--ease-out)',
+              }}
+            >
+              <div className="overflow-hidden">
+                <p className="supporting-text whitespace-pre-wrap pb-3 [overflow-wrap:anywhere] text-sm leading-relaxed">{briefText}</p>
+              </div>
+            </div>
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="button button-primary">Send via WhatsApp</a>
