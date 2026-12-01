@@ -1,22 +1,54 @@
-# Portfolio design
+# Design system
 
-Soft Pastel uses a cream canvas, brown ink and peach-tinted sections. Cream is the default, and the Cocoa switch remembers the visitor's choice. Pastels sit behind the project reel. Project screenshots keep their original colours.
+Decisions from `docs/plans/portfolio-redesign.md`, implemented in `src/index.css`.
 
-| Role | Token | Cream | Cocoa |
+## Colour
+
+Petrol teal on cool paper (light) / slate (dark). Tokens live on `:root` and `.dark`.
+
+| Role | Token | Light | Dark |
 | --- | --- | --- | --- |
-| Page | `--bg-canvas` | `#fff4ec` | `#211713` |
-| Panel | `--bg-surface` | `#fffcf8` | `#31221b` |
-| Tinted or raised surface | `--bg-elevated` | `#fae5d7` | `#3e2b23` |
-| Text | `--text-primary` | `#3a2418` | `#fff0e4` |
-| Supporting text | `--text-secondary` | `#75533e` | `#d4b7a5` |
-| Links and focus | `--accent-text` | `#3a2418` | `#fff0e4` |
-| Primary and selected controls | `--accent-fill` | `#3a2418` | `#ffe2cb` |
-| Text on filled controls | `--accent-on` | `#fff4ec` | `#362118` |
+| Canvas | `--bg-canvas` | `#F3F5F5` | `#12191B` |
+| Surface | `--bg-surface` | `#FFFFFF` | `#1A2326` |
+| Recessed/tint | `--bg-elevated` | `#E7EDED` | `#222D31` |
+| Hairline | `--border-subtle` | `#D2DCDC` | `#2D3B3F` |
+| Control outline | `--border-control` | `#6A7B7C` | `#788E92` |
+| Text | `--text-primary` | `#121A1B` | `#E8F0F0` |
+| Supporting text | `--text-secondary` | `#465557` | `#A2B4B6` |
+| Accent fill | `--accent-fill` | `#0E5A60` | `#5DBEC3` |
+| Accent hover | `--accent-hover` | `#0A474C` | `#7FCDD1` |
+| On accent | `--accent-on` | `#FFFFFF` | `#08191B` |
+| Links / focus | `--accent-text` | `#0B5258` | `#80D0D4` |
 
-Edit the colour roles and shared layouts in [src/index.css](src/index.css). Use Fraunces for display headings and prices, DM Sans for body copy and controls, and monospace for JSON and HTTP examples. Font loading and the initial theme are set in [index.html](index.html). The layout uses 16–32 px gutters, 48–72 px section padding, pill buttons, 14 px fields and 20 px cards. Give text at least 4.5:1 contrast and control outlines at least 3:1 contrast.
+All pairs pass WCAG AA (verified in the plan). The accent marks primary actions, active tabs, links and focus only — roughly 10% of any view.
 
-Lead with playable project media. The tilted hero card has a warm shadow and a dashed divider above the demo links. Cards without a poster start with the project summary. Services use a rate list, the work process uses an ordered list, and the estimator uses a tinted section with a separate quote panel. Keep controls at least 44 px high with a visible keyboard focus indicator.
+Status colours keep a text label so state never relies on hue alone next to the teal.
 
-Keep live demo controls beside the project media. The playground uses one panel with request and response columns that stack on smaller screens. Status colours support the written HTTP codes and explanations.
+## Type
 
-Run `npm run dev` and check the project reel, project details and estimator in both themes. Use `npm run build` for the production check.
+- **Archivo Variable** (`wdth.css`, `font-stretch: 112%`, weight 650) for `h1–h3`, prices and the wordmark. Self-hosted via Fontsource.
+- **IBM Plex Sans Variable** (400–600) for body, labels and controls. `tabular-nums` for RM/USD amounts.
+- **IBM Plex Mono** (400/500) for code surfaces only, 14px or larger.
+
+No Google Fonts requests; only the fonts bundled with the site load.
+
+## Shape
+
+- 6px (`--radius-control`) for controls, inputs and buttons.
+- 10px (`--radius-panel`) for panels, media and dialogs.
+- `999px` only on the theme-switch thumb.
+- No dashed dividers, no tilted elements.
+
+## Motion
+
+```css
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+--dur-fast: 140ms; --dur-base: 220ms; --dur-slow: 520ms;
+```
+
+Motion is feedback: control press (`scale(0.97)`), hover tints, and short fades. No card lift, no scroll-triggered reveals, no tilt or spotlight. `prefers-reduced-motion: reduce` collapses everything to near-instant.
+
+## Theme
+
+`index.html` sets `.dark` from `localStorage.theme` when present, otherwise from `prefers-color-scheme`. First visit follows the OS.

@@ -58,6 +58,8 @@ export function createMockApi() {
   return {
     events: () => Array.from(events.values()),
     signedIn: () => signedIn,
+    hasAppointment: () => appointments.size > 0,
+    hasSession: () => sessions.size > 0,
     send(endpoint: PlaygroundEndpoint, json: string): PlaygroundResponse {
       let payload: unknown;
       try {

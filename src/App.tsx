@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AboutBand } from './components/AboutBand';
 import { BackendPlayground } from './components/BackendPlayground';
 import { ContactFooter } from './components/ContactFooter';
 import { HeroShowreel } from './components/HeroShowreel';
@@ -112,6 +113,8 @@ export function App() {
         </div>
 
         <ProcessAndStack />
+
+        <AboutBand />
       </main>
 
       <ContactFooter />
@@ -120,7 +123,7 @@ export function App() {
         <ProjectModal
           key={selectedProject.id}
           project={selectedProject}
-          onClose={() => setSelectedProject(null)}
+          onClosed={() => setSelectedProject(null)}
           onEstimateSimilar={handleEstimateType}
         />
       )}

@@ -14,7 +14,7 @@ export function ServicesSection({
 }: ServicesSectionProps) {
   return (
     <section id="services" className="divider page-section border-t">
-      <div className="page-width">
+      <div className="page-width-narrow">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <h2 className="section-title">Services and starting rates</h2>
           <div className="flex gap-2" role="group" aria-label="Service rates currency">
@@ -39,7 +39,7 @@ export function ServicesSection({
                   </ul>
                 </div>
 
-                <div>
+                <div className="sm:text-right">
                   <p className="service-rate tabular-nums">{priceLabel}</p>
                   <p className="supporting-text mt-1 text-sm">Typical turnaround: {service.turnaround}</p>
                   <button type="button" onClick={() => onEstimateService(service.estimateType)} className="text-link">

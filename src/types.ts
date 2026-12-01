@@ -54,11 +54,7 @@ export interface ProjectItem {
 export interface AudiencePreset {
   id: AudienceMode;
   label: string;
-  headline: {
-    text: string;
-    emphasis?: string;
-    ending?: string;
-  };
+  headline: string;
   subcopy: string;
   primaryCtaLabel: string;
   primaryCtaAction: 'estimate' | 'edtech' | 'resume';

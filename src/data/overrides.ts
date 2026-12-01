@@ -74,7 +74,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'talentlink-job-portal-demo',
     title: 'TalentLink Job & Talent Portal',
     tagline:
-      'Offline Flutter job and talent management showcase with role-specific flows and responsive dashboards.',
+      'Offline Flutter job and talent management demo with role-specific flows and responsive dashboards.',
     category: 'mobile',
     featuredInReel: true,
     reelLabel: 'TalentLink Flutter',
@@ -85,10 +85,10 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     problem:
       'Clients often want to inspect real Flutter dashboard UX and multi-role navigation before committing to a mobile portal connected to a Laravel backend.',
     solution:
-      'Built a clean, standalone Flutter showcase using fictional data to demonstrate applicant/admin workflows, filterable listings, and responsive mobile layouts.',
+      'Built a standalone Flutter app with fictional data that demonstrates applicant and admin workflows, filterable listings, and responsive layouts.',
     highlights: [
       'Represents the mobile UI architecture used alongside Laravel REST APIs in closed-source client work.',
-      'Includes structured job cards, candidate workflows, and clean state updates.',
+      'Includes structured job cards, candidate workflows, and predictable state updates.',
       'Packaged with a v1.0.0 GitHub release and 40-second product walkthrough.',
     ],
     similarEstimateType: 'flutter-app',
@@ -116,15 +116,14 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Packaged into a reusable template so new apps can integrate subscriptions cleanly.',
     ],
     disclosureNote:
-      'Tested working prototype & reusable template — verified in testing, not launched to live end-users.',
+      'Tested working prototype and reusable template, verified in testing but not launched to live end-users.',
     similarEstimateType: 'api-stripe',
   },
   hopboard: {
     repoName: 'hopboard',
     id: 'hopboard',
-    title: 'Hopboard — Encrypted Wi-Fi Clipboard',
-    tagline:
-      'Cross-platform Flutter utility sharing clipboard text between your devices over local Wi-Fi without cloud accounts.',
+    title: 'Hopboard',
+    tagline: 'Encrypted clipboard between PC and phone over Wi-Fi.',
     category: 'mobile',
     featuredInReel: true,
     reelLabel: 'Hopboard TLS',
@@ -138,7 +137,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     stack: ['Flutter', 'Dart', 'TLS Encryption', 'Local Networking', 'Windows & Android'],
     problem:
-      'Moving links, snippets, or OTPs between a Windows PC and Android phone usually forces cloud logins or third-party servers.',
+      'I wanted to send links and OTP codes between my PC and phone without signing up for a cloud account.',
     solution:
       'Built an offline-ready Flutter desktop and mobile app that pairs devices with a six-digit code and transfers text over encrypted, certificate-pinned LAN sockets.',
     highlights: [
@@ -151,7 +150,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   hzswitcher: {
     repoName: 'HzSwitcher',
     id: 'hzswitcher',
-    title: 'HzSwitcher — Display & Refresh Utility',
+    title: 'HzSwitcher',
     tagline:
       'Windows 10/11 tray app for switching monitor refresh rates and brightness with per-app profiles and automation.',
     category: 'tools',
@@ -162,7 +161,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     videoUrl: '/media/videos/hzswitcher-demo.mp4',
     stack: ['C#', '.NET', 'Windows Forms', 'xUnit', 'Inno Setup'],
     problem:
-      'Laptop and multi-monitor users frequently waste battery running 144Hz+ idle or during video playback, while Windows display settings bury quick switching.',
+      'My laptop was burning battery at 144Hz while I read documents, and Windows buries the refresh-rate switch three menus deep.',
     solution:
       'Created a native Windows tray utility with instant presets, global hotkeys, per-app profiles, automatic idle/video power-saver rules, and a fallback-rate safety net.',
     highlights: [
@@ -209,7 +208,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   mathfuneducation: {
     repoName: 'MathFunEducation',
     id: 'mathfun-education',
-    title: 'FunMath — Unity Lessons & Vuforia AR',
+    title: 'FunMath',
     tagline:
       'Educational mathematics app combining interactive quizzes, minigames, and Vuforia image-target AR activities.',
     category: 'edtech',
@@ -222,7 +221,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     mobileOk: false,
     stack: ['Unity', 'C#', 'Vuforia AR', 'Inno Setup'],
     problem:
-      'Young learners often disengage from static math worksheets and benefit from tactile visual reinforcement.',
+      'Static math worksheets kept losing young learners halfway through, so I wanted lessons that respond to touch and reward progress.',
     solution:
       'Built a Unity mathematics app blending structured lessons, timed minigames, and camera-based Vuforia image-target augmented reality modules.',
     highlights: [
@@ -234,14 +233,14 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   'monitor-remote': {
     repoName: 'Monitor-Remote',
     id: 'monitor-remote',
-    title: 'Monitor Remote — Phone PC Controller',
+    title: 'Monitor Remote',
     tagline:
       'Control a Windows screen, mouse, keyboard, and PC audio from any phone browser over local Wi-Fi.',
     category: 'tools',
     posterUrl: '/media/posters/monitor-remote.webp',
     stack: ['C#', '.NET', 'ASP.NET Core', 'Windows Forms', 'WebSockets', 'JavaScript'],
     problem:
-      'Controlling media playback, presentations, or desktop windows from across the room usually requires installing a dedicated mobile client or cloud remote tool.',
+      'I wanted to control my PC from across the room with the phone already in my hand, without installing a dedicated remote client.',
     solution:
       'Built a Windows tray host running an embedded ASP.NET Core + WebSocket server so any phone browser can pair via a six-digit code and view/control the chosen monitor.',
     highlights: [
@@ -256,7 +255,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   hujan: {
     repoName: 'Hujan',
     id: 'hujan',
-    title: 'Hujan — Self-Hosted Discord AI Companion',
+    title: 'Hujan',
     tagline:
       'Node.js/TypeScript Discord bot with OpenAI chat, ambient voice streaming, local Whisper summaries & Electron tray UI.',
     category: 'tools',
@@ -268,7 +267,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Packaged a discord.js + OpenAI bot inside an Electron Windows tray app with Windows DPAPI-protected credentials, an isolated AI worker process, and an owner-only local dashboard.',
     highlights: [
       'Streams ambient rain/sleep audio into voice channels and generates consent-gated local Whisper summaries.',
-      'Bundles its own Node runtime and stores state cleanly in SQLite.',
+      'Bundles its own Node runtime and stores state in SQLite.',
       'Published Windows release on GitHub.',
     ],
     aiDirectedNote:
@@ -278,7 +277,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   betternotes: {
     repoName: 'BetterNotes',
     id: 'betternotes',
-    title: 'BetterNotes — Offline-First Notes',
+    title: 'BetterNotes',
     tagline:
       'Colorful Flutter sticky notes for Windows, web, and mobile with multi-window support and Supabase RLS sync.',
     category: 'mobile',
@@ -286,9 +285,9 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     posterUrl: '/media/posters/betternotes-icon.webp',
     stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL RLS', 'Unit & Widget Tests'],
     problem:
-      'Sticky-note apps either stay trapped on one desktop or lock your notes behind mandatory cloud subscriptions.',
+      'I kept losing notes when switching between my PC and phone, and I refused to pay a subscription just to keep them.',
     solution:
-      'Developed an offline-first Flutter notes application with rich-text formatting, multi-window desktop windows, local backup/export, and optional Supabase PostgreSQL row-level security sync.',
+      'Developed an offline-first Flutter notes app with rich-text formatting, separate movable note windows on Windows, local backup/export, and optional Supabase PostgreSQL row-level security sync.',
     highlights: [
       'Includes Flutter unit and widget tests plus technical documentation.',
       'Published Windows release alongside a dedicated web docs page.',
@@ -300,14 +299,14 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   appointly: {
     repoName: 'Appointly',
     id: 'appointly',
-    title: 'Appointly — Schedule & Client Manager',
+    title: 'Appointly',
     tagline:
       'Flutter appointment manager with recurring schedules, client records, local reminders, and JSON backup.',
     category: 'mobile',
     visualVariant: 'appointly',
     stack: ['Flutter', 'Dart', 'Local Reminders', 'JSON Backup'],
     problem:
-      'Independent clinics, tutors, and small service businesses need simple recurring scheduling without paying per-seat SaaS subscriptions.',
+      'I kept seeing tutors and small clinics pay monthly SaaS fees for scheduling that a simple offline app could handle.',
     solution:
       'Built a fast Flutter booking manager supporting recurring appointments, per-client views, local notifications, and portable JSON export/import.',
     highlights: [
@@ -319,13 +318,13 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   'graduation-flower-card': {
     repoName: 'graduation-flower-card',
     id: 'graduation-flower-card',
-    title: 'Graduation Flower Card — Interactive Web App',
+    title: 'Graduation Flower Card',
     tagline:
       'Customizable interactive graduation web experience with playful quiz, typewriter letter, audio controls & 8 procedural 3D/2D/SVG flower bouquets.',
     category: 'tools',
     stack: ['JavaScript', 'HTML5 / CSS3', '3D / SVG Animation', 'Web Audio'],
     problem:
-      'Digital greeting cards are often static templates or locked behind ad-heavy platforms that are difficult to personalize and host independently.',
+      'I wanted to send a graduation card that felt personal, not another static template running ads on a rented platform.',
     solution:
       'Built a zero-dependency interactive web application in vanilla HTML, CSS, and JavaScript featuring a playful two-question quiz, confetti reveal, typewriter message, CC0 sound effects, and 8 switchable procedural 3D/2D/SVG flower bouquets.',
     highlights: [

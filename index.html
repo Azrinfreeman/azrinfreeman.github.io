@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Azrin Amran — Software Developer | Mobile, Backend APIs &amp; Interactive Apps</title>
+    <title>Azrin Amran, software developer: Flutter, Laravel and Unity</title>
     <meta
       name="description"
       content="Portfolio of Azrin Amran, a Malaysia-based software developer building Flutter mobile apps, PHP/Laravel APIs, Stripe integrations, and Unity/AI interactive learning prototypes."
     />
-    <meta property="og:title" content="Azrin Amran — Software Developer" />
+    <meta property="og:title" content="Azrin Amran, software developer" />
     <meta
       property="og:description"
       content="Mobile apps, PHP/Laravel REST APIs, Stripe workflows, and interactive Unity/AI prototypes built and shipped fast."
@@ -18,19 +18,19 @@
     <meta property="og:image" content="https://azrinfreeman.github.io/media/posters/evergreen.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f3f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12191b" media="(prefers-color-scheme: dark)" />
     <script>
       try {
-        if (localStorage.getItem('theme') === 'dark') {
+        var stored = localStorage.getItem('theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
           document.documentElement.classList.add('dark');
         }
       } catch {
-        // Cream is the default when browser storage is unavailable.
+        // Light from the palette is the default when browser storage is unavailable.
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- avoid-ai-design-ignore: T2 -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&amp;display=swap" />
   </head>
   <body>
     <div id="root"></div>
