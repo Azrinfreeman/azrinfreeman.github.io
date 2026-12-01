@@ -41,7 +41,6 @@ export function HeroShowreel({
       <div className="page-width page-section grid items-start gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-12 xl:gap-16">
         <div>
           <p className="supporting-text mb-4 text-sm font-semibold">{PROFILE.location}</p>
-          {/* avoid-ai-design-ignore: SD5 */}
           <h1 className="hero-title max-w-xl">
             {preset.headline.text}
             {preset.headline.emphasis && <> <em>{preset.headline.emphasis}</em></>}

@@ -1,0 +1,21 @@
+# Independent games in the portfolio
+
+Add a **Games** filter to the existing Projects grid. The first entry should be a playable browser game developed outside Hanana Academy. Reuse the current project cards, detail dialog and GitHub sync.
+
+## Choose the first game
+
+| Candidate | Evidence | Decision for the first release |
+| --- | --- | --- |
+| Genius Time Master (`BelajarMasa`) | Public HTML/CSS/JavaScript clock game with quizzes, practice, same-device versus play and an Android WebView wrapper. The repository documents a source review. | First existing browser candidate. Confirm ownership and separation from Hanana or other client work. Verify the game in a browser before adding a playable link. |
+| New TypeScript browser game | The repository audit found no existing TypeScript game with verified independent attribution. | Use this as the first entry if Genius Time Master cannot be cleared or if TypeScript is required for launch. Build one complete loop using TypeScript, Phaser and Vite. A small timed parcel-sorting game with score, results and restart is one option. |
+| Zombie Hunt and Betwixt | Public Unity/C# projects with GitHub creation dates in 2021 and 2022, before the recorded Hanana role. Their documentation describes source inspection and outstanding runtime checks. | Consider later if the collection expands to Unity. Zombie Hunt is the stronger candidate based on its documented three-stage progression. Verify the contributor role, asset permissions and a fresh playthrough before publishing gameplay media. |
+
+MathRacing has the matching TypeScript/Phaser stack. The profile records it as Hanana Academy work, while a draft project record proposes personal attribution. Keep it out of the independent launch while that discrepancy is unresolved. Night Shift Rules is deferred from the first release.
+
+## Implementation
+
+1. **Prepare one game card.** Add a gameplay screenshot and a short description of the game, your contribution and two systems worth highlighting. Record AI assistance and prototype status as applicable. Put the editable copy and verified demo URL in the game's root `portfolio.json` or the portfolio's existing overrides. Link media from the game README so the existing sync can find it.
+2. **Add the Games category.** Extend `ProjectCategory` in `src/types.ts`, add the `portfolio-games` topic and `games` category to `scripts/sync-github.mjs`, and update the category definitions in `src/data/portfolio.ts` and `src/data/overrides.ts`. Require the normal `portfolio` opt-in for eligible public repos. Assign Games through `portfolio-games` or explicit `portfolio.json` configuration. Preserve current category inference and existing EdTech entries. Reuse the filter and cards in `src/components/ProjectShowcase.tsx` and document the topic in `README.md`.
+3. **Link the playable build.** Deploy the browser game from its own repository. Reuse `liveUrl` and `liveLabel` to show **Play in browser** in the card and dialog. Keep the GitHub source link. Show a screenshot or clip when a playable build is unavailable. Render the existing estimate button only when the game has a suitable estimate option. Start with a direct play link. Use the existing on-demand preview if the game works inside its sandbox.
+4. **Verify the first addition.** Run `npm run sync` and `npm run build`. Confirm the game appears once in **Games** and once in **All Projects**, its GitHub and play links work when signed out, and the existing EdTech filter still shows its projects. Check the card and dialog with keyboard navigation, in Cream and Cocoa, at mobile and desktop widths. Complete a round, verify scoring and restart using keyboard and touch for the new TypeScript game. For Genius Time Master, test a quiz and a same-device versus round using its supported inputs. Confirm that a card without a demo has no play link and existing projects retain their estimate buttons.
+5. **Publish through the existing GitHub Pages workflow.** After launch, verify the live game card, BetterNotes routing and the Google verification file. To withdraw a card, remove its `portfolio` topic and rerun the Pages workflow. Add it to the hero reel after the game has a verified demo or a clip that shows the gameplay.
