@@ -122,6 +122,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
   hopboard: {
     repoName: 'hopboard',
     id: 'hopboard',
+    liveUrl: 'https://azrinfreeman.github.io/hopboard/',
     title: 'Hopboard',
     tagline: 'Encrypted clipboard between PC and phone over Wi-Fi.',
     category: 'mobile',
