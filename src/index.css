@@ -303,7 +303,7 @@
     grid-area: 1 / 1;
     transition: opacity 200ms var(--ease-out);
   }
-  .headline-stack > span[aria-hidden="true"] {
+  .headline-stack > span[data-active="false"] {
     opacity: 0;
     pointer-events: none;
     user-select: none;

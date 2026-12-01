@@ -52,13 +52,14 @@ export function HeroShowreel({
             />
           </div>
 
-          <h1 className="hero-title headline-stack hero-enter-1 max-w-xl">
+          <div aria-hidden="true" className="headline-stack hero-enter-1 hero-title max-w-xl">
             {AUDIENCE_PRESETS.map((item) => (
-              <span key={item.id} aria-hidden={item.id !== audience}>
+              <span key={item.id} data-active={item.id === audience}>
                 {item.headline}
               </span>
             ))}
-          </h1>
+          </div>
+          <h1 className="sr-only">{preset.headline}</h1>
           <p className="hero-enter-2 mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{preset.subcopy}</p>
 
           <ul className="hero-enter-2 supporting-text mt-5 list-disc space-y-1 pl-5 text-sm">
