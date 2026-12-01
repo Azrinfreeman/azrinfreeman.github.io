@@ -42,12 +42,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             type="button"
             onClick={onToggleTheme}
             role="switch"
-            aria-label="Cocoa theme"
+            aria-label="Dark mode"
             aria-checked={isDark}
             className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-semibold"
           >
             <span className="theme-track" aria-hidden="true" />
-            <span>Cocoa</span>
+            <span>Dark mode</span>
           </button>
           <button
             type="button"

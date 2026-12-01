@@ -21,7 +21,7 @@ export function ProjectShowcase({
 
   return (
     <section id="projects" tabIndex={-1} className="page-width page-section">
-      <h2 className="section-title">Selected work</h2>
+      <h2 className="section-title">Projects and demos</h2>
 
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
         {PROJECT_CATEGORIES.map((category) => (

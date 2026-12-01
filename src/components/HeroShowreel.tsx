@@ -42,9 +42,7 @@ export function HeroShowreel({
         <div>
           <p className="supporting-text mb-4 text-sm font-semibold">{PROFILE.location}</p>
           <h1 className="hero-title max-w-xl">
-            {preset.headline.text}
-            {preset.headline.emphasis && <> <em>{preset.headline.emphasis}</em></>}
-            {preset.headline.ending && <> {preset.headline.ending}</>}
+            {preset.headline}
           </h1>
           <p className="mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{preset.subcopy}</p>
 

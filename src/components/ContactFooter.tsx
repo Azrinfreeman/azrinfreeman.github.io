@@ -23,7 +23,7 @@ export function ContactFooter() {
       <div className="page-width">
         <div className="grid items-start gap-7 md:grid-cols-2">
           <div>
-            <h2 className="section-title">Get in touch</h2>
+            <h2 className="section-title">Tell me what you're building</h2>
             <p className="supporting-text mt-2 max-w-md leading-relaxed">
               Email or message me about a project, research prototype or developer role.
             </p>

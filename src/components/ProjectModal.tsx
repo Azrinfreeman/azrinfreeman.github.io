@@ -141,7 +141,7 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
 
           {project.highlights.length > 0 && (
             <section className="mt-5">
-              <h3 className="font-bold">Engineering highlights</h3>
+              <h3 className="font-bold">How it works</h3>
               <ul className="supporting-text mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 {project.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>

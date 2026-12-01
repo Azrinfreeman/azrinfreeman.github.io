@@ -28,18 +28,18 @@ export const PROFILE = {
   linkedinUrl: 'https://linkedin.com/in/azrin-amran',
   resumeUrl: '/Azrin-Amran-Resume.pdf',
   education: [
-    'Bachelor of Information Technology (Game Technology) — UTeM (2018–2022)',
-    'Diploma in Information Technology — UTHM (2016–2018)',
+    'Bachelor of Information Technology (Game Technology), UTeM, 2018–2022',
+    'Diploma in Information Technology, UTHM, 2016–2018',
   ],
 };
 
 export const AUDIENCE_PRESETS: AudiencePreset[] = [
   {
     id: 'client',
-    label: 'Business / Freelance Client',
-    headline: { text: 'Mobile apps and', emphasis: 'backend', ending: 'APIs' },
+    label: 'Clients',
+    headline: 'Flutter apps and Laravel APIs, from first build to store release',
     subcopy:
-      'I build Flutter apps, Laravel APIs and custom web or desktop tools.',
+      'I build mobile apps, Stripe billing and desktop tools for small businesses, and fix Play Store and App Store releases that got stuck.',
     primaryCtaLabel: 'Estimate a project',
     primaryCtaAction: 'estimate',
     secondaryCtaLabel: 'WhatsApp directly',
@@ -54,8 +54,8 @@ export const AUDIENCE_PRESETS: AudiencePreset[] = [
   },
   {
     id: 'researcher',
-    label: 'PhD / EdTech Researcher',
-    headline: { text: 'Unity and AR prototypes for education' },
+    label: 'Researchers',
+    headline: 'Unity and AR prototypes for education',
     subcopy:
       'I build virtual science labs, Vuforia AR math activities and Malay and English AI tutors for Malaysian researchers and education teams.',
     primaryCtaLabel: 'See EdTech & AR Demos',
@@ -70,8 +70,8 @@ export const AUDIENCE_PRESETS: AudiencePreset[] = [
   },
   {
     id: 'recruiter',
-    label: 'Hiring Manager',
-    headline: { text: 'Software developer for web, mobile and Unity' },
+    label: 'Hiring',
+    headline: 'Software developer for web, mobile and Unity',
     subcopy:
       'Former Software / Unity Developer Officer at Hanana Academy (Jan 2024 – Nov 2026) and freelance Unity, Flutter & PHP/Laravel developer (Techies Inc 2019–2024 & independent contracts since 2018). Based in Kota Bharu, available immediately, and ready to relocate anywhere in Malaysia.',
     primaryCtaLabel: 'View Resume (PDF)',
@@ -203,7 +203,7 @@ export const COMMERCIAL_HIGHLIGHTS: CommercialHighlightItem[] = [
     title: 'Primary-School Web & Android Learning Games (Hanana Academy)',
     roleMeta: 'Software / Unity Developer Officer (Jan 2024 – Nov 2026)',
     summary:
-      'Developed Unity/C# educational applications and shipped browser and signed Android learning games for Malaysian primary pupils using Phaser, Vite, and Capacitor — including an offline-first PWA and Malay/English voice-overs generated with Microsoft Edge neural TTS (msedge-tts).',
+      'Developed Unity/C# educational applications and shipped browser and signed Android learning games for Malaysian primary pupils using Phaser, Vite, and Capacitor, including an offline-first PWA and Malay/English voice-overs generated with Microsoft Edge neural TTS (msedge-tts).',
     stack: ['Unity / C#', 'Phaser', 'Vite', 'Capacitor Android', 'PWA (Offline-First)', 'msedge-tts'],
     estimateType: 'edtech-unity',
   },
@@ -219,7 +219,7 @@ export const SERVICES: ServiceItem[] = [
     starterUsd: 80,
     turnaround: '2–14 days depending on scope',
     deliverables: [
-      'Clean REST endpoints verified in Postman',
+      'REST endpoints verified in Postman',
       'Stripe checkout, webhooks & entitlement checks',
       'cPanel / WordPress / PHP backup & server recovery',
     ],
@@ -341,7 +341,7 @@ export const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     id: 'flutter-app',
     label: 'Flutter Mobile App (Android / iOS / Desktop)',
     shortLabel: 'Flutter App',
-    description: 'Cross-platform mobile apps with clean state management, REST API sync, or Supabase PostgreSQL.',
+    description: 'Cross-platform mobile apps with predictable state management, REST API sync, or Supabase PostgreSQL.',
     tiers: {
       quick: {
         rmMin: 500,
@@ -421,7 +421,7 @@ export const ESTIMATOR_OPTIONS: EstimatorOption[] = [
         usdMin: 320,
         usdMax: 740,
         timeline: '1.5–3 weeks',
-        deliverableHint: 'Custom PHP/Laravel + MySQL portal with login, role access & clean responsive views.',
+        deliverableHint: 'Custom PHP/Laravel + MySQL portal with login, role access & responsive views.',
       },
       full: {
         rmMin: 3500,
@@ -470,23 +470,23 @@ export const ESTIMATOR_OPTIONS: EstimatorOption[] = [
 export const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Written Scope & Fixed Quote',
+    title: 'Agree on scope and price',
     detail: 'We agree on 4–6 clear bullet deliverables, timeline, and 2 revision rounds before any coding starts.',
   },
   {
     step: '02',
-    title: 'Fast Working Prototype',
-    detail: 'I deliver an early working build quickly using reusable templates and AI-accelerated drafts — reviewed line by line.',
+    title: 'First working build',
+    detail: 'I deliver an early working build quickly using reusable templates and AI-accelerated drafts, and review every line myself.',
   },
   {
     step: '03',
-    title: 'Video Demo Before Final Payment',
-    detail: 'You verify the working feature on a staging server or screen-recorded walkthrough before final handover.',
+    title: 'Walkthrough before final payment',
+    detail: 'You verify the working feature on a staging server or a screen-recorded walkthrough before the final invoice.',
   },
   {
     step: '04',
-    title: 'Clean Code & Handover',
-    detail: 'You receive clean source code, deployment notes, and verified builds with 40–50% deposit / 50% on delivery for direct work.',
+    title: 'Source code and handover',
+    detail: 'You receive the source code, deployment notes, and verified builds. 40 to 50 percent deposit, the rest on delivery.',
   },
 ];
 
