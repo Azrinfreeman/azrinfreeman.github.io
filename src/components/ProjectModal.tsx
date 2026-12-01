@@ -6,13 +6,15 @@ import { ProjectCardVisual } from './ProjectCardVisual';
 
 interface ProjectModalProps {
   project: ProjectItem;
-  onClose: () => void;
+  onClosed: () => void;
   onEstimateSimilar: (estimateType: EstimatorProjectType) => void;
 }
 
-export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectModalProps) {
+export function ProjectModal({ project, onClosed, onEstimateSimilar }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const closingRef = useRef(false);
+  const [closing, setClosing] = useState(false);
   const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(project.videoUrl ? 'video' : 'gallery');
   const [activeShotIndex, setActiveShotIndex] = useState(0);
   const hasVideo = Boolean(project.videoUrl);
@@ -23,6 +25,14 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
   const showVideo = hasVideo && mediaTab === 'video';
   const displayedShot = mediaTab === 'gallery' ? project.gallery?.[activeShotIndex] : undefined;
   const showMediaChoices = (hasVideo && hasGallery) || Boolean(liveDemoUrl);
+
+  const beginExit = () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setClosing(true);
+    dialogRef.current?.close();
+    window.setTimeout(onClosed, 250);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -51,14 +61,14 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
       aria-labelledby="project-modal-title"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        beginExit();
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose();
+          beginExit();
         }
       }}
-      className={`panel project-dialog fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto text-[var(--text-primary)] ${showUnityPreview ? 'max-w-6xl' : 'max-w-4xl'}`}
+      className={`panel project-dialog fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto text-[var(--text-primary)] ${showUnityPreview ? 'max-w-6xl' : 'max-w-4xl'} ${closing ? 'closing' : ''}`}
     >
       <div>
         <header className="divider sticky top-0 z-10 flex items-start justify-between gap-3 border-b bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
@@ -68,7 +78,7 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
               {project.title}
             </h2>
           </div>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close project details" className="button w-11 shrink-0">
+          <button ref={closeRef} type="button" onClick={beginExit} aria-label="Close project details" className="button w-11 shrink-0">
             <X size={18} aria-hidden="true" />
           </button>
         </header>
@@ -93,17 +103,18 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
           )}
           {showVideo && (
             <video
+              key={project.videoUrl}
               src={project.videoUrl}
               poster={project.posterUrl}
               aria-label={`${project.title} video demo`}
               controls
               playsInline
               preload="metadata"
-              className="media-stage aspect-video w-full object-contain"
+              className="media-stage media-fade aspect-video w-full object-contain"
             />
           )}
           {displayedShot && (
-            <figure>
+            <figure key={displayedShot.src} className="media-fade">
               <img src={displayedShot.src} alt="" className="media-stage aspect-video w-full object-contain" />
               <figcaption className="supporting-text mt-2 text-sm">{displayedShot.caption}</figcaption>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a screenshot">
@@ -159,7 +170,7 @@ export function ProjectModal({ project, onClose, onEstimateSimilar }: ProjectMod
             </div>
           )}
 
-          <div className="divider mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed pt-4">
+          <div className="divider mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-4">
             <button type="button" onClick={() => onEstimateSimilar(project.similarEstimateType)} className="button button-primary">
               Estimate a similar build
             </button>

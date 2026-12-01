@@ -120,7 +120,7 @@ export function App() {
         <ProjectModal
           key={selectedProject.id}
           project={selectedProject}
-          onClose={() => setSelectedProject(null)}
+          onClosed={() => setSelectedProject(null)}
           onEstimateSimilar={handleEstimateType}
         />
       )}
