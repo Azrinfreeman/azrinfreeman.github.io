@@ -1,30 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { AUDIENCE_PRESETS, PROFILE, PROJECTS } from '../data/portfolio';
-import type { AudienceMode, ProjectItem } from '../types';
+import { PORTFOLIO_HERO, PROFILE, PROJECTS } from '../data/portfolio';
+import type { ProjectItem } from '../types';
 import { UnderlineTabs } from './UnderlineTabs';
 
 interface HeroShowreelProps {
-  audience: AudienceMode;
-  onSelectAudience: (mode: AudienceMode) => void;
-  onJumpToEdtech: () => void;
   onOpenProject: (project: ProjectItem) => void;
 }
 
 const REEL_PROJECTS = PROJECTS.filter((project) => project.featuredInReel);
 
-export function HeroShowreel({
-  audience,
-  onSelectAudience,
-  onJumpToEdtech,
-  onOpenProject,
-}: HeroShowreelProps) {
-  const preset = AUDIENCE_PRESETS.find((item) => item.id === audience) ?? AUDIENCE_PRESETS[0];
+export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
   const [activeReelId, setActiveReelId] = useState(REEL_PROJECTS[0]?.id);
   const [playingSource, setPlayingSource] = useState<string | null>(null);
   const playerRef = useRef<HTMLVideoElement>(null);
   const activeProject = REEL_PROJECTS.find((project) => project.id === activeReelId) ?? REEL_PROJECTS[0];
-  const secondaryIsExternal = preset.secondaryCtaHref.startsWith('http');
 
   useEffect(() => {
     if (playingSource) {
@@ -43,50 +33,22 @@ export function HeroShowreel({
         <div>
           <p className="supporting-text mb-4 text-sm font-semibold">{PROFILE.location}</p>
 
-          <div className="hero-enter-1 mb-6">
-            <UnderlineTabs
-              label="Switch the page focus"
-              items={AUDIENCE_PRESETS.map((item) => ({ id: item.id, label: item.label }))}
-              activeId={audience}
-              onSelect={onSelectAudience}
-            />
-          </div>
-
-          <div aria-hidden="true" className="headline-stack hero-enter-1 hero-title max-w-xl">
-            {AUDIENCE_PRESETS.map((item) => (
-              <span key={item.id} data-active={item.id === audience}>
-                {item.headline}
-              </span>
-            ))}
-          </div>
-          <h1 className="sr-only">{preset.headline}</h1>
-          <p className="hero-enter-2 mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{preset.subcopy}</p>
+          <h1 className="hero-enter-1 hero-title max-w-xl">{PORTFOLIO_HERO.headline}</h1>
+          <p className="hero-enter-2 mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{PORTFOLIO_HERO.subcopy}</p>
 
           <ul className="hero-enter-2 supporting-text mt-5 list-disc space-y-1 pl-5 text-sm">
-            {preset.highlightPoints.map((point) => <li key={point}>{point}</li>)}
+            {PORTFOLIO_HERO.highlightPoints.map((point) => <li key={point}>{point}</li>)}
           </ul>
 
           <div className="hero-enter-3 mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {preset.primaryCtaAction === 'estimate' && (
-              <a href="#estimate" className="button button-primary">{preset.primaryCtaLabel}</a>
-            )}
-            {preset.primaryCtaAction === 'edtech' && (
-              <button type="button" onClick={onJumpToEdtech} className="button button-primary">
-                {preset.primaryCtaLabel}
-              </button>
-            )}
-            {preset.primaryCtaAction === 'resume' && (
-              <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">
-                {preset.primaryCtaLabel}
-              </a>
-            )}
-            <a
-              href={preset.secondaryCtaHref}
-              target={secondaryIsExternal ? '_blank' : undefined}
-              rel={secondaryIsExternal ? 'noopener noreferrer' : undefined}
-              className="text-link"
-            >
-              {preset.secondaryCtaLabel}
+            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">
+              View Resume (PDF)
+            </a>
+            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+              LinkedIn
+            </a>
+            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+              GitHub
             </a>
           </div>
         </div>

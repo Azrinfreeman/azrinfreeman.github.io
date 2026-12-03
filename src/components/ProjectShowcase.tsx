@@ -1,5 +1,5 @@
 import { COMMERCIAL_HIGHLIGHTS, PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
-import type { EstimatorProjectType, ProjectCategory, ProjectItem } from '../types';
+import type { ProjectCategory, ProjectItem } from '../types';
 import { ProjectCardVisual } from './ProjectCardVisual';
 import { UnderlineTabs } from './UnderlineTabs';
 
@@ -7,7 +7,6 @@ interface ProjectShowcaseProps {
   activeCategory: ProjectCategory;
   onSelectCategory: (category: ProjectCategory) => void;
   onOpenProject: (project: ProjectItem) => void;
-  onEstimateSimilar: (estimateType: EstimatorProjectType) => void;
 }
 
 function hasMedia(project: ProjectItem): boolean {
@@ -67,7 +66,6 @@ export function ProjectShowcase({
   activeCategory,
   onSelectCategory,
   onOpenProject,
-  onEstimateSimilar,
 }: ProjectShowcaseProps) {
   const filteredProjects = activeCategory === 'all'
     ? PROJECTS
@@ -174,9 +172,6 @@ export function ProjectShowcase({
                 <p className="supporting-text mt-1 text-sm">{item.roleMeta}</p>
                 <p className="supporting-text mt-2 text-sm leading-relaxed">{item.summary}</p>
                 <p className="supporting-text mt-2 text-sm">{item.stack.join(', ')}</p>
-                <button type="button" onClick={() => onEstimateSimilar(item.estimateType)} className="text-link">
-                  Estimate a similar build
-                </button>
               </article>
             ))}
           </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ESTIMATOR_OPTIONS, PROFILE } from '../data/portfolio';
+import { ESTIMATOR_OPTIONS, PROFILE } from '../data/hire';
 import type { Currency, DesignReadiness, EstimatorProjectType, EstimatorTier } from '../types';
 
 interface ScopeEstimatorProps {
@@ -42,7 +42,7 @@ export function ScopeEstimator({
       : 'Functional UI / prototype template needed';
 
   const briefText = [
-    `Hi Azrin, I used your portfolio estimator and want to discuss a project:`,
+    `Hi Azrin, I used your project estimator and want to discuss a project:`,
     `- Project type: ${option.label}`,
     `- Scope tier: ${tierTitle}`,
     `- Design / specs: ${designLabel}`,

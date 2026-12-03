@@ -4,6 +4,15 @@ Live site: **https://azrinfreeman.github.io**
 
 Interactive freelance and software engineering portfolio built with **React, TypeScript, Vite, and Tailwind CSS**, automatically synced with public GitHub repositories tagged with `portfolio`.
 
+## Two pages, one build
+
+The site is a Vite multi-page app with two entry points:
+
+- **`/` (index.html → `src/main.tsx`):** the interviewer-facing portfolio. Projects, playground, experience and education, technical stack, about and contact. No services, rates or estimator UI; the only freelance touchpoint is a quiet footer link to `/hire/`.
+- **`/hire/` (hire/index.html → `src/hire-main.tsx`):** the freelance and researchers page, marked `<meta name="robots" content="noindex, follow">` so Google searches surface the portfolio while WhatsApp and LinkedIn link previews still work. Services, starting rates, the scope estimator and the working process live here. `/hire/?for=researchers` opens the Researchers tab with the Unity / AR / EdTech estimator pre-selected.
+
+Freelance data (audience presets, services, estimator options, workflow steps) lives in `src/data/portfolio.ts`'s sibling `src/data/hire.ts` so the portfolio bundle never imports pricing code. Shared identity data lives in `src/data/profile.ts`.
+
 ## How Automatic GitHub Sync Works
 
 1. **Publish any public repo to the portfolio:**

@@ -1,77 +1,55 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AboutBand } from './components/AboutBand';
 import { BackendPlayground } from './components/BackendPlayground';
 import { ContactFooter } from './components/ContactFooter';
+import { ExperienceSection } from './components/ExperienceSection';
 import { HeroShowreel } from './components/HeroShowreel';
 import { Navbar } from './components/Navbar';
-import { ProcessAndStack } from './components/ProcessAndStack';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectShowcase } from './components/ProjectShowcase';
-import { ScopeEstimator } from './components/ScopeEstimator';
-import { ServicesSection } from './components/ServicesSection';
-import type {
-  AudienceMode,
-  Currency,
-  EstimatorProjectType,
-  ProjectCategory,
-  ProjectItem,
-  ThemeMode,
-} from './types';
+import { TechnicalStack } from './components/TechnicalStack';
+import { useTheme } from './hooks/useTheme';
+import { PROJECT_CATEGORIES } from './data/portfolio';
+import type { ProjectCategory, ProjectItem } from './types';
 
-function readInitialTheme(): ThemeMode {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+const PORTFOLIO_NAV_LINKS = [
+  { href: '#projects', label: 'Projects' },
+  { href: '#playground', label: 'Playground' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+
+function readInitialCategory(): ProjectCategory {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category');
+  return PROJECT_CATEGORIES.some((item) => item.id === category)
+    ? (category as ProjectCategory)
+    : 'all';
 }
 
 export function App() {
-  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [audience, setAudience] = useState<AudienceMode>('client');
-  const [category, setCategory] = useState<ProjectCategory>('all');
+  const { theme, toggleTheme } = useTheme();
+  const [category, setCategory] = useState<ProjectCategory>(readInitialCategory);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [currency, setCurrency] = useState<Currency>('RM');
-  const [estimatorType, setEstimatorType] = useState<EstimatorProjectType>('api-stripe');
 
-  const handleToggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
-    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColor) {
-      themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
+  useEffect(() => {
+    if (category !== 'all' && window.location.search.includes('category=')) {
+      const el = document.getElementById('projects');
+      if (el) {
+        el.focus({ preventScroll: true });
+        el.scrollIntoView({ block: 'start' });
+      }
     }
-    setTheme(nextTheme);
-    try {
-      localStorage.setItem('theme', nextTheme);
-    } catch {
-      // The current page can still switch themes without browser storage.
-    }
-  };
+  }, []);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.focus({ preventScroll: true });
-      el.scrollIntoView({ block: 'start' });
-    }
-  };
-
-  const handleSelectAudience = (mode: AudienceMode) => {
-    setAudience(mode);
-    if (mode === 'researcher') {
-      setEstimatorType('edtech-unity');
-    } else if (mode === 'client') {
-      setEstimatorType('api-stripe');
-    }
-  };
-
-  const handleJumpToEdtech = () => {
-    setCategory('edtech');
-    setEstimatorType('edtech-unity');
-    scrollToSection('projects');
-  };
-
-  const handleEstimateType = (type: EstimatorProjectType) => {
-    setEstimatorType(type);
-    setSelectedProject(null);
-    window.requestAnimationFrame(() => scrollToSection('estimate'));
+  const handleSelectCategory = (next: ProjectCategory) => {
+    setCategory(next);
+    const url = new URL(window.location.href);
+    if (next === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', next);
+    window.history.replaceState(window.history.state, '', url);
   };
 
   return (
@@ -81,54 +59,35 @@ export function App() {
       </a>
       <Navbar
         theme={theme}
-        onToggleTheme={handleToggleTheme}
+        onToggleTheme={toggleTheme}
+        links={PORTFOLIO_NAV_LINKS}
       />
 
       <main id="main-content" tabIndex={-1}>
-        <HeroShowreel
-          audience={audience}
-          onSelectAudience={handleSelectAudience}
-          onJumpToEdtech={handleJumpToEdtech}
-          onOpenProject={setSelectedProject}
-        />
+        <HeroShowreel onOpenProject={setSelectedProject} />
 
         <ProjectShowcase
           activeCategory={category}
-          onSelectCategory={setCategory}
+          onSelectCategory={handleSelectCategory}
           onOpenProject={setSelectedProject}
-          onEstimateSimilar={handleEstimateType}
         />
 
         <BackendPlayground />
 
-        <ServicesSection
-          currency={currency}
-          onChangeCurrency={setCurrency}
-          onEstimateService={handleEstimateType}
-        />
+        <ExperienceSection />
 
-        <div className="section-tint divider border-t">
-          <ScopeEstimator
-            selectedType={estimatorType}
-            onChangeType={setEstimatorType}
-            currency={currency}
-            onChangeCurrency={setCurrency}
-          />
-        </div>
-
-        <ProcessAndStack />
+        <TechnicalStack />
 
         <AboutBand />
       </main>
 
-      <ContactFooter />
+      <ContactFooter variant="portfolio" />
 
       {selectedProject && (
         <ProjectModal
           key={selectedProject.id}
           project={selectedProject}
           onClosed={() => setSelectedProject(null)}
-          onEstimateSimilar={handleEstimateType}
         />
       )}
     </div>

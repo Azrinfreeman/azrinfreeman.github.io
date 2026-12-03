@@ -20,8 +20,10 @@ export function AboutBand() {
             and education researchers.
           </p>
           <p className="supporting-text mt-3 max-w-xl text-sm leading-relaxed">
-            Every project ends the same way: a walkthrough on a staging build, the source code,
-            and a handover document your next developer can pick up.
+            Most of my recent work sits at the intersection of education and engineering:
+            interactive learning modules, research prototypes, and the APIs that track learner
+            progress. I care about clean handovers, tested features, and code the next
+            developer can pick up without a briefing.
           </p>
           <p className="supporting-text mt-4 text-sm">
             {PROFILE.location} ({PROFILE.timezone}) · {PROFILE.relocationNote}

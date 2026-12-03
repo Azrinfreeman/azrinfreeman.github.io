@@ -51,4 +51,4 @@ Motion is feedback: control press (`scale(0.97)`), hover tints, and short fades.
 
 ## Theme
 
-`index.html` sets `.dark` from `localStorage.theme` when present, otherwise from `prefers-color-scheme`. First visit follows the OS.
+`index.html` and `hire/index.html` set `.dark` from `localStorage.theme` when present, otherwise from `prefers-color-scheme`. First visit follows the OS. Both pages share the same init script and `src/hooks/useTheme.ts`, so the toggle persists across navigation between `/` and `/hire/`.

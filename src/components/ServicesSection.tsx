@@ -1,4 +1,4 @@
-import { SERVICES } from '../data/portfolio';
+import { SERVICES } from '../data/hire';
 import type { Currency, EstimatorProjectType } from '../types';
 
 interface ServicesSectionProps {

@@ -1,4 +1,4 @@
-import type { EstimatorProjectType, ProjectCategory, ProjectItem } from '../types';
+import type { ProjectCategory, ProjectItem } from '../types';
 
 export interface ProjectOverride extends Partial<ProjectItem> {
   repoName: string;
@@ -9,16 +9,6 @@ export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = 
   backend: 'Backend & Stripe',
   edtech: 'EdTech, Unity & AR',
   tools: 'AI Bots, Web & Desktop',
-};
-
-export const SIMILAR_ESTIMATE_BY_CATEGORY: Record<
-  Exclude<ProjectCategory, 'all'>,
-  EstimatorProjectType
-> = {
-  mobile: 'flutter-app',
-  backend: 'api-stripe',
-  edtech: 'edtech-unity',
-  tools: 'bot-tool',
 };
 
 export const PINNED_REPO_ORDER: string[] = [
@@ -67,7 +57,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     disclosureNote: 'Public on GitHub with client permission.',
     aiDirectedNote:
       'Unity MCP, Claude Code, and OpenAI Codex were used to inspect scenes and polish uGUI interfaces, with all changes personally reviewed and tested.',
-    similarEstimateType: 'edtech-unity',
   },
   'talentlink-job-portal-demo': {
     repoName: 'talentlink-job-portal-demo',
@@ -83,7 +72,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     videoUrl: '/media/videos/talentlink-demo.mp4',
     stack: ['Flutter', 'Dart', 'Responsive UI', 'Role Views'],
     problem:
-      'Clients often want to inspect real Flutter dashboard UX and multi-role navigation before committing to a mobile portal connected to a Laravel backend.',
+      'Demos and documentation rarely show how a real Flutter dashboard handles multi-role navigation and responsive layouts before a backend is connected.',
     solution:
       'Built a standalone Flutter app with fictional data that demonstrates applicant and admin workflows, filterable listings, and responsive layouts.',
     highlights: [
@@ -91,7 +80,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Includes structured job cards, candidate workflows, and predictable state updates.',
       'Packaged with a v1.0.0 GitHub release and 40-second product walkthrough.',
     ],
-    similarEstimateType: 'flutter-app',
   },
   'unity-subscription-unlock': {
     repoName: 'Unity-Subscription-Unlock',
@@ -117,7 +105,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     disclosureNote:
       'Tested working prototype and reusable template, verified in testing but not launched to live end-users.',
-    similarEstimateType: 'api-stripe',
   },
   hopboard: {
     repoName: 'hopboard',
@@ -145,7 +132,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Certificate-pinned TLS channels, clipboard safeguards, and automated security/connection tests.',
       'Published Windows release build with documentation.',
     ],
-    similarEstimateType: 'flutter-app',
   },
   hzswitcher: {
     repoName: 'HzSwitcher',
@@ -171,7 +157,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     aiDirectedNote:
       'Built by directing AI coding agents, then personally reviewed and verified with xUnit tests and Windows installer testing.',
-    similarEstimateType: 'bot-tool',
   },
   'virtual-lab': {
     repoName: 'Virtual-Lab',
@@ -203,7 +188,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Includes full 60-second gameplay trailer and multi-module progression.',
     ],
     disclosureNote: 'Public on GitHub with client permission.',
-    similarEstimateType: 'edtech-unity',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',
@@ -228,7 +212,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Blends traditional 2D quizzes with Vuforia AR markers for classroom demonstrations.',
       'Packaged with release assets and Windows installer support.',
     ],
-    similarEstimateType: 'edtech-unity',
   },
   'monitor-remote': {
     repoName: 'Monitor-Remote',
@@ -250,7 +233,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     aiDirectedNote:
       'Built by directing AI coding agents, then personally reviewed and verified with automated API and frontend checks.',
-    similarEstimateType: 'bot-tool',
   },
   hujan: {
     repoName: 'Hujan',
@@ -272,7 +254,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     aiDirectedNote:
       'Built by directing AI coding agents, then personally reviewed and tested across Windows runtime packaging.',
-    similarEstimateType: 'bot-tool',
   },
   betternotes: {
     repoName: 'BetterNotes',
@@ -294,7 +275,6 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     liveUrl: 'https://azrinfreeman.github.io/BetterNotes/',
     liveLabel: 'Project Page',
-    similarEstimateType: 'flutter-app',
   },
   appointly: {
     repoName: 'Appointly',
@@ -310,10 +290,10 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     solution:
       'Built a fast Flutter booking manager supporting recurring appointments, per-client views, local notifications, and portable JSON export/import.',
     highlights: [
-      'Ideal foundation for SME booking apps or Laravel-synced clinic schedules.',
-      'Works offline and can be extended with REST APIs.',
+      'Offline-first data layer with local reminders and JSON export/import for portable backups.',
+      'Built to test Flutter scheduling patterns, local notifications, and predictable state updates.',
+      'Works fully offline and can be extended with REST API sync.',
     ],
-    similarEstimateType: 'flutter-app',
   },
   'graduation-flower-card': {
     repoName: 'graduation-flower-card',
@@ -337,6 +317,5 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     liveUrl: 'https://azrinfreeman.github.io/graduation-flower-card/',
     embedType: 'web',
     liveLabel: 'Live Web Demo',
-    similarEstimateType: 'web-laravel',
   },
 };

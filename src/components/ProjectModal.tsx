@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import type { EstimatorProjectType, ProjectItem } from '../types';
+import type { ProjectItem } from '../types';
 import { LiveProjectDemo } from './LiveProjectDemo';
 import { ProjectCardVisual } from './ProjectCardVisual';
 
 interface ProjectModalProps {
   project: ProjectItem;
   onClosed: () => void;
-  onEstimateSimilar: (estimateType: EstimatorProjectType) => void;
 }
 
-export function ProjectModal({ project, onClosed, onEstimateSimilar }: ProjectModalProps) {
+export function ProjectModal({ project, onClosed }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const closingRef = useRef(false);
@@ -171,10 +170,7 @@ export function ProjectModal({ project, onClosed, onEstimateSimilar }: ProjectMo
           )}
 
           <div className="divider mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-4">
-            <button type="button" onClick={() => onEstimateSimilar(project.similarEstimateType)} className="button button-primary">
-              Estimate a similar build
-            </button>
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link">GitHub source</a>
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">GitHub source</a>
             {project.releaseUrl && (
               <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer" className="text-link">Release {project.releaseTag}</a>
             )}
