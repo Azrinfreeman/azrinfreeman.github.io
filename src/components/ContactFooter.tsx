@@ -49,8 +49,8 @@ export function ContactFooter({ variant }: ContactFooterProps) {
                 </div>
                 {copyStatus && <p className="supporting-text mt-2 text-sm" role="status">{copyStatus}</p>}
                 <div className="mt-2 flex flex-wrap gap-x-4">
-                  <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn</a>
-                  <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link">GitHub</a>
+                  <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer" className="text-link">LinkedIn</a>
+                  <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer" className="text-link">GitHub</a>
                   <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-link">Resume (PDF)</a>
                 </div>
               </div>
@@ -77,8 +77,8 @@ export function ContactFooter({ variant }: ContactFooterProps) {
                 </div>
                 {copyStatus && <p className="supporting-text mt-2 text-sm" role="status">{copyStatus}</p>}
                 <div className="mt-2 flex flex-wrap gap-x-4">
-                  <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link">GitHub</a>
-                  <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link">LinkedIn</a>
+                  <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer" className="text-link">GitHub</a>
+                  <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer" className="text-link">LinkedIn</a>
                   <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-link">Resume (PDF)</a>
                 </div>
               </div>

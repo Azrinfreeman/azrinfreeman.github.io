@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://azrinfreeman.github.io/</loc></url>
-  <url><loc>https://azrinfreeman.github.io/hopboard/</loc></url>
+  <url><loc>https://azrinfreeman.github.io/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://azrinfreeman.github.io/hopboard/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://azrinfreeman.github.io/BetterNotes/</loc></url>
+  <url><loc>https://azrinfreeman.github.io/talentlink-job-portal-demo/</loc></url>
+  <url><loc>https://azrinfreeman.github.io/Appointly/</loc></url>
+  <url><loc>https://azrinfreeman.github.io/graduation-flower-card/</loc></url>
 </urlset>
