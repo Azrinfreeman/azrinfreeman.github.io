@@ -44,10 +44,10 @@ export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
             <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">
               View Resume (PDF)
             </a>
-            <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+            <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer" className="text-link">
               LinkedIn
             </a>
-            <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+            <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer" className="text-link">
               GitHub
             </a>
           </div>
