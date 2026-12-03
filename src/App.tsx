@@ -1,45 +1,77 @@
 import { useEffect, useState } from 'react';
+import { FileTextIcon, GitHubLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
+import { Button, Flex, IconButton, Separator } from '@radix-ui/themes';
 import { AboutBand } from './components/AboutBand';
 import { BackendPlayground } from './components/BackendPlayground';
 import { ContactFooter } from './components/ContactFooter';
+import { DocsShell, type SidebarNavGroup } from './components/DocsShell';
 import { ExperienceSection } from './components/ExperienceSection';
 import { HeroShowreel } from './components/HeroShowreel';
-import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectShowcase } from './components/ProjectShowcase';
+import { SiteTheme } from './components/SiteTheme';
 import { TechnicalStack } from './components/TechnicalStack';
+import { PROFILE, PROJECT_CATEGORIES } from './data/portfolio';
 import { useTheme } from './hooks/useTheme';
-import { PROJECT_CATEGORIES } from './data/portfolio';
 import type { ProjectCategory, ProjectItem } from './types';
 
-const PORTFOLIO_NAV_LINKS = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#playground', label: 'Playground' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+const PORTFOLIO_SIDEBAR_GROUPS: SidebarNavGroup[] = [
+  {
+    label: 'Overview',
+    items: [
+      { href: '#top', label: 'Introduction' },
+      { href: '#about', label: 'About me' },
+    ],
+  },
+  {
+    label: 'Work',
+    items: [
+      { href: '#projects', label: 'Projects & demos' },
+      { href: '#playground', label: 'Backend playground' },
+    ],
+  },
+  {
+    label: 'Background',
+    items: [
+      { href: '#experience', label: 'Experience & education' },
+      { href: '#stack', label: 'Technical stack' },
+    ],
+  },
+  {
+    label: 'Connect',
+    items: [
+      { href: '#contact', label: 'Contact' },
+      { href: PROFILE.resumeUrl, label: 'Resume (PDF)', external: true },
+      { href: PROFILE.githubUrl, label: 'GitHub', external: true, rel: 'me noopener noreferrer' },
+      { href: PROFILE.linkedinUrl, label: 'LinkedIn', external: true, rel: 'me noopener noreferrer' },
+    ],
+  },
 ];
 
 function readInitialCategory(): ProjectCategory {
   const params = new URLSearchParams(window.location.search);
   const category = params.get('category');
-  return PROJECT_CATEGORIES.some((item) => item.id === category)
-    ? (category as ProjectCategory)
-    : 'all';
+  const isKnown = PROJECT_CATEGORIES.some((item) => item.id === category);
+  if (isKnown) {
+    return category as ProjectCategory;
+  }
+  return 'all';
 }
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const [category, setCategory] = useState<ProjectCategory>(readInitialCategory);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<{
+    project: ProjectItem;
+    trigger: HTMLButtonElement;
+  } | null>(null);
 
   useEffect(() => {
     if (category !== 'all' && window.location.search.includes('category=')) {
-      const el = document.getElementById('projects');
-      if (el) {
-        el.focus({ preventScroll: true });
-        el.scrollIntoView({ block: 'start' });
+      const element = document.getElementById('projects');
+      if (element) {
+        element.focus({ preventScroll: true });
+        element.scrollIntoView({ block: 'start' });
       }
     }
   }, []);
@@ -47,50 +79,89 @@ export function App() {
   const handleSelectCategory = (next: ProjectCategory) => {
     setCategory(next);
     const url = new URL(window.location.href);
-    if (next === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category', next);
+    if (next === 'all') {
+      url.searchParams.delete('category');
+    } else {
+      url.searchParams.set('category', next);
+    }
     window.history.replaceState(window.history.state, '', url);
   };
 
+  const handleOpenProject = (project: ProjectItem, trigger: HTMLButtonElement) => {
+    setSelectedProject({ project, trigger });
+  };
+
+  const headerActions = (
+    <Flex align="center" gap="2" display={{ initial: 'none', sm: 'flex' }}>
+      <Button asChild variant="soft" size="2">
+        <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">
+          <FileTextIcon aria-hidden="true" />
+          Resume
+        </a>
+      </Button>
+      <IconButton asChild variant="ghost" color="gray" size="2">
+        <a
+          href={PROFILE.githubUrl}
+          target="_blank"
+          rel="me noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <GitHubLogoIcon aria-hidden="true" />
+        </a>
+      </IconButton>
+      <IconButton asChild variant="ghost" color="gray" size="2">
+        <a
+          href={PROFILE.linkedinUrl}
+          target="_blank"
+          rel="me noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          <LinkedInLogoIcon aria-hidden="true" />
+        </a>
+      </IconButton>
+    </Flex>
+  );
+
   return (
-    <div className="min-h-screen">
-      <a href="#main-content" className="button button-primary sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-30">
-        Skip to content
-      </a>
-      <Navbar
+    <SiteTheme>
+      <DocsShell
         theme={theme}
         onToggleTheme={toggleTheme}
-        links={PORTFOLIO_NAV_LINKS}
-      />
-
-      <main id="main-content" tabIndex={-1}>
-        <HeroShowreel onOpenProject={setSelectedProject} />
+        sidebarGroups={PORTFOLIO_SIDEBAR_GROUPS}
+        headerActions={headerActions}
+        footer={<ContactFooter variant="portfolio" />}
+      >
+        <HeroShowreel onOpenProject={handleOpenProject} />
+        <Separator size="4" />
 
         <ProjectShowcase
           activeCategory={category}
           onSelectCategory={handleSelectCategory}
-          onOpenProject={setSelectedProject}
+          onOpenProject={handleOpenProject}
         />
+        <Separator size="4" />
 
         <BackendPlayground />
+        <Separator size="4" />
 
         <ExperienceSection />
+        <Separator size="4" />
 
         <TechnicalStack />
+        <Separator size="4" />
 
         <AboutBand />
-      </main>
+      </DocsShell>
 
-      <ContactFooter variant="portfolio" />
-
-      {selectedProject && (
+      {selectedProject ? (
         <ProjectModal
-          key={selectedProject.id}
-          project={selectedProject}
+          key={selectedProject.project.id}
+          project={selectedProject.project}
+          trigger={selectedProject.trigger}
           onClosed={() => setSelectedProject(null)}
         />
-      )}
-    </div>
+      ) : null}
+    </SiteTheme>
   );
 }
 

@@ -29,7 +29,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f3f5f5" />
+    <meta name="theme-color" content="#ffffff" />
     <script>
       var stored;
       try {
@@ -38,9 +38,10 @@
         // Use the system theme when browser storage is unavailable.
       }
       var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.add(dark ? 'dark' : 'light');
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       if (dark) {
-        document.documentElement.classList.add('dark');
-        document.querySelector('meta[name="theme-color"]').content = '#12191b';
+        document.querySelector('meta[name="theme-color"]').content = '#111210';
       }
     </script>
   </head>

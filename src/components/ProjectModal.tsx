@@ -1,21 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { useState } from 'react';
+import { Cross2Icon, InfoCircledIcon } from '@radix-ui/react-icons';
+import {
+  AspectRatio,
+  Badge,
+  Box,
+  Button,
+  Callout,
+  Dialog,
+  Flex,
+  Grid,
+  Heading,
+  IconButton,
+  SegmentedControl,
+  Separator,
+  Strong,
+  Text,
+} from '@radix-ui/themes';
 import type { ProjectItem } from '../types';
 import { LiveProjectDemo } from './LiveProjectDemo';
 import { ProjectCardVisual } from './ProjectCardVisual';
 
 interface ProjectModalProps {
   project: ProjectItem;
+  trigger: HTMLButtonElement;
   onClosed: () => void;
 }
 
-export function ProjectModal({ project, onClosed }: ProjectModalProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const closingRef = useRef(false);
-  const [closing, setClosing] = useState(false);
-  const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(project.videoUrl ? 'video' : 'gallery');
+export function ProjectModal({ project, trigger, onClosed }: ProjectModalProps) {
+  const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(
+    project.videoUrl ? 'video' : 'gallery',
+  );
   const [activeShotIndex, setActiveShotIndex] = useState(0);
+
   const hasVideo = Boolean(project.videoUrl);
   const hasGallery = Boolean(project.gallery?.length);
   const liveDemoUrl = project.embedType ? project.liveUrl : undefined;
@@ -25,161 +41,246 @@ export function ProjectModal({ project, onClosed }: ProjectModalProps) {
   const displayedShot = mediaTab === 'gallery' ? project.gallery?.[activeShotIndex] : undefined;
   const showMediaChoices = (hasVideo && hasGallery) || Boolean(liveDemoUrl);
 
-  const beginExit = () => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    setClosing(true);
-    dialogRef.current?.close();
-    window.setTimeout(onClosed, 250);
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      onClosed();
+    }
   };
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-
-    const opener = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    dialog.showModal();
-    closeRef.current?.focus();
-
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
-      if (opener instanceof HTMLElement && opener.isConnected) {
-        opener.focus({ preventScroll: true });
-      }
-    };
-  }, []);
-
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="project-modal-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        beginExit();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          beginExit();
-        }
-      }}
-      className={`panel project-dialog fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto text-[var(--text-primary)] ${showUnityPreview ? 'max-w-6xl' : 'max-w-4xl'} ${closing ? 'closing' : ''}`}
-    >
-      <div>
-        <header className="divider sticky top-0 z-10 flex items-start justify-between gap-3 border-b bg-[var(--bg-surface)] px-4 py-3 sm:px-6">
-          <div className="min-w-0">
-            <p className="supporting-text text-sm">{project.categoryLabel}</p>
-            <h2 id="project-modal-title" className="display-title mt-1">
+    <Dialog.Root open onOpenChange={handleOpenChange}>
+      <Dialog.Content
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          trigger.focus();
+        }}
+        maxWidth={showUnityPreview ? '1080px' : '820px'}
+        style={{ maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto' }}
+      >
+        <Flex align="start" justify="between" gap="3" mb="3">
+          <Box minWidth="0">
+            <Badge size="1" variant="soft" color="gray" mb="2">
+              {project.categoryLabel}
+            </Badge>
+            <Dialog.Title size="6" mb="1">
               {project.title}
-            </h2>
-          </div>
-          <button ref={closeRef} type="button" onClick={beginExit} aria-label="Close project details" className="button w-11 shrink-0">
-            <X size={18} aria-hidden="true" />
-          </button>
-        </header>
+            </Dialog.Title>
+            <Dialog.Description size="2" color="gray">
+              {project.tagline}
+            </Dialog.Description>
+          </Box>
+          <Dialog.Close>
+            <IconButton
+              type="button"
+              variant="ghost"
+              color="gray"
+              size="2"
+              aria-label="Close project details"
+            >
+              <Cross2Icon aria-hidden="true" />
+            </IconButton>
+          </Dialog.Close>
+        </Flex>
 
-        <div className="p-4 sm:p-6">
-          {showMediaChoices && (
-            <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Project media">
-              {hasVideo && <button type="button" className="choice" aria-pressed={mediaTab === 'video'} onClick={() => setMediaTab('video')}>Video</button>}
-              {hasGallery && <button type="button" className="choice" aria-pressed={mediaTab === 'gallery'} onClick={() => setMediaTab('gallery')}>Screenshots</button>}
-              {liveDemoUrl && <button type="button" className="choice" aria-pressed={showLive} onClick={() => setMediaTab('live')}>Live demo</button>}
-            </div>
-          )}
+        <Separator size="4" mb="4" />
 
-          {showLive && liveDemoUrl && (
-            <LiveProjectDemo
-              title={project.title}
-              url={liveDemoUrl}
-              unity={showUnityPreview}
-              desktopOnly={project.mobileOk === false || (project.mobileOk === undefined && project.embedType === 'unity')}
-              onWatchVideo={hasVideo ? () => setMediaTab('video') : undefined}
-            />
-          )}
-          {showVideo && (
-            <video
-              key={project.videoUrl}
-              src={project.videoUrl}
-              poster={project.posterUrl}
-              aria-label={`${project.title} video demo`}
-              controls
-              playsInline
-              preload="metadata"
-              className="media-stage media-fade aspect-video w-full object-contain"
-            />
-          )}
-          {displayedShot && (
-            <figure key={displayedShot.src} className="media-fade">
-              <img src={displayedShot.src} alt="" className="media-stage aspect-video w-full object-contain" />
-              <figcaption className="supporting-text mt-2 text-sm">{displayedShot.caption}</figcaption>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a screenshot">
+        {showMediaChoices ? (
+          <Box mb="3">
+            <SegmentedControl.Root
+              value={mediaTab}
+              onValueChange={(value) => setMediaTab(value as 'video' | 'gallery' | 'live')}
+              size="2"
+              aria-label="Project media"
+            >
+              {hasVideo ? <SegmentedControl.Item value="video">Video</SegmentedControl.Item> : null}
+              {hasGallery ? (
+                <SegmentedControl.Item value="gallery">Screenshots</SegmentedControl.Item>
+              ) : null}
+              {liveDemoUrl ? (
+                <SegmentedControl.Item value="live">Live demo</SegmentedControl.Item>
+              ) : null}
+            </SegmentedControl.Root>
+          </Box>
+        ) : null}
+
+        {showLive && liveDemoUrl ? (
+          <LiveProjectDemo
+            title={project.title}
+            url={liveDemoUrl}
+            unity={showUnityPreview}
+            desktopOnly={
+              project.mobileOk === false ||
+              (project.mobileOk === undefined && project.embedType === 'unity')
+            }
+            onWatchVideo={hasVideo ? () => setMediaTab('video') : undefined}
+          />
+        ) : null}
+
+        {showVideo ? (
+          <AspectRatio ratio={16 / 9}>
+            <Box
+              className="media-matte"
+              width="100%"
+              height="100%"
+              style={{ borderRadius: 'var(--radius-3)', overflow: 'hidden' }}
+            >
+              <video
+                key={project.videoUrl}
+                src={project.videoUrl}
+                poster={project.posterUrl}
+                aria-label={`${project.title} video demo`}
+                controls
+                playsInline
+                preload="metadata"
+                className="media-contain"
+              />
+            </Box>
+          </AspectRatio>
+        ) : null}
+
+        {displayedShot ? (
+          <Box asChild m="0">
+            <figure key={displayedShot.src}>
+              <AspectRatio ratio={16 / 9}>
+                <Box
+                  className="media-matte"
+                  width="100%"
+                  height="100%"
+                  style={{ borderRadius: 'var(--radius-3)', overflow: 'hidden' }}
+                >
+                  <img src={displayedShot.src} alt="" className="media-contain" />
+                </Box>
+              </AspectRatio>
+              <Text as="p" size="2" color="gray" mt="2">
+                {displayedShot.caption}
+              </Text>
+              <Flex wrap="wrap" gap="2" mt="3" role="group" aria-label="Choose a screenshot">
                 {project.gallery?.map((shot, index) => (
-                  <button
+                  <Button
                     key={shot.src}
                     type="button"
-                    onClick={() => setActiveShotIndex(index)}
+                    size="1"
+                    variant={index === activeShotIndex ? 'solid' : 'surface'}
+                    color={index === activeShotIndex ? undefined : 'gray'}
                     aria-pressed={index === activeShotIndex}
                     aria-label={`Screenshot ${index + 1}: ${shot.caption}`}
-                    className="choice w-11"
+                    onClick={() => setActiveShotIndex(index)}
                   >
                     {index + 1}
-                  </button>
+                  </Button>
                 ))}
-              </div>
+              </Flex>
             </figure>
-          )}
-          {!showLive && !showVideo && !displayedShot && project.posterUrl && (
-            <div className="media-stage aspect-video overflow-hidden">
+          </Box>
+        ) : null}
+
+        {!showLive && !showVideo && !displayedShot && project.posterUrl ? (
+          <AspectRatio ratio={16 / 9}>
+            <Box
+              className="media-matte"
+              width="100%"
+              height="100%"
+              style={{ borderRadius: 'var(--radius-3)', overflow: 'hidden' }}
+            >
               <ProjectCardVisual project={project} />
-            </div>
-          )}
+            </Box>
+          </AspectRatio>
+        ) : null}
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <Grid columns={{ initial: '1', sm: '2' }} gap="5" mt="5">
+          <Box asChild>
             <section>
-              <h3 className="font-bold">The problem</h3>
-              <p className="supporting-text mt-1 text-sm leading-relaxed">{project.problem}</p>
+              <Heading as="h3" size="3" mb="1">
+                The problem
+              </Heading>
+              <Text as="p" size="2" color="gray">
+                {project.problem}
+              </Text>
             </section>
+          </Box>
+          <Box asChild>
             <section>
-              <h3 className="font-bold">What I built</h3>
-              <p className="supporting-text mt-1 text-sm leading-relaxed">{project.solution}</p>
+              <Heading as="h3" size="3" mb="1">
+                What I built
+              </Heading>
+              <Text as="p" size="2" color="gray">
+                {project.solution}
+              </Text>
             </section>
-          </div>
+          </Box>
+        </Grid>
 
-          {project.highlights.length > 0 && (
-            <section className="mt-5">
-              <h3 className="font-bold">How it works</h3>
-              <ul className="supporting-text mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                {project.highlights.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+        {project.highlights.length > 0 ? (
+          <Box asChild mt="4">
+            <section>
+              <Heading as="h3" size="3" mb="2">
+                How it works
+              </Heading>
+              <Box asChild m="0" pl="4">
+                <ul style={{ display: 'grid', gap: '0.25rem' }}>
+                  {project.highlights.map((item) => (
+                    <li key={item}>
+                      <Text size="2" color="gray">
+                        {item}
+                      </Text>
+                    </li>
+                  ))}
+                </ul>
+              </Box>
             </section>
-          )}
+          </Box>
+        ) : null}
 
-          {project.stack.length > 0 && (
-            <p className="supporting-text mt-4 text-sm"><strong>Stack:</strong> {project.stack.join(', ')}</p>
-          )}
+        {project.stack.length > 0 ? (
+          <Text as="p" size="2" color="gray" mt="4">
+            <Strong>Stack:</Strong> {project.stack.join(', ')}
+          </Text>
+        ) : null}
 
-          {(project.disclosureNote || project.aiDirectedNote) && (
-            <div className="section-tint mt-4 space-y-1 rounded-xl p-3 text-sm leading-relaxed">
-              {project.disclosureNote && <p>{project.disclosureNote}</p>}
-              {project.aiDirectedNote && <p>{project.aiDirectedNote}</p>}
-            </div>
-          )}
+        {project.disclosureNote || project.aiDirectedNote ? (
+          <Callout.Root color="gray" variant="surface" size="1" mt="4">
+            <Callout.Icon>
+              <InfoCircledIcon aria-hidden="true" />
+            </Callout.Icon>
+            <Callout.Text>
+              {project.disclosureNote ? (
+                <Text as="span" style={{ display: 'block' }}>
+                  {project.disclosureNote}
+                </Text>
+              ) : null}
+              {project.aiDirectedNote ? (
+                <Text as="span" style={{ display: 'block' }}>
+                  {project.aiDirectedNote}
+                </Text>
+              ) : null}
+            </Callout.Text>
+          </Callout.Root>
+        ) : null}
 
-          <div className="divider mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-4">
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">GitHub source</a>
-            {project.releaseUrl && (
-              <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer" className="text-link">Release {project.releaseTag}</a>
-            )}
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">{project.liveLabel ?? 'Project page'}</a>
-            )}
-          </div>
-        </div>
-      </div>
-    </dialog>
+        <Separator size="4" my="4" />
+
+        <Flex wrap="wrap" align="center" gap="3">
+          <Button asChild size="2">
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              GitHub source
+            </a>
+          </Button>
+          {project.releaseUrl ? (
+            <Button asChild size="2" variant="soft">
+              <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                Release {project.releaseTag}
+              </a>
+            </Button>
+          ) : null}
+          {project.liveUrl ? (
+            <Button asChild size="2" variant="soft">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                {project.liveLabel ?? 'Project page'}
+              </a>
+            </Button>
+          ) : null}
+        </Flex>
+      </Dialog.Content>
+    </Dialog.Root>
   );
 }

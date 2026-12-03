@@ -1,20 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+import { FileTextIcon, GitHubLogoIcon, LinkedInLogoIcon, PlayIcon } from '@radix-ui/react-icons';
+import {
+  AspectRatio,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Heading,
+  Inset,
+  Section,
+  Separator,
+  Tabs,
+  Text,
+} from '@radix-ui/themes';
 import { PORTFOLIO_HERO, PROFILE, PROJECTS } from '../data/portfolio';
 import type { ProjectItem } from '../types';
-import { UnderlineTabs } from './UnderlineTabs';
 
 interface HeroShowreelProps {
-  onOpenProject: (project: ProjectItem) => void;
+  onOpenProject: (project: ProjectItem, trigger: HTMLButtonElement) => void;
 }
 
 const REEL_PROJECTS = PROJECTS.filter((project) => project.featuredInReel);
 
 export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
-  const [activeReelId, setActiveReelId] = useState(REEL_PROJECTS[0]?.id);
+  const [activeReelId, setActiveReelId] = useState(REEL_PROJECTS[0]?.id ?? '');
   const [playingSource, setPlayingSource] = useState<string | null>(null);
   const playerRef = useRef<HTMLVideoElement>(null);
-  const activeProject = REEL_PROJECTS.find((project) => project.id === activeReelId) ?? REEL_PROJECTS[0];
+  const activeProject =
+    REEL_PROJECTS.find((project) => project.id === activeReelId) ?? REEL_PROJECTS[0];
 
   useEffect(() => {
     if (playingSource) {
@@ -28,99 +41,153 @@ export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
   };
 
   return (
-    <section id="top" className="hero-section divider border-b">
-      <div className="page-width page-section grid items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-12 xl:gap-16">
-        <div>
-          <p className="supporting-text mb-4 text-sm font-semibold">{PROFILE.location}</p>
+    <Section id="top" size={{ initial: '2', sm: '3' }}>
+      <Flex direction="column" gap="4">
+        <Heading as="h1" size={{ initial: '7', sm: '8' }} weight="bold" style={{ maxWidth: '24ch' }}>
+          {PORTFOLIO_HERO.headline}
+        </Heading>
 
-          <h1 className="hero-enter-1 hero-title max-w-xl">{PORTFOLIO_HERO.headline}</h1>
-          <p className="hero-enter-2 mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{PORTFOLIO_HERO.subcopy}</p>
+        <Text as="p" size={{ initial: '3', sm: '4' }} color="gray" style={{ maxWidth: '62ch' }}>
+          {PORTFOLIO_HERO.subcopy}
+        </Text>
 
-          <ul className="hero-enter-2 supporting-text mt-5 list-disc space-y-1 pl-5 text-sm">
-            {PORTFOLIO_HERO.highlightPoints.map((point) => <li key={point}>{point}</li>)}
+        <Box asChild m="0" pl="4">
+          <ul style={{ display: 'grid', gap: '0.25rem' }}>
+            {PORTFOLIO_HERO.highlightPoints.map((point) => (
+              <li key={point}>
+                <Text size="2" color="gray">
+                  {point}
+                </Text>
+              </li>
+            ))}
           </ul>
+        </Box>
 
-          <div className="hero-enter-3 mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="button button-primary">
+        <Text as="p" size="2" color="gray">
+          {PROFILE.location}
+        </Text>
+
+        <Flex wrap="wrap" gap="3" align="center" pt="1">
+          <Button asChild size="3">
+            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">
+              <FileTextIcon aria-hidden="true" />
               View Resume (PDF)
             </a>
-            <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer" className="text-link">
+          </Button>
+          <Button asChild size="3" variant="surface" color="gray">
+            <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer">
+              <LinkedInLogoIcon aria-hidden="true" />
               LinkedIn
             </a>
-            <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer" className="text-link">
+          </Button>
+          <Button asChild size="3" variant="surface" color="gray">
+            <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer">
+              <GitHubLogoIcon aria-hidden="true" />
               GitHub
             </a>
-          </div>
-        </div>
+          </Button>
+        </Flex>
+      </Flex>
 
-        {activeProject && (
-          <section aria-label="Project demos" className="hero-enter-reel min-w-0 px-1 lg:mt-3">
-            <div className="hero-reel media-stage relative aspect-video overflow-hidden">
-              {playingSource ? (
-                <video
-                  key={playingSource}
-                  ref={playerRef}
-                  src={playingSource}
-                  poster={activeProject.posterUrl}
-                  aria-label={`${activeProject.title} video demo`}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full rounded-[inherit] object-contain"
-                />
-              ) : (
-                <>
-                  {activeProject.posterUrl && (
-                    <img src={activeProject.posterUrl} alt="" className="h-full w-full rounded-[inherit] object-cover" />
-                  )}
-                  {activeProject.videoUrl && (
-                    <button
+      {activeProject ? (
+        <Box asChild mt="6">
+          <section aria-label="Project demos">
+            <Tabs.Root value={activeProject.id} onValueChange={handleSelectReel}>
+              <Tabs.List wrap="wrap" size="2">
+                {REEL_PROJECTS.map((project) => (
+                  <Tabs.Trigger key={project.id} value={project.id}>
+                    {project.reelLabel ?? project.title}
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+
+              <Card size="3" variant="surface" mt="3">
+                <Inset clip="padding-box" side="top" pb="current">
+                  <AspectRatio ratio={16 / 9}>
+                    <Box className="media-matte" position="relative" width="100%" height="100%">
+                      {playingSource ? (
+                        <video
+                          key={playingSource}
+                          ref={playerRef}
+                          src={playingSource}
+                          poster={activeProject.posterUrl}
+                          aria-label={`${activeProject.title} video demo`}
+                          controls
+                          autoPlay
+                          playsInline
+                          className="media-contain"
+                        />
+                      ) : (
+                        <>
+                          {activeProject.posterUrl ? (
+                            <img
+                              src={activeProject.posterUrl}
+                              alt=""
+                              className="media-cover"
+                            />
+                          ) : null}
+                          {activeProject.videoUrl ? (
+                            <Button
+                              type="button"
+                              size="2"
+                              variant="solid"
+                              aria-label={`Play demo for ${activeProject.title}`}
+                              onClick={() => setPlayingSource(activeProject.videoUrl ?? null)}
+                              style={{ position: 'absolute', bottom: '0.75rem', left: '0.75rem' }}
+                            >
+                              <PlayIcon aria-hidden="true" />
+                              Play demo
+                            </Button>
+                          ) : null}
+                        </>
+                      )}
+                    </Box>
+                  </AspectRatio>
+                </Inset>
+
+                <Heading as="h2" size="4">
+                  {activeProject.title}
+                </Heading>
+                <Text as="p" size="2" color="gray" mt="1">
+                  {activeProject.tagline}
+                </Text>
+                {activeProject.disclosureNote ? (
+                  <Text as="p" size="2" color="gray" mt="2">
+                    {activeProject.disclosureNote}
+                  </Text>
+                ) : null}
+
+                <Separator size="4" my="3" />
+
+                <Flex wrap="wrap" gap="3" align="center">
+                  <Button
+                    type="button"
+                    variant="soft"
+                    size="2"
+                    onClick={(event) => {
+                      setPlayingSource(null);
+                      onOpenProject(activeProject, event.currentTarget);
+                    }}
+                  >
+                    View case study
+                  </Button>
+                  {activeProject.loopVideoUrl ? (
+                    <Button
                       type="button"
-                      aria-label={`Play demo for ${activeProject.title}`}
-                      onClick={() => setPlayingSource(activeProject.videoUrl ?? null)}
-                      className="button button-primary absolute bottom-3 left-3"
+                      variant="ghost"
+                      color="gray"
+                      size="2"
+                      onClick={() => setPlayingSource(activeProject.loopVideoUrl ?? null)}
                     >
-                      <Play size={16} aria-hidden="true" /> Play demo
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-            <div className="grid gap-1 pt-3">
-              <h2 className="text-base font-bold">{activeProject.title}</h2>
-              <p className="supporting-text text-sm leading-relaxed">{activeProject.tagline}</p>
-              {activeProject.disclosureNote && (
-                <p className="supporting-text mt-1 text-sm">{activeProject.disclosureNote}</p>
-              )}
-              <div className="divider mt-2 flex flex-wrap gap-x-4 border-t pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPlayingSource(null);
-                    onOpenProject(activeProject);
-                  }}
-                  className="text-link"
-                >
-                  View case study
-                </button>
-                {activeProject.loopVideoUrl && (
-                  <button type="button" className="text-link" onClick={() => setPlayingSource(activeProject.loopVideoUrl ?? null)}>
-                    Play short teaser
-                  </button>
-                )}
-              </div>
-            </div>
-            <div className="mt-5">
-              <UnderlineTabs
-                label="Select demo project"
-                items={REEL_PROJECTS.map((project) => ({ id: project.id, label: project.reelLabel ?? project.title }))}
-                activeId={activeProject.id}
-                onSelect={handleSelectReel}
-              />
-            </div>
+                      Play short teaser
+                    </Button>
+                  ) : null}
+                </Flex>
+              </Card>
+            </Tabs.Root>
           </section>
-        )}
-      </div>
-    </section>
+        </Box>
+      ) : null}
+    </Section>
   );
 }

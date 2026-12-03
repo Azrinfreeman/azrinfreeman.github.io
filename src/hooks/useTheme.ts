@@ -6,11 +6,22 @@ function readInitialTheme(): ThemeMode {
 }
 
 function applyTheme(nextTheme: ThemeMode) {
-  document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+  const root = document.documentElement;
+  root.classList.toggle('dark', nextTheme === 'dark');
+  root.classList.toggle('light', nextTheme === 'light');
+  root.style.colorScheme = nextTheme;
+
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColor) {
-    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim();
+    const themeRoot = document.querySelector('.radix-themes') ?? root;
+    const computedBg = getComputedStyle(themeRoot).getPropertyValue('--color-background').trim();
+    if (computedBg) {
+      themeColor.content = computedBg;
+    } else {
+      themeColor.content = nextTheme === 'dark' ? '#111210' : '#ffffff';
+    }
   }
+
   try {
     localStorage.setItem('theme', nextTheme);
   } catch {

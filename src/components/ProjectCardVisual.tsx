@@ -1,3 +1,4 @@
+import { Flex } from '@radix-ui/themes';
 import type { ProjectItem } from '../types';
 
 interface ProjectCardVisualProps {
@@ -10,18 +11,23 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
   }
 
   const isAppIcon = project.visualVariant === 'betternotes';
-  const fit = project.id === 'monitor-remote' ? 'object-contain' : 'object-cover';
+  const fitClass = project.id === 'monitor-remote' ? 'media-contain' : 'media-cover';
 
   if (isAppIcon) {
     return (
-      <div className="grid h-full place-items-center bg-[var(--bg-elevated)]">
+      <Flex
+        align="center"
+        justify="center"
+        height="100%"
+        style={{ backgroundColor: 'var(--gray-3)' }}
+      >
         <img
           src={project.posterUrl}
           alt="BetterNotes app icon"
           loading="lazy"
-          className="size-20 rounded-xl"
+          style={{ width: 80, height: 80, borderRadius: 'var(--radius-3)' }}
         />
-      </div>
+      </Flex>
     );
   }
 
@@ -30,7 +36,7 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
       src={project.posterUrl}
       alt=""
       loading="lazy"
-      className={`h-full w-full ${fit}`}
+      className={fitClass}
     />
   );
 }

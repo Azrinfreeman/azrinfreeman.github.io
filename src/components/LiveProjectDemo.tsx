@@ -1,4 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  EnterFullScreenIcon,
+  InfoCircledIcon,
+  OpenInNewWindowIcon,
+  PlayIcon,
+  ReloadIcon,
+} from '@radix-ui/react-icons';
+import { Box, Button, Callout, Card, Flex, Inset, SegmentedControl, Text } from '@radix-ui/themes';
 
 interface LiveProjectDemoProps {
   title: string;
@@ -16,15 +24,22 @@ function DemoFrame({ title, url, unity }: { title: string; url: string; unity: b
       return;
     }
     const timer = window.setTimeout(() => setStatus('slow'), 12000);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [status]);
 
   return (
     <>
-      <div className="supporting-text text-sm" role="status">
-        {status === 'loading' && 'Loading demo…'}
-        {status === 'slow' && 'The demo is taking a while. You can reload it or open it in a new tab.'}
-      </div>
+      <Box role="status" px="3" py="2" style={{ borderBottom: '1px solid var(--gray-a4)' }}>
+        <Text size="2" color="gray">
+          {status === 'loading' ? 'Loading demo…' : null}
+          {status === 'slow'
+            ? 'The demo is taking a while. You can reload it or open it in a new tab.'
+            : null}
+          {status === 'loaded' ? `${title} live preview` : null}
+        </Text>
+      </Box>
       <iframe
         title={`${title} live demo`}
         src={url}
@@ -33,13 +48,19 @@ function DemoFrame({ title, url, unity }: { title: string; url: string; unity: b
         referrerPolicy="no-referrer"
         onLoad={() => setStatus('loaded')}
         inert={status === 'loading'}
-        className={`live-demo-frame w-full border-0 bg-white ${unity ? 'h-[640px]' : ''}`}
+        className={unity ? 'live-demo-frame live-demo-frame--unity' : 'live-demo-frame'}
       />
     </>
   );
 }
 
-export function LiveProjectDemo({ title, url, desktopOnly, unity, onWatchVideo }: LiveProjectDemoProps) {
+export function LiveProjectDemo({
+  title,
+  url,
+  desktopOnly,
+  unity,
+  onWatchVideo,
+}: LiveProjectDemoProps) {
   const [frameVersion, setFrameVersion] = useState(0);
   const [frameSize, setFrameSize] = useState<'desktop' | 'phone'>('desktop');
   const [fullscreenError, setFullscreenError] = useState(false);
@@ -56,43 +77,106 @@ export function LiveProjectDemo({ title, url, desktopOnly, unity, onWatchVideo }
   }
 
   return (
-    <section aria-label={`${title} live demo`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setFrameVersion((previous) => previous + 1)}
-          className={`button ${demoLoaded ? '' : 'button-primary'} ${unity ? 'hidden min-[1080px]:inline-flex' : ''}`}
-        >
-          {demoLoaded ? 'Reload demo' : 'Load demo'}
-        </button>
-        <a href={url} target="_blank" rel="noopener noreferrer" className="button">Open in new tab</a>
-        {onWatchVideo && (
-          <button type="button" onClick={onWatchVideo} className="text-link">Watch video</button>
-        )}
-      </div>
+    <Box asChild>
+      <section aria-label={`${title} live demo`}>
+        <Flex wrap="wrap" align="center" gap="2">
+          <Button
+            type="button"
+            variant={demoLoaded ? 'surface' : 'solid'}
+            color={demoLoaded ? 'gray' : undefined}
+            size="2"
+            onClick={() => setFrameVersion((previous) => previous + 1)}
+            className={unity ? 'unity-desktop-only-inline' : undefined}
+          >
+            {demoLoaded ? <ReloadIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
+            {demoLoaded ? 'Reload demo' : 'Load demo'}
+          </Button>
+          <Button asChild variant="surface" color="gray" size="2">
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <OpenInNewWindowIcon aria-hidden="true" />
+              Open in new tab
+            </a>
+          </Button>
+          {onWatchVideo ? (
+            <Button type="button" variant="ghost" color="gray" size="2" onClick={onWatchVideo}>
+              Watch video
+            </Button>
+          ) : null}
+        </Flex>
 
-      {desktopOnly && <p className="supporting-text mt-2 text-sm">Best on desktop with a keyboard and mouse.</p>}
+        {desktopOnly ? (
+          <Callout.Root size="1" color="gray" variant="surface" mt="3">
+            <Callout.Icon>
+              <InfoCircledIcon aria-hidden="true" />
+            </Callout.Icon>
+            <Callout.Text>Best on desktop with a keyboard and mouse.</Callout.Text>
+          </Callout.Root>
+        ) : null}
 
-      {demoLoaded && (
-        <div className={unity ? 'hidden min-[1080px]:block' : undefined}>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {!desktopOnly && (
-              <div role="group" aria-label="Preview width" className="hidden gap-2 sm:flex">
-                <button type="button" className="choice" aria-pressed={frameSize === 'desktop'} onClick={() => setFrameSize('desktop')}>Desktop</button>
-                <button type="button" className="choice" aria-pressed={frameSize === 'phone'} onClick={() => setFrameSize('phone')}>Phone</button>
-              </div>
-            )}
-            {document.fullscreenEnabled && (
-              <button type="button" className="button" onClick={enterFullscreen}>Fullscreen</button>
-            )}
-          </div>
-          {fullscreenError && <p className="supporting-text mt-2 text-sm" role="status">Fullscreen is unavailable. Open the demo in a new tab.</p>}
-          <div ref={frameRef} className={`live-demo-stage panel mx-auto mt-3 overflow-hidden ${frameSize === 'phone' ? 'live-demo-phone max-w-[390px]' : ''}`}>
-            <DemoFrame key={frameVersion} title={title} url={url} unity={unity} />
-          </div>
-          <p className="supporting-text mt-2 text-sm">If the preview is blank or a feature needs browser storage, open the demo in a new tab.</p>
-        </div>
-      )}
-    </section>
+        {demoLoaded ? (
+          <Box mt="3" className={unity ? 'unity-desktop-only' : undefined}>
+            <Flex wrap="wrap" align="center" gap="3" mb="3">
+              {!desktopOnly ? (
+                <Box display={{ initial: 'none', sm: 'block' }}>
+                  <SegmentedControl.Root
+                    value={frameSize}
+                    onValueChange={(value) => setFrameSize(value as 'desktop' | 'phone')}
+                    size="1"
+                    aria-label="Preview width"
+                  >
+                    <SegmentedControl.Item value="desktop">Desktop</SegmentedControl.Item>
+                    <SegmentedControl.Item value="phone">Phone</SegmentedControl.Item>
+                  </SegmentedControl.Root>
+                </Box>
+              ) : null}
+
+              {document.fullscreenEnabled ? (
+                <Button
+                  type="button"
+                  variant="surface"
+                  color="gray"
+                  size="1"
+                  onClick={enterFullscreen}
+                >
+                  <EnterFullScreenIcon aria-hidden="true" />
+                  Fullscreen
+                </Button>
+              ) : null}
+            </Flex>
+
+            {fullscreenError ? (
+              <Callout.Root size="1" color="gray" variant="surface" mb="3" role="status">
+                <Callout.Icon>
+                  <InfoCircledIcon aria-hidden="true" />
+                </Callout.Icon>
+                <Callout.Text>
+                  Fullscreen is unavailable. Open the demo in a new tab.
+                </Callout.Text>
+              </Callout.Root>
+            ) : null}
+
+            <Box
+              ref={frameRef}
+              mx="auto"
+              className={
+                frameSize === 'phone' ? 'live-demo-stage live-demo-phone' : 'live-demo-stage'
+              }
+              style={{ maxWidth: frameSize === 'phone' ? '390px' : undefined }}
+            >
+              <Card size="1" variant="surface">
+                <Inset clip="padding-box" side="all">
+                  <DemoFrame key={frameVersion} title={title} url={url} unity={unity} />
+                </Inset>
+              </Card>
+            </Box>
+
+            <Text as="p" size="2" color="gray" mt="2">
+              If the preview is blank or a feature needs browser storage, open the demo in a new
+              tab.
+            </Text>
+          </Box>
+        ) : null}
+      </section>
+    </Box>
   );
 }

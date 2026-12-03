@@ -1,6 +1,6 @@
+import { Box, Button, Flex, Heading, Link, Section, Tabs, Text } from '@radix-ui/themes';
 import { HIRE_AUDIENCE_PRESETS, PROFILE } from '../data/hire';
 import type { AudienceMode } from '../types';
-import { UnderlineTabs } from './UnderlineTabs';
 
 interface HireHeroProps {
   audience: AudienceMode;
@@ -8,53 +8,70 @@ interface HireHeroProps {
 }
 
 export function HireHero({ audience, onSelectAudience }: HireHeroProps) {
-  const preset = HIRE_AUDIENCE_PRESETS.find((item) => item.id === audience) ?? HIRE_AUDIENCE_PRESETS[0];
+  const preset =
+    HIRE_AUDIENCE_PRESETS.find((item) => item.id === audience) ?? HIRE_AUDIENCE_PRESETS[0];
   const secondaryIsExternal = preset.secondaryCtaHref.startsWith('http');
 
   return (
-    <section id="top" className="hero-section divider border-b">
-      <div className="page-width page-section">
-        <p className="supporting-text mb-4 text-sm font-semibold">{PROFILE.location}</p>
-
-        <div className="hero-enter-1 mb-6">
-          <UnderlineTabs
-            label="Switch the page focus"
-            items={HIRE_AUDIENCE_PRESETS.map((item) => ({ id: item.id, label: item.label }))}
-            activeId={audience}
-            onSelect={onSelectAudience}
-          />
-        </div>
-
-        <div aria-hidden="true" className="headline-stack hero-enter-1 hero-title max-w-xl">
+    <Section id="top" size={{ initial: '2', sm: '3' }}>
+      <Tabs.Root
+        value={audience}
+        onValueChange={(value) => onSelectAudience(value as AudienceMode)}
+        mb="4"
+      >
+        <Tabs.List size="2" aria-label="Switch the page focus">
           {HIRE_AUDIENCE_PRESETS.map((item) => (
-            <span key={item.id} data-active={item.id === audience}>
-              {item.headline}
-            </span>
+            <Tabs.Trigger key={item.id} value={item.id}>
+              {item.label}
+            </Tabs.Trigger>
           ))}
-        </div>
-        <h1 className="sr-only">{preset.headline}</h1>
-        <p className="hero-enter-2 mt-5 max-w-[46ch] leading-relaxed sm:text-lg">{preset.subcopy}</p>
+        </Tabs.List>
+      </Tabs.Root>
 
-        <ul className="hero-enter-2 supporting-text mt-5 list-disc space-y-1 pl-5 text-sm">
-          {preset.highlightPoints.map((point) => <li key={point}>{point}</li>)}
-        </ul>
+      <Flex direction="column" gap="4">
+        <Heading as="h1" size={{ initial: '7', sm: '8' }} weight="bold" style={{ maxWidth: '24ch' }}>
+          {preset.headline}
+        </Heading>
 
-        <div className="hero-enter-3 mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a href="#estimate" className="button button-primary">{preset.primaryCtaLabel}</a>
-          <a
-            href={preset.secondaryCtaHref}
-            target={secondaryIsExternal ? '_blank' : undefined}
-            rel={secondaryIsExternal ? 'noopener noreferrer' : undefined}
-            className="text-link"
-          >
-            {preset.secondaryCtaLabel}
-          </a>
-        </div>
+        <Text as="p" size={{ initial: '3', sm: '4' }} color="gray" style={{ maxWidth: '60ch' }}>
+          {preset.subcopy}
+        </Text>
 
-        <p className="supporting-text hero-enter-3 mt-4 text-sm">
-          Want to see the work itself? <a href="/#projects" className="text-link">View the full portfolio</a>.
-        </p>
-      </div>
-    </section>
+        <Box asChild m="0" pl="4">
+          <ul style={{ display: 'grid', gap: '0.25rem' }}>
+            {preset.highlightPoints.map((point) => (
+              <li key={point}>
+                <Text size="2" color="gray">
+                  {point}
+                </Text>
+              </li>
+            ))}
+          </ul>
+        </Box>
+
+        <Text as="p" size="2" color="gray">
+          {PROFILE.location}
+        </Text>
+
+        <Flex wrap="wrap" align="center" gap="3" pt="1">
+          <Button asChild size="3">
+            <a href="#estimate">{preset.primaryCtaLabel}</a>
+          </Button>
+          <Button asChild size="3" variant="surface" color="gray">
+            <a
+              href={preset.secondaryCtaHref}
+              target={secondaryIsExternal ? '_blank' : undefined}
+              rel={secondaryIsExternal ? 'noopener noreferrer' : undefined}
+            >
+              {preset.secondaryCtaLabel}
+            </a>
+          </Button>
+        </Flex>
+
+        <Text as="p" size="2" color="gray">
+          Want to see the work itself? <Link href="/#projects">View the full portfolio</Link>.
+        </Text>
+      </Flex>
+    </Section>
   );
 }

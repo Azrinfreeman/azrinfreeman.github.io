@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Box, Button, Card, Code, Flex, Heading, Text } from '@radix-ui/themes';
 
 function readWorkerEndpoint() {
   try {
@@ -16,7 +17,9 @@ function readWorkerEndpoint() {
 const workerEndpoint = readWorkerEndpoint();
 
 export function StripeSandbox() {
-  const [returnSessionId] = useState(() => new URLSearchParams(window.location.search).get('stripe_demo'));
+  const [returnSessionId] = useState(() =>
+    new URLSearchParams(window.location.search).get('stripe_demo'),
+  );
   const [checkoutUrl, setCheckoutUrl] = useState<string>();
   const [checkoutId, setCheckoutId] = useState<string>();
   const [creating, setCreating] = useState(false);
@@ -30,6 +33,7 @@ export function StripeSandbox() {
     const controller = new AbortController();
     const url = new URL(workerEndpoint);
     url.searchParams.set('session_id', returnSessionId);
+
     async function readStatus() {
       try {
         const response = await fetch(url, { signal: controller.signal });
@@ -47,8 +51,11 @@ export function StripeSandbox() {
         }
       }
     }
+
     void readStatus();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+    };
   }, [returnSessionId]);
 
   async function createCheckout() {
@@ -86,17 +93,50 @@ export function StripeSandbox() {
   }
 
   return (
-    <section className="divider mt-6 border-t pt-5" aria-labelledby="stripe-sandbox-title">
-      <h3 className="font-bold" id="stripe-sandbox-title">Stripe test checkout</h3>
-      <p className="supporting-text mt-2 text-sm">Use test card 4242 4242 4242 4242, any future expiry date and any three-digit CVC. Use fictional contact details.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="button" onClick={createCheckout} disabled={creating}>
-          {creating ? 'Creating test session…' : 'Create a test session'}
-        </button>
-        {checkoutUrl && <a href={checkoutUrl} rel="noreferrer" className="button button-primary">Continue to Stripe</a>}
-      </div>
-      <p role="status" className="supporting-text mt-2 text-sm">{status}</p>
-      {checkoutId && <code className="mt-1 block break-all text-sm">{checkoutId}</code>}
-    </section>
+    <Box asChild mt="4">
+      <section aria-labelledby="stripe-sandbox-title">
+        <Card size="2" variant="surface">
+          <Heading as="h3" id="stripe-sandbox-title" size="4" mb="2">
+            Stripe test checkout
+          </Heading>
+          <Text as="p" size="2" color="gray" mb="3">
+            Use test card 4242 4242 4242 4242, any future expiry date and any three-digit CVC. Use
+            fictional contact details.
+          </Text>
+          <Flex wrap="wrap" gap="2" align="center">
+            <Button
+              type="button"
+              variant="surface"
+              size="2"
+              onClick={createCheckout}
+              loading={creating}
+            >
+              {creating ? 'Creating test session…' : 'Create a test session'}
+            </Button>
+            {checkoutUrl ? (
+              <Button asChild size="2">
+                <a href={checkoutUrl} rel="noreferrer">
+                  Continue to Stripe
+                </a>
+              </Button>
+            ) : null}
+          </Flex>
+          <Box role="status" mt="2">
+            {status ? (
+              <Text size="2" color="gray">
+                {status}
+              </Text>
+            ) : null}
+          </Box>
+          {checkoutId ? (
+            <Box mt="2">
+              <Code size="2" variant="soft" style={{ overflowWrap: 'anywhere' }}>
+                {checkoutId}
+              </Code>
+            </Box>
+          ) : null}
+        </Card>
+      </section>
+    </Box>
   );
 }

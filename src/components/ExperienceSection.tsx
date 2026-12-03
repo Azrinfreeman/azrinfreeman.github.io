@@ -1,38 +1,61 @@
+import { Box, Grid, Heading, Section, Separator, Text } from '@radix-ui/themes';
 import { EDUCATION, EXPERIENCE } from '../data/portfolio';
 
 export function ExperienceSection() {
   return (
-    <section id="experience" tabIndex={-1} className="divider page-section border-t">
-      <div className="page-width-narrow grid gap-9 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-        <div>
-          <h2 className="section-title">Experience</h2>
-          <ol className="mt-5 space-y-5" role="list">
-            {EXPERIENCE.map((item) => (
-              <li key={item.id} className="divider grid border-t pt-4 first:border-t-0 first:pt-0">
-                <div>
-                  <h3 className="font-bold">{item.title}</h3>
-                  <p className="supporting-text mt-0.5 text-sm">{item.org}</p>
-                  <p className="supporting-text mt-0.5 text-sm">{item.meta}</p>
-                  <p className="supporting-text mt-2 text-sm leading-relaxed">{item.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <Section id="experience" tabIndex={-1} size={{ initial: '2', sm: '3' }}>
+      <Grid columns={{ initial: '1', lg: '1.15fr 0.85fr' }} gap="7">
+        <Box>
+          <Heading as="h2" size="6" mb="4">
+            Experience
+          </Heading>
+          <Box asChild m="0" p="0" style={{ listStyle: 'none' }}>
+            <ol role="list">
+              {EXPERIENCE.map((item, index) => (
+                <li key={item.id}>
+                  {index > 0 ? <Separator size="4" my="4" /> : null}
+                  <Heading as="h3" size="4" mb="1">
+                    {item.title}
+                  </Heading>
+                  <Text as="p" size="2" color="gray">
+                    {item.org}
+                  </Text>
+                  <Text as="p" size="2" color="gray" mb="2">
+                    {item.meta}
+                  </Text>
+                  <Text as="p" size="2" color="gray">
+                    {item.detail}
+                  </Text>
+                </li>
+              ))}
+            </ol>
+          </Box>
+        </Box>
 
-        <div>
-          <h2 className="section-title">Education</h2>
-          <ul className="mt-5 space-y-4" role="list">
-            {EDUCATION.map((item) => (
-              <li key={item.id} className="divider border-t pt-4 first:border-t-0 first:pt-0">
-                <h3 className="font-bold">{item.degree}</h3>
-                <p className="supporting-text mt-0.5 text-sm">{item.school}</p>
-                <p className="supporting-text mt-0.5 text-sm">{item.years}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+        <Box>
+          <Heading as="h2" size="6" mb="4">
+            Education
+          </Heading>
+          <Box asChild m="0" p="0" style={{ listStyle: 'none' }}>
+            <ul role="list">
+              {EDUCATION.map((item, index) => (
+                <li key={item.id}>
+                  {index > 0 ? <Separator size="4" my="4" /> : null}
+                  <Heading as="h3" size="4" mb="1">
+                    {item.degree}
+                  </Heading>
+                  <Text as="p" size="2" color="gray">
+                    {item.school}
+                  </Text>
+                  <Text as="p" size="2" color="gray">
+                    {item.years}
+                  </Text>
+                </li>
+              ))}
+            </ul>
+          </Box>
+        </Box>
+      </Grid>
+    </Section>
   );
 }
