@@ -1,8 +1,15 @@
 # Azrin Amran — Developer Portfolio (`azrinfreeman.github.io`)
 
-Live site: **https://azrinfreeman.github.io**
+## Live links
 
-Interactive freelance and software engineering portfolio built with **React, TypeScript, Vite, and Tailwind CSS**, automatically synced with public GitHub repositories tagged with `portfolio`.
+| Page | URL |
+|---|---|
+| Portfolio (default, for interviewers) | https://azrinfreeman.github.io/ |
+| Portfolio filtered to EdTech, Unity & AR | https://azrinfreeman.github.io/?category=edtech#projects |
+| Hire me (clients) | https://azrinfreeman.github.io/hire/ |
+| Hire me (education researchers) | https://azrinfreeman.github.io/hire/?for=researchers |
+
+Interactive software engineering portfolio, with a separate freelance page, built with **React, TypeScript, Vite, and Tailwind CSS**, automatically synced with public GitHub repositories tagged with `portfolio`.
 
 ## Two pages, one build
 
