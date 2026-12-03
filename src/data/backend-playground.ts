@@ -5,21 +5,25 @@ const DEMO_TOKEN = 'demo-session';
 export const PLAYGROUND_REQUESTS = {
   login: {
     label: 'Laravel sign-in',
+    stepLabel: 'Sign in',
     path: '/api/login',
     example: { email: DEMO_EMAIL, password: DEMO_PASSWORD },
   },
   appointment: {
     label: 'Book an appointment',
+    stepLabel: 'Book slot',
     path: '/api/appointments',
     example: { customer: 'Nur Aina', starts_at: '2027-04-15T02:00:00Z' },
   },
   checkout: {
     label: 'Create a Stripe Checkout session',
+    stepLabel: 'Checkout',
     path: '/api/checkout/sessions',
     example: { plan: 'monthly' },
   },
   webhook: {
     label: 'Replay a Stripe webhook',
+    stepLabel: 'Webhook',
     path: '/api/stripe/webhook',
     example: { id: 'evt_demo_001', type: 'checkout.session.completed', session_id: 'cs_demo_1' },
   },

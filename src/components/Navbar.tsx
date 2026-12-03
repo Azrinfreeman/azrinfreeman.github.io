@@ -1,31 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE } from '../data/profile';
 import type { ThemeMode } from '../types';
+
+export interface NavbarLink {
+  href: string;
+  label: string;
+}
+
+export interface NavbarCta {
+  href: string;
+  label: string;
+}
 
 interface NavbarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  brandHref?: string;
+  links: NavbarLink[];
+  cta?: NavbarCta;
 }
 
-const NAV_LINKS = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#playground', label: 'Playground' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'How I work' },
-  { href: '#contact', label: 'Contact' },
-];
-
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, brandHref = '#top', links, cta }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const isDark = theme === 'dark';
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) => document.getElementById(link.href.slice(1))).filter(
-      (element): element is HTMLElement => element !== null,
-    );
-    if (sections.length === 0) return;
+    const inPageLinks = links
+      .filter((link) => link.href.startsWith('#'))
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((element): element is HTMLElement => element !== null);
+    if (inPageLinks.length === 0) return;
     const observer = new IntersectionObserver(
       (entries) => {
         const topVisible = entries
@@ -35,24 +41,27 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       },
       { rootMargin: '-15% 0px -55% 0px' },
     );
-    sections.forEach((section) => observer.observe(section));
+    inPageLinks.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [links]);
+
+  const mobileLinks: NavbarLink[] =
+    cta && !links.some((link) => link.href === cta.href) ? [...links, cta] : [...links];
 
   return (
     <header className="divider sticky top-0 z-20 border-b bg-[var(--bg-canvas)]">
       <div className="page-width flex min-h-16 items-center justify-between gap-3">
-        <a href="#top" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-bold">
+        <a href={brandHref} className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-bold">
           <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-[var(--accent-fill)] font-display text-[var(--accent-on)]">A</span>
           {PROFILE.name}
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <a
-              key={link.href}
+              key={`${link.href}-${link.label}`}
               href={link.href}
-              data-active={activeSection === link.href.slice(1)}
+              data-active={link.href.startsWith('#') && activeSection === link.href.slice(1)}
               className="nav-link inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold"
             >
               {link.label}
@@ -82,7 +91,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           >
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
-          <a href="#estimate" className="button button-primary hidden whitespace-nowrap lg:inline-flex">Estimate a project</a>
+          {cta && (
+            <a href={cta.href} className="button button-primary hidden whitespace-nowrap lg:inline-flex">{cta.label}</a>
+          )}
         </div>
       </div>
 
@@ -93,9 +104,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         className="divider border-t bg-[var(--bg-surface)] lg:hidden"
       >
         <div className="page-width py-2">
-          {[...NAV_LINKS, { href: '#estimate', label: 'Estimate a project' }].map((link) => (
+          {mobileLinks.map((link) => (
             <a
-              key={link.href}
+              key={`${link.href}-${link.label}`}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               className="flex min-h-11 items-center text-sm font-medium hover:underline"

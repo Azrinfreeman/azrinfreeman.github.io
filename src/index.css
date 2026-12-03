@@ -120,22 +120,25 @@
   .response-status[data-tone="ok"] { background: var(--status-ok-bg); color: var(--status-ok-text); }
   .response-status[data-tone="error"] { background: var(--status-error-bg); color: var(--status-error-text); }
   .theme-track {
+    --track-padding: 2px;
+    --thumb-size: 0.875rem;
     display: grid;
-    width: 2.125rem;
     height: 1.25rem;
+    grid-template-columns: repeat(2, var(--thumb-size));
     align-items: center;
-    padding: 2px;
+    padding-inline: var(--track-padding);
     border: 1px solid var(--border-control);
     border-radius: 999px;
   }
   .theme-track::before {
     content: "";
-    width: 0.875rem;
-    height: 0.875rem;
+    width: var(--thumb-size);
+    height: var(--thumb-size);
     border-radius: 50%;
     background: var(--text-primary);
+    transition: translate var(--dur-base) var(--ease-out);
   }
-  [aria-checked="true"] .theme-track::before { justify-self: end; }
+  [aria-checked="true"] .theme-track::before { translate: 100%; }
   .project-card { transition: opacity var(--dur-base) var(--ease-out); }
   .media-stage { background: var(--media-matte); border-radius: var(--radius-panel); }
   .live-demo-frame { display: block; height: clamp(18rem, 62dvh, 37rem); }
@@ -257,19 +260,20 @@
     color: var(--accent-on);
   }
 
-  .pg-log-row {
-    display: grid;
-    grid-template-columns: minmax(11rem, 1.6fr) minmax(7rem, 1fr) minmax(6rem, 1fr);
-    gap: 0.75rem;
-    padding: 0.25rem 0;
-    overflow-wrap: break-word;
+  .pg-log th, .pg-log td {
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    vertical-align: top;
+    overflow-wrap: anywhere;
   }
 
+  .media-zoom { border: 1px solid var(--border-subtle); }
+  @media (hover: hover) and (pointer: fine) {
+    .media-zoom:hover { border-color: var(--border-control); }
+  }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .media-zoom img { transition: scale 280ms var(--ease-out); }
     .media-zoom:hover img { scale: 1.025; }
     .media-zoom { transition: border-color 280ms var(--ease-out); }
-    .media-zoom:hover { border-color: var(--border-control); }
   }
 
   .hero-tabs {

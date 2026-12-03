@@ -1,6 +1,6 @@
 export type ThemeMode = 'dark' | 'light';
 
-export type AudienceMode = 'client' | 'researcher' | 'recruiter';
+export type AudienceMode = 'client' | 'researcher';
 
 export type ProjectCategory = 'all' | 'mobile' | 'backend' | 'edtech' | 'tools';
 
@@ -47,7 +47,6 @@ export interface ProjectItem {
   liveLabel?: string;
   embedType?: DemoEmbed;
   mobileOk?: boolean;
-  similarEstimateType: EstimatorProjectType;
   aiDirectedNote?: string;
 }
 
@@ -57,7 +56,6 @@ export interface AudiencePreset {
   headline: string;
   subcopy: string;
   primaryCtaLabel: string;
-  primaryCtaAction: 'estimate' | 'edtech' | 'resume';
   secondaryCtaLabel: string;
   secondaryCtaHref: string;
   highlightPoints: string[];
@@ -80,7 +78,21 @@ export interface CommercialHighlightItem {
   roleMeta: string;
   summary: string;
   stack: string[];
-  estimateType: EstimatorProjectType;
+}
+
+export interface ExperienceItem {
+  id: string;
+  title: string;
+  org: string;
+  meta: string;
+  detail: string;
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  school: string;
+  years: string;
 }
 
 export interface EstimatorOption {

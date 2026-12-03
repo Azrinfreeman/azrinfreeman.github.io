@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azrin Amran, freelance developer: Flutter, Laravel, Unity & EdTech</title>
+    <meta
+      name="description"
+      content="Freelance software services by Azrin Amran: Flutter apps, PHP/Laravel APIs with Stripe billing, Unity 2D/3D/AR EdTech prototypes and AI bots. Scope your project with the estimator."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:title" content="Azrin Amran, freelance developer" />
+    <meta
+      property="og:description"
+      content="Flutter apps, PHP/Laravel APIs with Stripe billing, Unity EdTech prototypes and AI bots. Services, starting rates and a project estimator."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://azrinfreeman.github.io/hire/" />
+    <meta property="og:image" content="https://azrinfreeman.github.io/media/posters/evergreen.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f3f5f5" />
+    <script>
+      var stored;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {
+        // Use the system theme when browser storage is unavailable.
+      }
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#12191b';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/hire-main.tsx"></script>
+  </body>
+</html>

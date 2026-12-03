@@ -12,24 +12,25 @@
     <meta property="og:title" content="Azrin Amran, software developer" />
     <meta
       property="og:description"
-      content="Mobile apps, PHP/Laravel REST APIs, Stripe workflows, and interactive Unity/AI prototypes built and shipped fast."
+      content="Portfolio of Azrin Amran: Flutter mobile apps, PHP/Laravel REST APIs, Stripe workflows, and interactive Unity/AI prototypes."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azrinfreeman.github.io/" />
     <meta property="og:image" content="https://azrinfreeman.github.io/media/posters/evergreen.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f3f5f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12191b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f5f5" />
     <script>
+      var stored;
       try {
-        var stored = localStorage.getItem('theme');
-        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) {
-          document.documentElement.classList.add('dark');
-        }
+        stored = localStorage.getItem('theme');
       } catch {
-        // Light from the palette is the default when browser storage is unavailable.
+        // Use the system theme when browser storage is unavailable.
+      }
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').content = '#12191b';
       }
     </script>
   </head>
