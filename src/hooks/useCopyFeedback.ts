@@ -10,14 +10,23 @@ export function useCopyFeedback(successMessage: string, failureMessage: string) 
   const [copied, setCopied] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
   const timerRef = useRef<number | undefined>(undefined);
+  const mountedRef = useRef(true);
 
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const copy = useCallback(
     async (text: string) => {
       window.clearTimeout(timerRef.current);
       try {
         await navigator.clipboard.writeText(text);
+        // The clipboard prompt can outlast the component; skip updates once it unmounts.
+        if (!mountedRef.current) return;
         setCopied(true);
         setCopyStatus(successMessage);
         timerRef.current = window.setTimeout(() => {
@@ -25,6 +34,7 @@ export function useCopyFeedback(successMessage: string, failureMessage: string) 
           setCopyStatus('');
         }, RESET_DELAY_MS);
       } catch {
+        if (!mountedRef.current) return;
         setCopied(false);
         setCopyStatus(failureMessage);
       }

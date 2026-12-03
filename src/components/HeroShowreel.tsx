@@ -101,7 +101,7 @@ export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
                 ))}
               </Tabs.List>
 
-              <Tabs.Content value={activeProject.id}>
+              <Tabs.Content value={activeProject.id} tabIndex={-1}>
                 <Card size="3" variant="surface" mt="3">
                   <Inset clip="padding-box" side="top" pb="current">
                     <AspectRatio ratio={16 / 9}>

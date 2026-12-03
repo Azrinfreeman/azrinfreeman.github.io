@@ -139,7 +139,7 @@ export function ProjectShowcase({
           })}
         </Tabs.List>
 
-        <Tabs.Content value={activeCategory}>
+        <Tabs.Content value={activeCategory} tabIndex={-1}>
           {mediaProjects.length > 0 ? (
             <Grid columns={{ initial: '1', sm: '2', xl: '3' }} gap="4" mt="5">
               {mediaProjects.map((project) => {

@@ -26,7 +26,7 @@ export function HireHero({ audience, onSelectAudience }: HireHeroProps) {
           ))}
         </Tabs.List>
 
-        <Tabs.Content value={audience}>
+        <Tabs.Content value={audience} tabIndex={-1}>
           <Flex direction="column" gap="4">
             <Heading as="h1" size={{ initial: '7', sm: '8' }} weight="bold" style={{ maxWidth: '24ch' }}>
               {preset.headline}
