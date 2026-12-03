@@ -93,7 +93,7 @@ export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
         <Box asChild mt="6">
           <section aria-label="Project demos">
             <Tabs.Root value={activeProject.id} onValueChange={handleSelectReel}>
-              <Tabs.List wrap="wrap" size="2">
+              <Tabs.List wrap="wrap" size="2" aria-label="Choose a project demo">
                 {REEL_PROJECTS.map((project) => (
                   <Tabs.Trigger key={project.id} value={project.id}>
                     {project.reelLabel ?? project.title}
@@ -101,89 +101,91 @@ export function HeroShowreel({ onOpenProject }: HeroShowreelProps) {
                 ))}
               </Tabs.List>
 
-              <Card size="3" variant="surface" mt="3">
-                <Inset clip="padding-box" side="top" pb="current">
-                  <AspectRatio ratio={16 / 9}>
-                    <Box className="media-matte" position="relative" width="100%" height="100%">
-                      {playingSource ? (
-                        <video
-                          key={playingSource}
-                          ref={playerRef}
-                          src={playingSource}
-                          poster={activeProject.posterUrl}
-                          aria-label={`${activeProject.title} video demo`}
-                          controls
-                          autoPlay
-                          playsInline
-                          className="media-contain"
-                        />
-                      ) : (
-                        <>
-                          {activeProject.posterUrl ? (
-                            <img
-                              src={activeProject.posterUrl}
-                              alt=""
-                              className="media-cover"
-                            />
-                          ) : null}
-                          {activeProject.videoUrl ? (
-                            <Button
-                              type="button"
-                              size="2"
-                              variant="solid"
-                              aria-label={`Play demo for ${activeProject.title}`}
-                              onClick={() => setPlayingSource(activeProject.videoUrl ?? null)}
-                              style={{ position: 'absolute', bottom: '0.75rem', left: '0.75rem' }}
-                            >
-                              <PlayIcon aria-hidden="true" />
-                              Play demo
-                            </Button>
-                          ) : null}
-                        </>
-                      )}
-                    </Box>
-                  </AspectRatio>
-                </Inset>
+              <Tabs.Content value={activeProject.id}>
+                <Card size="3" variant="surface" mt="3">
+                  <Inset clip="padding-box" side="top" pb="current">
+                    <AspectRatio ratio={16 / 9}>
+                      <Box className="media-matte" position="relative" width="100%" height="100%">
+                        {playingSource ? (
+                          <video
+                            key={playingSource}
+                            ref={playerRef}
+                            src={playingSource}
+                            poster={activeProject.posterUrl}
+                            aria-label={`${activeProject.title} video demo`}
+                            controls
+                            autoPlay
+                            playsInline
+                            className="media-contain"
+                          />
+                        ) : (
+                          <>
+                            {activeProject.posterUrl ? (
+                              <img
+                                src={activeProject.posterUrl}
+                                alt=""
+                                className="media-cover"
+                              />
+                            ) : null}
+                            {activeProject.videoUrl ? (
+                              <Button
+                                type="button"
+                                size="2"
+                                variant="solid"
+                                aria-label={`Play demo for ${activeProject.title}`}
+                                onClick={() => setPlayingSource(activeProject.videoUrl ?? null)}
+                                style={{ position: 'absolute', bottom: '0.75rem', left: '0.75rem' }}
+                              >
+                                <PlayIcon aria-hidden="true" />
+                                Play demo
+                              </Button>
+                            ) : null}
+                          </>
+                        )}
+                      </Box>
+                    </AspectRatio>
+                  </Inset>
 
-                <Heading as="h2" size="4">
-                  {activeProject.title}
-                </Heading>
-                <Text as="p" size="2" color="gray" mt="1">
-                  {activeProject.tagline}
-                </Text>
-                {activeProject.disclosureNote ? (
-                  <Text as="p" size="2" color="gray" mt="2">
-                    {activeProject.disclosureNote}
+                  <Heading as="h2" size="4">
+                    {activeProject.title}
+                  </Heading>
+                  <Text as="p" size="2" color="gray" mt="1">
+                    {activeProject.tagline}
                   </Text>
-                ) : null}
+                  {activeProject.disclosureNote ? (
+                    <Text as="p" size="2" color="gray" mt="2">
+                      {activeProject.disclosureNote}
+                    </Text>
+                  ) : null}
 
-                <Separator size="4" my="3" />
+                  <Separator size="4" my="3" />
 
-                <Flex wrap="wrap" gap="3" align="center">
-                  <Button
-                    type="button"
-                    variant="soft"
-                    size="2"
-                    onClick={(event) => {
-                      setPlayingSource(null);
-                      onOpenProject(activeProject, event.currentTarget);
-                    }}
-                  >
-                    View case study
-                  </Button>
-                  {activeProject.loopVideoUrl ? (
+                  <Flex wrap="wrap" gap="3" align="center">
                     <Button
                       type="button"
-                      variant="ghost"
-                      color="gray"
+                      variant="soft"
                       size="2"
-                      onClick={() => setPlayingSource(activeProject.loopVideoUrl ?? null)}
+                      onClick={(event) => {
+                        setPlayingSource(null);
+                        onOpenProject(activeProject, event.currentTarget);
+                      }}
                     >
-                      Play short teaser
+                      View case study
                     </Button>
-                  ) : null}
-                </Flex>
-              </Card>
+                    {activeProject.loopVideoUrl ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        color="gray"
+                        size="2"
+                        onClick={() => setPlayingSource(activeProject.loopVideoUrl ?? null)}
+                      >
+                        Play short teaser
+                      </Button>
+                    ) : null}
+                  </Flex>
+                </Card>
+              </Tabs.Content>
             </Tabs.Root>
           </section>
         </Box>

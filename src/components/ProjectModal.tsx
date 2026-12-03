@@ -41,18 +41,18 @@ export function ProjectModal({ project, trigger, onClosed }: ProjectModalProps) 
   const displayedShot = mediaTab === 'gallery' ? project.gallery?.[activeShotIndex] : undefined;
   const showMediaChoices = (hasVideo && hasGallery) || Boolean(liveDemoUrl);
 
-  const handleOpenChange = (open: boolean) => {
-    if (!open) {
-      onClosed();
-    }
-  };
+  // Keep the dialog mounted until its exit animation ends; onCloseAutoFocus fires after it.
+  const [open, setOpen] = useState(true);
 
   return (
-    <Dialog.Root open onOpenChange={handleOpenChange}>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Content
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          trigger.focus();
+          if (trigger.isConnected) {
+            trigger.focus({ preventScroll: true });
+          }
+          onClosed();
         }}
         maxWidth={showUnityPreview ? '1080px' : '820px'}
         style={{ maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto' }}

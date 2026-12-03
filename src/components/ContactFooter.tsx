@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { CheckIcon, CopyIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 import {
   Box,
@@ -13,6 +12,7 @@ import {
   Separator,
   Text,
 } from '@radix-ui/themes';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { PROFILE } from '../data/profile';
 
 interface ContactFooterProps {
@@ -20,23 +20,12 @@ interface ContactFooterProps {
 }
 
 export function ContactFooter({ variant }: ContactFooterProps) {
-  const [copyStatus, setCopyStatus] = useState('');
-  const [copied, setCopied] = useState(false);
+  const { copied, copyStatus, copy } = useCopyFeedback(
+    'Email address copied.',
+    'Could not copy the address. Use the email link.',
+  );
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setCopyStatus('Email address copied.');
-    } catch {
-      setCopied(false);
-      setCopyStatus('Could not copy the address. Use the email link.');
-    }
-    window.setTimeout(() => {
-      setCopied(false);
-      setCopyStatus('');
-    }, 3000);
-  };
+  const handleCopyEmail = () => copy(PROFILE.email);
 
   const whatsappHref = `https://wa.me/${PROFILE.whatsappNumber}?text=${encodeURIComponent(
     "Hi Azrin, I'm reaching out from your portfolio site.",

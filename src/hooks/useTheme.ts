@@ -13,13 +13,9 @@ function applyTheme(nextTheme: ThemeMode) {
 
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColor) {
-    const themeRoot = document.querySelector('.radix-themes') ?? root;
-    const computedBg = getComputedStyle(themeRoot).getPropertyValue('--color-background').trim();
-    if (computedBg) {
-      themeColor.content = computedBg;
-    } else {
-      themeColor.content = nextTheme === 'dark' ? '#111210' : '#ffffff';
-    }
+    // Radix sage --color-background as sRGB hex. The meta tag needs a plain colour, and
+    // index.html and hire/index.html set the same values before first paint.
+    themeColor.content = nextTheme === 'dark' ? '#101211' : '#ffffff';
   }
 
   try {

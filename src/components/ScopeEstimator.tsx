@@ -23,6 +23,7 @@ import {
   Text,
   TextArea,
 } from '@radix-ui/themes';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { ESTIMATOR_OPTIONS, PROFILE } from '../data/hire';
 import type { Currency, DesignReadiness, EstimatorProjectType, EstimatorTier } from '../types';
 
@@ -48,8 +49,10 @@ export function ScopeEstimator({
   const [tier, setTier] = useState<EstimatorTier>('mvp');
   const [designReadiness, setDesignReadiness] = useState<DesignReadiness>('ready-specs');
   const [customNote, setCustomNote] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
-  const [copied, setCopied] = useState(false);
+  const { copied, copyStatus, copy } = useCopyFeedback(
+    'Brief copied.',
+    'Could not copy the brief. Open the brief preview to copy it manually.',
+  );
   const [briefOpen, setBriefOpen] = useState(false);
 
   const option =
@@ -83,20 +86,7 @@ export function ScopeEstimator({
     `Project Inquiry: ${option.shortLabel} (${tierTitle})`,
   )}&body=${encodeURIComponent(briefText)}`;
 
-  const handleCopyBrief = async () => {
-    try {
-      await navigator.clipboard.writeText(briefText);
-      setCopied(true);
-      setCopyStatus('Brief copied.');
-    } catch {
-      setCopied(false);
-      setCopyStatus('Could not copy the brief. Open the brief preview to copy it manually.');
-    }
-    window.setTimeout(() => {
-      setCopied(false);
-      setCopyStatus('');
-    }, 3000);
-  };
+  const handleCopyBrief = () => copy(briefText);
 
   return (
     <Section id="estimate" tabIndex={-1} size={{ initial: '2', sm: '3' }}>
@@ -159,10 +149,11 @@ export function ScopeEstimator({
 
           <Box asChild style={{ border: 0, margin: 0, padding: 0 }}>
             <fieldset>
-              <Text as="div" size="2" weight="bold" mb="2">
-                <legend>Scope</legend>
+              <Text asChild size="2" weight="bold" mb="2" style={{ display: 'block' }}>
+                <legend id="estimator-scope-label">Scope</legend>
               </Text>
               <RadioCards.Root
+                aria-labelledby="estimator-scope-label"
                 value={tier}
                 onValueChange={(value) => setTier(value as EstimatorTier)}
                 columns={{ initial: '1', sm: '3' }}
@@ -181,10 +172,11 @@ export function ScopeEstimator({
 
           <Box asChild style={{ border: 0, margin: 0, padding: 0 }}>
             <fieldset>
-              <Text as="div" size="2" weight="bold" mb="2">
-                <legend>Designs and requirements</legend>
+              <Text asChild size="2" weight="bold" mb="2" style={{ display: 'block' }}>
+                <legend id="estimator-design-label">Designs and requirements</legend>
               </Text>
               <RadioCards.Root
+                aria-labelledby="estimator-design-label"
                 value={designReadiness}
                 onValueChange={(value) => setDesignReadiness(value as DesignReadiness)}
                 columns={{ initial: '1', sm: '2' }}

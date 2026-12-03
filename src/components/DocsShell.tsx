@@ -129,14 +129,18 @@ export function DocsShell({
       return;
     }
 
+    // Track every section's latest state; a callback only reports the sections that changed.
+    const intersecting = new Map<Element, boolean>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const topVisible = visible[0];
+        for (const entry of entries) {
+          intersecting.set(entry.target, entry.isIntersecting);
+        }
+        const topVisible = inPageElements
+          .filter((section) => intersecting.get(section))
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
         if (topVisible) {
-          setActiveSection(topVisible.target.id);
+          setActiveSection(topVisible.id);
         }
       },
       { rootMargin: '-15% 0px -55% 0px' },

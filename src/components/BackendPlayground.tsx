@@ -79,9 +79,8 @@ export function BackendPlayground() {
         runs in this tab.
       </Text>
 
-      <Box asChild m="0" p="0" mt="4" style={{ listStyle: 'none' }}>
+      <Flex asChild wrap="wrap" gap="4" m="0" p="0" mt="4" style={{ listStyle: 'none' }}>
         <ol aria-label="Demo flow progress">
-          <Flex wrap="wrap" gap="4">
             {STEP_ORDER.map((id, index) => {
               const done = stepDone[id];
               const isCurrent = endpoint === id;
@@ -108,9 +107,8 @@ export function BackendPlayground() {
                 </li>
               );
             })}
-          </Flex>
         </ol>
-      </Box>
+      </Flex>
 
       <Card size="3" variant="surface" mt="4">
         <Grid columns={{ initial: '1', lg: '2' }} gap="6">

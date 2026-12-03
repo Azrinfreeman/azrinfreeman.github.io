@@ -45,7 +45,7 @@ body {
 }
 
 .media-matte {
-  background: #111210;
+  background: #101211;
 }
 
 .media-cover {
@@ -98,9 +98,23 @@ body {
   margin: 0;
 }
 
+.live-demo-phone:not(:fullscreen) {
+  max-width: 390px;
+}
+
+/* The frame sits inside Card > Inset, so each wrapper has to stretch too. */
+.live-demo-stage:fullscreen > .rt-Card,
+.live-demo-stage:fullscreen .rt-Inset {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 .live-demo-stage:fullscreen .live-demo-frame {
   flex: 1;
   min-height: 0;
+  height: auto;
 }
 
 .unity-desktop-only {

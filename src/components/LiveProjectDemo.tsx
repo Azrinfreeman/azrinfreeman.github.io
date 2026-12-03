@@ -161,7 +161,6 @@ export function LiveProjectDemo({
               className={
                 frameSize === 'phone' ? 'live-demo-stage live-demo-phone' : 'live-demo-stage'
               }
-              style={{ maxWidth: frameSize === 'phone' ? '390px' : undefined }}
             >
               <Card size="1" variant="surface">
                 <Inset clip="padding-box" side="all">
