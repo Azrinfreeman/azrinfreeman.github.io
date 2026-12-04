@@ -100,6 +100,7 @@ interface RawSyncedProject {
   releaseTag?: string;
   liveUrl?: string;
   liveLabel?: string;
+  extraLinks?: { label: string; url: string }[];
   embedType?: DemoEmbed;
   mobileOk?: boolean;
   primaryLanguage?: string;
@@ -149,6 +150,7 @@ function buildMergedProjects(): ProjectItem[] {
       releaseTag: raw.releaseTag ?? ov.releaseTag,
       liveUrl: ov.liveUrl ?? raw.liveUrl,
       liveLabel: ov.liveLabel ?? raw.liveLabel,
+      extraLinks: ov.extraLinks,
       embedType: ov.embedType ?? raw.embedType,
       mobileOk: ov.mobileOk ?? raw.mobileOk,
       primaryLanguage: raw.primaryLanguage,

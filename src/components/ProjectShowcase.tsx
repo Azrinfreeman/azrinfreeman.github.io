@@ -91,6 +91,17 @@ function LedgerRow({
                   {project.liveLabel ?? 'Project page'}
                 </Link>
               ) : null}
+              {project.extraLinks?.map((link) => (
+                <Link
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="2"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </Flex>
           </Box>
         </Flex>
@@ -245,6 +256,17 @@ export function ProjectShowcase({
                                 {project.liveLabel ?? 'Project page'}
                               </Link>
                             ) : null}
+                            {project.extraLinks?.map((link) => (
+                              <Link
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                size="2"
+                              >
+                                {link.label}
+                              </Link>
+                            ))}
                           </Flex>
                         </Box>
                       </Flex>
