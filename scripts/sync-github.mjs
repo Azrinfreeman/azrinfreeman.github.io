@@ -20,7 +20,9 @@ const BUNDLED_MEDIA = {
     posterUrl: '/media/posters/evergreen.webp',
     loopVideoUrl: '/media/videos/evergreen-loop.mp4',
     videoUrl: '/media/videos/evergreen-demo.mp4',
-    durationBadge: 'Video Teaser',
+    durationBadge: 'Video Trailer',
+    // Pinned: keep this curated trailer even after later pushes to the repo.
+    pinned: true,
   },
   'talentlink-job-portal-demo': {
     posterUrl: '/media/posters/talentlink.webp',
@@ -473,7 +475,7 @@ async function main() {
     const hasPostSnapshotUpdate = repo.pushed_at && repo.pushed_at > '2026-11-28T00:00:00Z';
     const bundledValid =
       bundled &&
-      !hasPostSnapshotUpdate &&
+      (bundled.pinned || !hasPostSnapshotUpdate) &&
       (!bundled.posterUrl || fs.existsSync(path.join(PUBLIC_DIR, bundled.posterUrl))) &&
       (!bundled.videoUrl || fs.existsSync(path.join(PUBLIC_DIR, bundled.videoUrl)));
 

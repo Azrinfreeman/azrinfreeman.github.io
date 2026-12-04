@@ -36,7 +36,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     category: 'edtech',
     featuredInReel: true,
     reelLabel: 'Evergreen AI Lab',
-    durationBadge: 'Video Teaser',
+    durationBadge: 'Video Trailer',
     posterUrl: '/media/posters/evergreen.webp',
     loopVideoUrl: '/media/videos/evergreen-loop.mp4',
     videoUrl: '/media/videos/evergreen-demo.mp4',
