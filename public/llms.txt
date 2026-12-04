@@ -25,7 +25,7 @@ PHP, Laravel, MySQL, Flutter, Dart, Unity, C#, Stripe API, OpenAI API.
 
 - [Hopboard](https://azrinfreeman.github.io/hopboard/): encrypted clipboard and file sharing between Windows and Android over local Wi-Fi. Source: https://github.com/Azrinfreeman/hopboard
 - [BetterNotes](https://azrinfreeman.github.io/BetterNotes/): Flutter sticky notes for Windows, web and mobile with Supabase sync.
-- [TalentLink](https://azrinfreeman.github.io/talentlink-job-portal-demo/): Flutter job and talent management demo with role-specific dashboards.
+- [TalentLink](https://azrinfreeman.github.io/talentlink-job-portal-demo/): Flutter job, training and talent portal, published on the App Store and Google Play as Student LMS (public demo uses fictional data).
 - [Appointly](https://azrinfreeman.github.io/Appointly/): Flutter appointment manager with recurring schedules and reminders.
 - [Graduation Flower Card](https://azrinfreeman.github.io/graduation-flower-card/): interactive graduation web experience.
 - [Evergreen STEM Virtual AI Lab](https://azrinfreeman.github.io/evergreen-ai-virtual-lab/): Malay-language 2D science lab in Unity 6 with drag-and-drop experiments and an OpenAI tutor.
