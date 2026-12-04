@@ -45,6 +45,7 @@ export interface ProjectItem {
   releaseTag?: string;
   liveUrl?: string;
   liveLabel?: string;
+  extraLinks?: { label: string; url: string }[];
   embedType?: DemoEmbed;
   mobileOk?: boolean;
   aiDirectedNote?: string;

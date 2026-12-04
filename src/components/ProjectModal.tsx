@@ -279,6 +279,13 @@ export function ProjectModal({ project, trigger, onClosed }: ProjectModalProps) 
               </a>
             </Button>
           ) : null}
+          {project.extraLinks?.map((link) => (
+            <Button key={link.url} asChild size="2" variant="soft">
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </Button>
+          ))}
         </Flex>
       </Dialog.Content>
     </Dialog.Root>

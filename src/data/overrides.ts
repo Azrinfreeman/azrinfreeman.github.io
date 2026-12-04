@@ -67,6 +67,16 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     category: 'mobile',
     featuredInReel: true,
     reelLabel: 'TalentLink Flutter',
+    liveUrl: 'https://apps.apple.com/us/app/student-lms/id6760697438',
+    liveLabel: 'App Store',
+    extraLinks: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.stdc.iktisass&hl=en-US',
+      },
+    ],
+    disclosureNote:
+      'The production app is published on the App Store and Google Play as "Student LMS". This public demo uses fictional data.',
     durationBadge: '40s Video',
     posterUrl: '/media/posters/talentlink.webp',
     videoUrl: '/media/videos/talentlink-demo.mp4',
