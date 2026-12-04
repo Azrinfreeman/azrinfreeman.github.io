@@ -63,7 +63,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'talentlink-job-portal-demo',
     title: 'TalentLink Job & Talent Portal',
     tagline:
-      'Offline Flutter job and talent management demo with role-specific flows and responsive dashboards.',
+      'Flutter job, training and talent portal, published on the App Store and Google Play as "Student LMS".',
     category: 'mobile',
     featuredInReel: true,
     reelLabel: 'TalentLink Flutter',
@@ -76,19 +76,20 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       },
     ],
     disclosureNote:
-      'The production app is published on the App Store and Google Play as "Student LMS". This public demo uses fictional data.',
+      'The client code is confidential. This public demo recreates the published app\'s flows with fictional data.',
     durationBadge: '40s Video',
     posterUrl: '/media/posters/talentlink.webp',
     videoUrl: '/media/videos/talentlink-demo.mp4',
     stack: ['Flutter', 'Dart', 'Responsive UI', 'Role Views'],
     problem:
-      'Demos and documentation rarely show how a real Flutter dashboard handles multi-role navigation and responsive layouts before a backend is connected.',
+      'A TVET learning programme needed one mobile app where students could find jobs, enrol in training and webinars, and keep track of their applications and sessions.',
     solution:
-      'Built a standalone Flutter app with fictional data that demonstrates applicant and admin workflows, filterable listings, and responsive layouts.',
+      'Built the production Flutter app for iOS and Android on top of Laravel REST APIs. It is live on both stores as "Student LMS". The client code is confidential, so this repo rebuilds the same flows offline with fictional data.',
     highlights: [
-      'Represents the mobile UI architecture used alongside Laravel REST APIs in closed-source client work.',
-      'Includes structured job cards, candidate workflows, and predictable state updates.',
-      'Packaged with a v1.0.0 GitHub release and 40-second product walkthrough.',
+      'Live on the App Store and Google Play as "Student LMS" in the Education category.',
+      'Students browse and apply for jobs, track interview invitations and offers, and enrol in training and webinars that appear in a calendar.',
+      'Role-specific dashboards with responsive layouts and predictable state updates.',
+      'Public demo packaged with a v1.0.0 GitHub release and a 40-second walkthrough.',
     ],
   },
   'unity-subscription-unlock': {
