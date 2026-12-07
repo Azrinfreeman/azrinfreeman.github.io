@@ -28,7 +28,13 @@ interface ProjectModalProps {
 
 export function ProjectModal({ project, trigger, onClosed }: ProjectModalProps) {
   const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(
-    project.videoUrl ? 'video' : 'gallery',
+    project.videoUrl
+      ? 'video'
+      : project.gallery?.length
+        ? 'gallery'
+        : project.embedType && project.liveUrl
+          ? 'live'
+          : 'gallery',
   );
   const [activeShotIndex, setActiveShotIndex] = useState(0);
 
