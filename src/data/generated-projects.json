@@ -25,14 +25,14 @@
     ],
     "disclosureNote": "Built at Hanana Academy Sdn Bhd and cleared for public portfolio release. Uses the Watermelon Core framework and bundled assets; browser demo disables remote reporting and runs with local rankings only.",
     "repoUrl": "https://github.com/Azrinfreeman/Genius-UPKK-Adventure",
-    "releaseUrl": "https://github.com/Azrinfreeman/Genius-UPKK-Adventure/releases/tag/v1.2.0-web",
-    "releaseTag": "v1.2.0-web",
+    "releaseUrl": "https://github.com/Azrinfreeman/Genius-UPKK-Adventure/releases/tag/v1.2.1-web",
+    "releaseTag": "v1.2.1-web",
     "liveUrl": "https://azrinfreeman.github.io/Genius-UPKK-Adventure/",
     "liveLabel": "Play in browser",
     "embedType": "unity",
     "mobileOk": false,
     "primaryLanguage": "C#",
-    "updatedAt": "2026-12-07T09:22:42Z"
+    "updatedAt": "2026-12-07T10:23:33Z"
   },
   {
     "repoKey": "evergreen-ai-virtual-lab",

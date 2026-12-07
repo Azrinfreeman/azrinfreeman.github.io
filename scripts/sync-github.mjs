@@ -67,6 +67,9 @@ const BUNDLED_MEDIA = {
   'monitor-remote': {
     posterUrl: '/media/posters/monitor-remote.webp',
   },
+  'genius-upkk-adventure': {
+    posterUrl: '/media/posters/genius-upkk.webp',
+  },
   betternotes: {
     posterUrl: '/media/posters/betternotes-icon.webp',
   },
