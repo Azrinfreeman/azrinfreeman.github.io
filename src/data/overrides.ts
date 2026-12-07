@@ -210,7 +210,12 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     tagline:
       'Unity 6 educational adventure game combining island-building progression with Malay UPKK revision quizzes.',
     category: 'games',
+    durationBadge: '2 Shots',
     posterUrl: '/media/posters/genius-upkk.webp',
+    gallery: [
+      { src: '/media/posters/genius-upkk-world.webp', caption: 'Island exploration and resource-gathering mission' },
+      { src: '/media/posters/genius-upkk-quiz.webp', caption: 'Malay UPKK multiple-choice quiz round' },
+    ],
     liveUrl: 'https://azrinfreeman.github.io/Genius-UPKK-Adventure/',
     liveLabel: 'Play in browser',
     embedType: 'unity',
