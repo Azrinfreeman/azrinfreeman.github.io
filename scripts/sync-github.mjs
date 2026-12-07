@@ -69,8 +69,9 @@ const BUNDLED_MEDIA = {
   },
   'genius-upkk-adventure': {
     posterUrl: '/media/posters/genius-upkk.webp',
-    durationBadge: '2 Shots',
+    durationBadge: '3 Shots',
     gallery: [
+      { src: '/media/posters/genius-upkk-menu.webp', caption: 'Main menu and island overview' },
       { src: '/media/posters/genius-upkk-world.webp', caption: 'Island exploration and resource-gathering mission' },
       { src: '/media/posters/genius-upkk-quiz.webp', caption: 'Malay UPKK multiple-choice quiz round' },
     ],
