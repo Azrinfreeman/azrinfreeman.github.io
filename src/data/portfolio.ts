@@ -74,6 +74,7 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'mobile', label: 'Flutter apps' },
   { id: 'backend', label: 'Backend & Stripe' },
   { id: 'edtech', label: 'EdTech, Unity & AR' },
+  { id: 'games', label: 'Games' },
   { id: 'tools', label: 'AI bots, web & desktop' },
 ];
 

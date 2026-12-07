@@ -6,6 +6,7 @@
 |---|---|
 | Portfolio (default, for interviewers) | https://azrinfreeman.github.io/ |
 | Portfolio filtered to EdTech, Unity & AR | https://azrinfreeman.github.io/?category=edtech#projects |
+| Portfolio filtered to Games | https://azrinfreeman.github.io/?category=games#projects |
 | Hire me (clients) | https://azrinfreeman.github.io/hire/ |
 | Hire me (education researchers) | https://azrinfreeman.github.io/hire/?for=researchers |
 
@@ -28,6 +29,7 @@ Freelance data (audience presets, services, estimator options, workflow steps) l
      - `portfolio-mobile`
      - `portfolio-backend`
      - `portfolio-edtech`
+     - `portfolio-games`
      - `portfolio-tools`
    - Optional hero showreel topic:
      - `portfolio-featured` (pins the project to the interactive top demo reel).

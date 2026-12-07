@@ -8,6 +8,7 @@ export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = 
   mobile: 'Mobile (Flutter)',
   backend: 'Backend & Stripe',
   edtech: 'EdTech, Unity & AR',
+  games: 'Games',
   tools: 'AI Bots, Web & Desktop',
 };
 
@@ -15,6 +16,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
+  'genius-upkk-adventure',
   'hopboard',
   'hzswitcher',
   'virtual-lab',
@@ -200,6 +202,30 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Includes full 60-second gameplay trailer and multi-module progression.',
     ],
     disclosureNote: 'Public on GitHub with client permission.',
+  },
+  'genius-upkk-adventure': {
+    repoName: 'Genius-UPKK-Adventure',
+    id: 'genius-upkk-adventure',
+    title: 'Genius UPKK Adventure',
+    tagline:
+      'Unity 6 educational adventure game combining island-building progression with Malay UPKK revision quizzes.',
+    category: 'games',
+    liveUrl: 'https://azrinfreeman.github.io/Genius-UPKK-Adventure/',
+    liveLabel: 'Play in browser',
+    embedType: 'unity',
+    mobileOk: false,
+    stack: ['Unity 6', 'C#', 'URP', 'Input System', 'uGUI', 'WebGL'],
+    problem:
+      'Primary pupils preparing for UPKK needed an engaging revision format beyond static worksheets, combining exploration and progression with Malay subject quizzes.',
+    solution:
+      'Built an educational adventure game in Unity 6 on top of the Watermelon Core world-building framework, pairing resource gathering and stage progression with randomized 5-question UPKK quiz rounds across Akidah, Ibadah, Sirah, and Adab.',
+    highlights: [
+      '20 question groups across five world stages covering Akidah, Ibadah, Sirah, and Adab.',
+      'Randomized questions and answer button positions (3 choices for levels 1-12, 4 choices for later levels) with +10 stars per correct answer.',
+      'Local learner profile creation, switching, and star persistence in browser storage (with an in-memory fallback for sandboxed iframes).',
+    ],
+    disclosureNote:
+      'Built at Hanana Academy Sdn Bhd and cleared for public portfolio release. Uses the Watermelon Core framework and bundled assets; browser demo disables remote reporting and runs with local rankings only.',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',

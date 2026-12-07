@@ -1,5 +1,40 @@
 [
   {
+    "repoKey": "genius-upkk-adventure",
+    "repoName": "Genius-UPKK-Adventure",
+    "id": "genius-upkk-adventure",
+    "title": "Genius UPKK Adventure",
+    "tagline": "Unity 6 educational adventure game combining island-building progression with Malay UPKK revision quizzes.",
+    "category": "games",
+    "featuredInReel": false,
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP",
+      "Input System",
+      "uGUI",
+      "WebGL",
+      "Csharp"
+    ],
+    "problem": "Primary pupils preparing for UPKK needed an engaging revision format beyond static worksheets, combining exploration and progression with Malay subject quizzes.",
+    "solution": "Built an educational adventure game in Unity 6 on top of the Watermelon Core world-building framework, pairing resource gathering and stage progression with randomized 5-question UPKK quiz rounds across Akidah, Ibadah, Sirah, and Adab.",
+    "highlights": [
+      "20 question groups across five world stages covering Akidah, Ibadah, Sirah, and Adab.",
+      "Randomized questions and answer button positions (3 choices for levels 1-12, 4 choices for later levels) with +10 stars per correct answer.",
+      "Local learner profile creation, switching, and star persistence in browser storage (with an in-memory fallback for sandboxed iframes)."
+    ],
+    "disclosureNote": "Built at Hanana Academy Sdn Bhd and cleared for public portfolio release. Uses the Watermelon Core framework and bundled assets; browser demo disables remote reporting and runs with local rankings only.",
+    "repoUrl": "https://github.com/Azrinfreeman/Genius-UPKK-Adventure",
+    "releaseUrl": "https://github.com/Azrinfreeman/Genius-UPKK-Adventure/releases/tag/v1.2.0-web",
+    "releaseTag": "v1.2.0-web",
+    "liveUrl": "https://azrinfreeman.github.io/Genius-UPKK-Adventure/",
+    "liveLabel": "Play in browser",
+    "embedType": "unity",
+    "mobileOk": false,
+    "primaryLanguage": "C#",
+    "updatedAt": "2026-12-07T09:22:42Z"
+  },
+  {
     "repoKey": "evergreen-ai-virtual-lab",
     "repoName": "evergreen-ai-virtual-lab",
     "id": "evergreen-ai-virtual-lab",
@@ -33,7 +68,7 @@
     "embedType": "unity",
     "mobileOk": false,
     "primaryLanguage": "C#",
-    "updatedAt": "2026-12-04T15:43:34Z"
+    "updatedAt": "2026-12-04T15:47:51Z"
   },
   {
     "repoKey": "hopboard",

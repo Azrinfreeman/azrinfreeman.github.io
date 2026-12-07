@@ -142,6 +142,7 @@ function inferCategory(repo) {
   if (topics.includes('portfolio-mobile')) return 'mobile';
   if (topics.includes('portfolio-backend')) return 'backend';
   if (topics.includes('portfolio-edtech')) return 'edtech';
+  if (topics.includes('portfolio-games')) return 'games';
   if (topics.includes('portfolio-tools')) return 'tools';
 
   const lang = (repo.language || '').toLowerCase();
