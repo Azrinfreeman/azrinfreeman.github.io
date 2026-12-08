@@ -43,7 +43,7 @@ function DemoFrame({ title, url, unity }: { title: string; url: string; unity: b
       <iframe
         title={`${title} live demo`}
         src={url}
-        sandbox="allow-scripts"
+        sandbox="allow-scripts allow-same-origin"
         allowFullScreen={unity}
         referrerPolicy="no-referrer"
         onLoad={() => setStatus('loaded')}
