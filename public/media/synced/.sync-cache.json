@@ -19,7 +19,7 @@
     "durationBadge": "3 Shots"
   },
   "genius-celik-jawi-demo": {
-    "key": "genius-celik-jawi-demo@2026-12-09T18:51:07Z",
+    "key": "genius-celik-jawi-demo@2026-12-09T20:22:45Z",
     "posterUrl": "/media/synced/genius-celik-jawi-demo-poster.webp",
     "gallery": [
       {
@@ -210,6 +210,26 @@
       {
         "src": "/media/synced/unity-subscription-unlock-shot-3.webp",
         "caption": "Unity Subscription Unlock screenshot 3"
+      }
+    ],
+    "durationBadge": "Video Demo"
+  },
+  "spacerun-demo": {
+    "key": "spacerun-demo@2026-12-09T21:43:11Z",
+    "posterUrl": "/media/synced/spacerun-demo-poster.webp",
+    "videoUrl": "/media/synced/spacerun-demo-demo.mp4",
+    "gallery": [
+      {
+        "src": "/media/synced/spacerun-demo-poster.webp",
+        "caption": "Spacerun Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/spacerun-demo-shot-2.webp",
+        "caption": "Spacerun Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/spacerun-demo-shot-3.webp",
+        "caption": "Spacerun Demo screenshot 3"
       }
     ],
     "durationBadge": "Video Demo"

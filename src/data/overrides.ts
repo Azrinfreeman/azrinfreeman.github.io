@@ -260,6 +260,33 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     disclosureNote:
       'Full source stays in a private repository; this repo serves only the generated demo build. Progress is saved in your browser on your own device.',
   },
+  'spacerun-demo': {
+    repoName: 'spacerun-demo',
+    id: 'spacerun-demo',
+    title: 'SpaceRun — Genius Jawi Bintang',
+    tagline:
+      'A Jawi letter-learning runner in Unity 6: collect letters, listen-and-choose, and build words across three levels.',
+    category: 'games',
+    liveUrl: 'https://azrinfreeman.github.io/spacerun-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'unity',
+    mobileOk: false,
+    stack: ['Unity 6', 'C#', 'URP 2D', 'Input System', 'WebGL', 'Android (IL2CPP / ARM64)'],
+    problem:
+      'Malaysian children learning Jawi (the Arabic-script Malay alphabet) needed a playful way to recognise letters, hear their sounds and build words — at home or in class, without accounts or adverts.',
+    solution:
+      'Built a 2D endless runner in Unity 6 where a young astronaut collects floating Jawi letters. Level 1 teaches letter recognition, Level 2 plays a letter sound and asks the player to pick the matching letter, and Level 3 does the same for syllables and words. All 114 letter/word entries with bundled spoken audio are data-driven from ScriptableObject configs, validated by an editor checker, and shipped on Android and the web.',
+    highlights: [
+      'Three levels with different learning mechanics — letter collection, listen-and-choose letters, and syllable/word building — covering 114 entries with bundled spoken Malay audio.',
+      'One config-driven quiz engine (manager + spawner + collectible item) replaced ~1,500 lines of duplicated per-level code; wrong answers re-ask or replay depending on level design.',
+      'Mobile performance work: object pooling for obstacles and choices, per-frame frustum caching, and compressed mono speech audio keep the playable WebGL build at ~22 MB.',
+      '17 EditMode unit tests covering pooling, quiz selection, scoring, per-level high-score persistence and the content validator.',
+    ],
+    disclosureNote:
+      'This repository serves only the generated WebGL demo build. The full Unity source project is published separately as Azrinfreeman/spacerun.',
+    aiDirectedNote:
+      'Claude Code was used via Unity MCP to audit, refactor and test the Unity project (pooling, quiz consolidation, Input System migration), with all changes personally reviewed and played.',
+  },
   mathfuneducation: {
     repoName: 'MathFunEducation',
     id: 'mathfun-education',
