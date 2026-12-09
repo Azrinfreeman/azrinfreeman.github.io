@@ -1,5 +1,185 @@
 [
   {
+    "repoKey": "genius-celik-jawi-demo",
+    "repoName": "genius-celik-jawi-demo",
+    "id": "genius-celik-jawi-demo",
+    "title": "Genius Jawi Adventure",
+    "tagline": "Bilingual (Malay/English) Jawi adventure for ages 4-7: 16 missions across listening, tracing, puzzles, word building and stories.",
+    "category": "games",
+    "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/genius-celik-jawi-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-poster.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-shot-2.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-shot-3.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 3"
+      }
+    ],
+    "stack": [
+      "JavaScript",
+      "HTML5 / CSS3",
+      "Canvas Tracing",
+      "Web Audio",
+      "PWA Service Worker",
+      "localStorage",
+      "CSS"
+    ],
+    "problem": "Young learners needed a friendly way to recognise, hear and write Jawi letters at home and in class, without accounts or adverts.",
+    "solution": "Built a storybook learning game with 16 missions in four chapters teaching all 37 Jawi letters, with local learner profiles, stars and stickers kept on-device, bundled Malaysian Malay and English voice prompts, and a parent dashboard. The public demo runs fully offline with the online league disabled.",
+    "highlights": [
+      "16 missions across four chapters - Letter Grove, Discovery Trail, Reading Quarter and Story Finale - teaching all 37 Jawi letters.",
+      "Listening, tracing, puzzle, spelling and story activities with bundled Malaysian Malay and English voice prompts.",
+      "Local learner profiles with marks, stickers and unlocks saved on-device, plus a parent dashboard and pronunciation practice.",
+      "Playable demo runs fully offline: no account, no tracking, no server calls, and nothing leaves your device."
+    ],
+    "disclosureNote": "Full source stays in a private repository; this repo serves only the generated demo build. Progress is saved in your browser on your own device.",
+    "repoUrl": "https://github.com/Azrinfreeman/genius-celik-jawi-demo",
+    "liveUrl": "https://azrinfreeman.github.io/genius-celik-jawi-demo/",
+    "liveLabel": "Play Web Demo",
+    "embedType": "web",
+    "mobileOk": false,
+    "primaryLanguage": "CSS",
+    "updatedAt": "2026-12-09T18:51:07Z"
+  },
+  {
+    "repoKey": "monster-rush",
+    "repoName": "monster-rush",
+    "id": "monster-rush",
+    "title": "Monster Rush",
+    "tagline": "Kid-friendly math arcade game: solve the sum on a falling monster and zap it before it reaches the defense line.",
+    "category": "games",
+    "featuredInReel": false,
+    "posterUrl": "/media/synced/monster-rush-poster.webp",
+    "stack": [
+      "Phaser 4.2.1",
+      "JavaScript",
+      "Vite",
+      "PWA / Service Worker",
+      "Playwright",
+      "Educational Game",
+      "Phaser"
+    ],
+    "problem": "Young pupils need fast, friendly arithmetic practice. Number bonds and times tables stick better when each question is a race against something looming closer, not a worksheet.",
+    "solution": "Built a Phaser and Vite arcade game for ages 6-12 with solo, practice and same-device two-player modes, adaptive difficulty and a large touch keypad. No accounts, ads or backend: rules live in pure JavaScript modules, art is generated SVG, and the game installs as an offline PWA.",
+    "highlights": [
+      "Adaptive solo mode tunes number ranges per grade band (ages 6-12) from the player's recent answers.",
+      "Simultaneous two-player split-screen on one device, each player with their own questions, keypad and score race.",
+      "Offline-first PWA - installable and replayable without a connection; settings stored only on the device.",
+      "50 unit tests plus Playwright browser tests; deployed to GitHub Pages on every push."
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/monster-rush",
+    "liveUrl": "https://azrinfreeman.github.io/monster-rush/",
+    "liveLabel": "Play Game",
+    "embedType": "web",
+    "mobileOk": true,
+    "primaryLanguage": "JavaScript",
+    "updatedAt": "2026-12-09T14:27:41Z"
+  },
+  {
+    "repoKey": "counting-critter-carnival",
+    "repoName": "Counting-Critter-Carnival",
+    "id": "counting-critter-carnival",
+    "title": "Counting Critter Carnival",
+    "tagline": "A sunny garden counting and maths game for ages 6-12, with Count & Bubble rounds, arithmetic carnival targets, practice mode and two-player split screen.",
+    "category": "games",
+    "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/counting-critter-carnival-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/counting-critter-carnival-poster.webp",
+        "caption": "Counting Critter Carnival screenshot 1"
+      },
+      {
+        "src": "/media/synced/counting-critter-carnival-shot-2.webp",
+        "caption": "Counting Critter Carnival screenshot 2"
+      },
+      {
+        "src": "/media/synced/counting-critter-carnival-shot-3.webp",
+        "caption": "Counting Critter Carnival screenshot 3"
+      }
+    ],
+    "stack": [
+      "JavaScript",
+      "Phaser 4.2.1",
+      "Vite",
+      "HTML5 Canvas",
+      "Web Audio",
+      "Educational Game"
+    ],
+    "problem": "Young learners need a calm, playful way to practise counting and early arithmetic with large touch targets, gentle feedback and no pressure from failure states.",
+    "solution": "Built a static browser game in vanilla JavaScript and Phaser where children count objects in a ten-frame tray or solve maths problems on floating carnival targets, entering answers on a large multi-touch keypad. Pure JavaScript rule modules drive questions, scoring and adaptive difficulty, while Phaser renders bubbles, guides and results. Settings and session summaries stay on the device, with an offline service worker and accessibility options for contrast, text size and reduced motion.",
+    "highlights": [
+      "Count & Bubble mode: count 1-10 objects in a ten-frame tray and send one bubble per object, with hints after two missed tries in practice.",
+      "Arithmetic carnival with addition, subtraction, multiplication, division, mixed and signed topics, plus solo, practice and two-player split-screen rounds.",
+      "Pure tested game rules under src/math and src/game/systems, with seeded rounds and a production build that runs from any static sub-path.",
+      "Original generated SVG art, synthesized Web Audio sound, high-contrast and reduced-motion settings, and no accounts, ads or backend."
+    ],
+    "disclosureNote": "Personal project. All art and audio are original and generated in code; no third-party assets.",
+    "repoUrl": "https://github.com/Azrinfreeman/Counting-Critter-Carnival",
+    "liveUrl": "https://azrinfreeman.github.io/Counting-Critter-Carnival/",
+    "liveLabel": "Play in browser",
+    "embedType": "web",
+    "mobileOk": true,
+    "primaryLanguage": "JavaScript",
+    "updatedAt": "2026-12-09T12:57:36Z"
+  },
+  {
+    "repoKey": "soccer-pong-learning",
+    "repoName": "Soccer-Pong-Learning",
+    "id": "soccer-pong-learning",
+    "title": "Soccer Pong Learning (World Cup Bahasa Melayu)",
+    "tagline": "Unity 6 educational pong game where scoring a goal unlocks a Bahasa Melayu vocabulary question, built for Hanana Academy pupils.",
+    "category": "games",
+    "featuredInReel": false,
+    "durationBadge": "2 Shots",
+    "posterUrl": "/media/synced/soccer-pong-learning-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/soccer-pong-learning-poster.webp",
+        "caption": "Soccer Pong Learning screenshot 1"
+      },
+      {
+        "src": "/media/synced/soccer-pong-learning-shot-2.webp",
+        "caption": "Soccer Pong Learning screenshot 2"
+      }
+    ],
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP",
+      "uGUI",
+      "WebGL",
+      "Unity",
+      "Webgl"
+    ],
+    "problem": "Primary pupils learning Bahasa Melayu vocabulary needed a more engaging revision format than flashcards, combining a fast arcade match with spoken word questions and picture answers.",
+    "solution": "Built a landscape soccer pong game in Unity 6 (1P vs AI or 2P local on one keyboard/mouse) where every goal triggers a Malay word question with audio pronunciation and picture choices. Includes learner profiles, a local ranking board, power-ups, and level progression.",
+    "highlights": [
+      "Goal-triggered Bahasa Melayu quizzes: hear the word, pick the matching picture ('gol', 'bas', 'jem', and more) to earn stars.",
+      "1P vs AI (mouse drag or W/S) and 2P local (W/S vs arrow keys) on a single keyboard, with power-ups and a countdown kick-off flow.",
+      "Guest quick-start in the browser demo: play instantly as 'Tetamu' with fully offline local rankings in browser storage (in-memory fallback inside sandboxed embeds)."
+    ],
+    "disclosureNote": "Built at Hanana Academy Sdn Bhd and cleared for public portfolio release. Browser demo disables remote reporting and runs with local rankings only; the Android build uses the production score server.",
+    "repoUrl": "https://github.com/Azrinfreeman/Soccer-Pong-Learning",
+    "releaseUrl": "https://github.com/Azrinfreeman/Soccer-Pong-Learning/releases/tag/v1.0.0-webgl",
+    "releaseTag": "v1.0.0-webgl",
+    "liveUrl": "https://azrinfreeman.github.io/Soccer-Pong-Learning/",
+    "liveLabel": "Play in browser",
+    "embedType": "unity",
+    "mobileOk": false,
+    "primaryLanguage": "C#",
+    "updatedAt": "2026-12-08T22:57:41Z"
+  },
+  {
     "repoKey": "genius-upkk-adventure",
     "repoName": "Genius-UPKK-Adventure",
     "id": "genius-upkk-adventure",
@@ -7,6 +187,22 @@
     "tagline": "Unity 6 educational adventure game combining island-building progression with Malay UPKK revision quizzes.",
     "category": "games",
     "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/genius-upkk-adventure-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/genius-upkk-adventure-poster.webp",
+        "caption": "Genius UPKK Adventure screenshot 1"
+      },
+      {
+        "src": "/media/synced/genius-upkk-adventure-shot-2.webp",
+        "caption": "Genius UPKK Adventure screenshot 2"
+      },
+      {
+        "src": "/media/synced/genius-upkk-adventure-shot-3.webp",
+        "caption": "Genius UPKK Adventure screenshot 3"
+      }
+    ],
     "stack": [
       "Unity 6",
       "C#",
@@ -32,7 +228,7 @@
     "embedType": "unity",
     "mobileOk": false,
     "primaryLanguage": "C#",
-    "updatedAt": "2026-12-07T10:42:08Z"
+    "updatedAt": "2026-12-07T11:10:21Z"
   },
   {
     "repoKey": "evergreen-ai-virtual-lab",

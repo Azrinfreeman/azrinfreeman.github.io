@@ -1,6 +1,6 @@
 {
   "graduation-flower-card": {
-    "key": "graduation-flower-card@2026-11-27T16:22:06Z",
+    "key": "graduation-flower-card@2026-12-03T06:48:38Z",
     "posterUrl": "/media/synced/graduation-flower-card-poster.webp",
     "gallery": [
       {
@@ -17,5 +17,201 @@
       }
     ],
     "durationBadge": "3 Shots"
+  },
+  "genius-celik-jawi-demo": {
+    "key": "genius-celik-jawi-demo@2026-12-09T18:51:07Z",
+    "posterUrl": "/media/synced/genius-celik-jawi-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-poster.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-shot-2.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/genius-celik-jawi-demo-shot-3.webp",
+        "caption": "Genius Celik Jawi Demo screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
+  },
+  "monster-rush": {
+    "key": "monster-rush@2026-12-09T14:27:41Z",
+    "posterUrl": "/media/synced/monster-rush-poster.webp"
+  },
+  "counting-critter-carnival": {
+    "key": "Counting-Critter-Carnival@2026-12-09T12:57:36Z",
+    "posterUrl": "/media/synced/counting-critter-carnival-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/counting-critter-carnival-poster.webp",
+        "caption": "Counting Critter Carnival screenshot 1"
+      },
+      {
+        "src": "/media/synced/counting-critter-carnival-shot-2.webp",
+        "caption": "Counting Critter Carnival screenshot 2"
+      },
+      {
+        "src": "/media/synced/counting-critter-carnival-shot-3.webp",
+        "caption": "Counting Critter Carnival screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
+  },
+  "soccer-pong-learning": {
+    "key": "Soccer-Pong-Learning@2026-12-08T22:57:41Z",
+    "posterUrl": "/media/synced/soccer-pong-learning-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/soccer-pong-learning-poster.webp",
+        "caption": "Soccer Pong Learning screenshot 1"
+      },
+      {
+        "src": "/media/synced/soccer-pong-learning-shot-2.webp",
+        "caption": "Soccer Pong Learning screenshot 2"
+      }
+    ],
+    "durationBadge": "2 Shots"
+  },
+  "genius-upkk-adventure": {
+    "key": "Genius-UPKK-Adventure@2026-12-07T11:10:21Z",
+    "posterUrl": "/media/synced/genius-upkk-adventure-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/genius-upkk-adventure-poster.webp",
+        "caption": "Genius UPKK Adventure screenshot 1"
+      },
+      {
+        "src": "/media/synced/genius-upkk-adventure-shot-2.webp",
+        "caption": "Genius UPKK Adventure screenshot 2"
+      },
+      {
+        "src": "/media/synced/genius-upkk-adventure-shot-3.webp",
+        "caption": "Genius UPKK Adventure screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
+  },
+  "hopboard": {
+    "key": "hopboard@2026-12-04T05:27:24Z",
+    "posterUrl": "/media/synced/hopboard-poster.webp",
+    "videoUrl": "/media/synced/hopboard-demo.mp4",
+    "gallery": [
+      {
+        "src": "/media/synced/hopboard-poster.webp",
+        "caption": "Hopboard screenshot 1"
+      },
+      {
+        "src": "/media/synced/hopboard-shot-2.webp",
+        "caption": "Hopboard screenshot 2"
+      },
+      {
+        "src": "/media/synced/hopboard-shot-3.webp",
+        "caption": "Hopboard screenshot 3"
+      }
+    ],
+    "durationBadge": "Video Demo"
+  },
+  "screenpace": {
+    "key": "ScreenPace@2026-12-01T11:50:39Z",
+    "posterUrl": "/media/synced/screenpace-poster.webp",
+    "videoUrl": "/media/synced/screenpace-demo.mp4",
+    "gallery": [
+      {
+        "src": "/media/synced/screenpace-poster.webp",
+        "caption": "ScreenPace screenshot 1"
+      },
+      {
+        "src": "/media/synced/screenpace-shot-2.webp",
+        "caption": "ScreenPace screenshot 2"
+      },
+      {
+        "src": "/media/synced/screenpace-shot-3.webp",
+        "caption": "ScreenPace screenshot 3"
+      }
+    ],
+    "durationBadge": "Video Demo"
+  },
+  "mathfuneducation": {
+    "key": "MathFunEducation@2026-11-28T00:18:19Z",
+    "posterUrl": "/media/synced/mathfuneducation-poster.webp",
+    "videoUrl": "/media/synced/mathfuneducation-demo.mp4",
+    "durationBadge": "Video Demo"
+  },
+  "betternotes": {
+    "key": "BetterNotes@2026-12-01T11:24:22Z",
+    "posterUrl": "/media/synced/betternotes-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/betternotes-poster.webp",
+        "caption": "BetterNotes screenshot 1"
+      },
+      {
+        "src": "/media/synced/betternotes-shot-2.webp",
+        "caption": "BetterNotes screenshot 2"
+      }
+    ],
+    "durationBadge": "2 Shots"
+  },
+  "monitor-remote": {
+    "key": "Monitor-Remote@2026-12-01T05:01:08Z",
+    "posterUrl": "/media/synced/monitor-remote-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/monitor-remote-poster.webp",
+        "caption": "Monitor Remote screenshot 1"
+      },
+      {
+        "src": "/media/synced/monitor-remote-shot-2.webp",
+        "caption": "Monitor Remote screenshot 2"
+      },
+      {
+        "src": "/media/synced/monitor-remote-shot-3.webp",
+        "caption": "Monitor Remote screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
+  },
+  "virtual-lab": {
+    "key": "Virtual-Lab@2026-11-28T00:18:22Z",
+    "posterUrl": "/media/synced/virtual-lab-poster.webp",
+    "videoUrl": "/media/synced/virtual-lab-demo.mp4",
+    "gallery": [
+      {
+        "src": "/media/synced/virtual-lab-poster.webp",
+        "caption": "Virtual Lab screenshot 1"
+      },
+      {
+        "src": "/media/synced/virtual-lab-shot-2.webp",
+        "caption": "Virtual Lab screenshot 2"
+      },
+      {
+        "src": "/media/synced/virtual-lab-shot-3.webp",
+        "caption": "Virtual Lab screenshot 3"
+      }
+    ],
+    "durationBadge": "Video Demo"
+  },
+  "unity-subscription-unlock": {
+    "key": "Unity-Subscription-Unlock@2026-12-01T03:41:21Z",
+    "posterUrl": "/media/synced/unity-subscription-unlock-poster.webp",
+    "videoUrl": "/media/synced/unity-subscription-unlock-demo.mp4",
+    "gallery": [
+      {
+        "src": "/media/synced/unity-subscription-unlock-poster.webp",
+        "caption": "Unity Subscription Unlock screenshot 1"
+      },
+      {
+        "src": "/media/synced/unity-subscription-unlock-shot-2.webp",
+        "caption": "Unity Subscription Unlock screenshot 2"
+      },
+      {
+        "src": "/media/synced/unity-subscription-unlock-shot-3.webp",
+        "caption": "Unity Subscription Unlock screenshot 3"
+      }
+    ],
+    "durationBadge": "Video Demo"
   }
 }

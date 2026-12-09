@@ -17,6 +17,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
   'genius-upkk-adventure',
+  'genius-celik-jawi-demo',
   'hopboard',
   'hzswitcher',
   'virtual-lab',
@@ -233,6 +234,31 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     disclosureNote:
       'Built at Hanana Academy Sdn Bhd and cleared for public portfolio release. Uses the Watermelon Core framework and bundled assets; browser demo disables remote reporting and runs with local rankings only.',
+  },
+  'genius-celik-jawi-demo': {
+    repoName: 'genius-celik-jawi-demo',
+    id: 'genius-celik-jawi-demo',
+    title: 'Genius Jawi Adventure',
+    tagline:
+      'Bilingual (Malay/English) Jawi adventure for ages 4-7: 16 missions across listening, tracing, puzzles, word building and stories.',
+    category: 'games',
+    liveUrl: 'https://azrinfreeman.github.io/genius-celik-jawi-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'web',
+    mobileOk: false,
+    stack: ['JavaScript', 'HTML5 / CSS3', 'Canvas Tracing', 'Web Audio', 'PWA Service Worker', 'localStorage'],
+    problem:
+      'Young learners needed a friendly way to recognise, hear and write Jawi letters at home and in class, without accounts or adverts.',
+    solution:
+      'Built a storybook learning game with 16 missions in four chapters teaching all 37 Jawi letters, with local learner profiles, stars and stickers kept on-device, bundled Malaysian Malay and English voice prompts, and a parent dashboard. The public demo runs fully offline with the online league disabled.',
+    highlights: [
+      '16 missions across four chapters - Letter Grove, Discovery Trail, Reading Quarter and Story Finale - teaching all 37 Jawi letters.',
+      'Listening, tracing, puzzle, spelling and story activities with bundled Malaysian Malay and English voice prompts.',
+      'Local learner profiles with marks, stickers and unlocks saved on-device, plus a parent dashboard and pronunciation practice.',
+      'Playable demo runs fully offline: no account, no tracking, no server calls, and nothing leaves your device.',
+    ],
+    disclosureNote:
+      'Full source stays in a private repository; this repo serves only the generated demo build. Progress is saved in your browser on your own device.',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',
