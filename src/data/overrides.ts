@@ -368,4 +368,9 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     aiDirectedNote:
       'Built by directing AI coding agents, then personally reviewed and verified with automated unit and browser tests.',
   },
+  'monster-rush': {
+    repoName: 'monster-rush',
+    aiDirectedNote:
+      'Built by directing AI coding agents, then personally reviewed and verified with automated unit and browser tests.',
+  },
 };
