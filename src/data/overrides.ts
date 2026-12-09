@@ -363,4 +363,9 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     embedType: 'web',
     liveLabel: 'Live Web Demo',
   },
+  'counting-critter-carnival': {
+    repoName: 'Counting-Critter-Carnival',
+    aiDirectedNote:
+      'Built by directing AI coding agents, then personally reviewed and verified with automated unit and browser tests.',
+  },
 };
