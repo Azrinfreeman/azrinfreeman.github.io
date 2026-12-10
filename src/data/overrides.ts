@@ -293,22 +293,43 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'gbm-voice-demo',
     title: 'GBM Suara — Malay Speaking Practice',
     tagline:
-      'Malay syllable speaking practice for Android: say the syllable out loud and the phone speech recogniser checks your answer.',
+      'A shipped Unity speaking game for Hanana Academy — now with a hardened, offline Android demo you can install and play.',
     category: 'edtech',
+    posterUrl: '/media/posters/gbm-suara-poster.webp',
+    gallery: [
+      {
+        src: '/media/posters/gbm-suara-poster.webp',
+        caption:
+          'Three-lane runner: swipe to switch lanes, collect coins and dodge obstacles on the way to the finish platform.',
+      },
+      {
+        src: '/media/posters/gbm-suara-home.webp',
+        caption: 'Home screen with player profiles, levels, store and leaderboard shortcuts.',
+      },
+      {
+        src: '/media/posters/gbm-suara-profile.webp',
+        caption: 'First-launch player name entry — profiles stay on the device in the demo build.',
+      },
+      {
+        src: '/media/posters/gbm-suara-finish.webp',
+        caption: 'Reaching the finish platform (NEXT LEVEL gates) opens the speaking question.',
+      },
+    ],
     liveUrl:
       'https://github.com/Azrinfreeman/gbm-voice-demo/releases/latest/download/GBMSuaraDemo.apk',
     liveLabel: 'Download Android APK',
     mobileOk: false,
     stack: ['Unity 6', 'C#', 'Android (IL2CPP)', 'Android Speech Recognizer'],
     problem:
-      'Malay-speaking beginners needed a safe way to practise spoken syllables aloud and get instant, encouraging feedback — without accounts or uploads.',
+      'GBM Suara is a shipped Unity game for Hanana Academy that teaches Malay syllables: children race a three-lane runner to the finish platform, then say the target syllable aloud for the recogniser to check. The studio needed a portfolio demo anyone could play instantly in a browser — but the inherited codebase carried hidden breakage: the live recogniser could freeze the game outright, player profiles corrupted each other, and every build phoned home to a production server carrying live AdMob IDs.',
     solution:
-      'The web demo is paused: in testing, browser speech recognition often missed short Malay syllables such as “bu”, so players could not progress. The playable demo is now the Android app — the phone built-in recogniser checks spoken syllables against the same best-match scoring, with server features disabled and the first 10 questions of each level.',
+      'Started with a full audit of the recogniser, scoring and save systems, then rebuilt the demo for the web: browser Malay speech recognition (ms-MY) bridged into Unity via a .jslib, the same best-match scoring, server features compiled out, and a fixed 20:9 layout. Live-mic testing exposed the real blocker — Chrome’s ms-MY model returns empty or garbled results for isolated 100–200 ms syllables like “bu”, stranding players. Rather than ship a broken web build, the demo pivoted to a hardened Android APK: identical voice detection to production, server and ads stripped, permissions minimised, and cleanliness verified inside the binary. The web demo is paused; the APK below is the playable one.',
     highlights: [
-      'Android demo APK (72 MB) — installs alongside the original app; needs microphone permission and an internet connection for speech recognition.',
-      'Same best-match syllable scoring as the shipped game (pass score 0.67 on level 1, 0.87 on levels 2–3), after fixing freeze loops in the live recogniser and a cross-level save crash.',
-      'Privacy-safe demo: leaderboard, score upload and online delete are turned off, no ads are initialised, and progress is stored only on your device.',
-      'Install notes: Android 8.0 or later on a 64-bit phone; allow installs from unknown sources for your browser or file manager.',
+      'Diagnosed a total freeze in the shipped recogniser: four busy-wait loops keyed to Time.deltaTime spun forever whenever the pause menu set timeScale to 0. Removed in the live Android recogniser and its offline copy alike.',
+      'Fixed wrong-answer feedback to show the closest accepted spelling (best-match scoring) instead of the last variant compared — production thresholds unchanged (0.67 on level 1, 0.87 on levels 2–3).',
+      'Repaired player profiles end-to-end: per-player/per-level question saves with one-time migration stopped cross-level crashes (question 70 of level 3 loading into level 1), delete now removes the right keys, and slots work past player 9.',
+      'Proved the WebGL dead end with real-mic tests — longer words recognised reliably while isolated syllables came back empty or as “Restriction” — then shipped the Android demo APK (72 MB, side-by-side .demo app ID) with zero server endpoints or ad IDs in the binary, verified by string inspection.',
+      'Privacy by construction for a public demo: score upload, ranking fetch, Dreamlo leaderboard and online delete compiled out, camera/media permissions removed at manifest merge, and progress stored only on the child’s device.',
     ],
     disclosureNote:
       'Public demo APK only; the full Unity source stays in a private repository. Speech audio is processed by your phone speech service (usually Google) — please avoid real names or personal information while playing. The earlier WebGL demo is paused because browser speech recognition often missed short Malay syllables.',
