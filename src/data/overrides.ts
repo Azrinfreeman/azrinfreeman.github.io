@@ -293,27 +293,27 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'gbm-voice-demo',
     title: 'GBM Suara — Malay Speaking Practice',
     tagline:
-      'Unity 6 WebGL demo where children practise Malay syllables out loud and browser speech recognition (ms-MY) checks their answers.',
+      'Malay syllable speaking practice for Android: say the syllable out loud and the phone speech recogniser checks your answer.',
     category: 'edtech',
-    liveUrl: 'https://azrinfreeman.github.io/gbm-voice-demo/',
-    liveLabel: 'Play Web Demo',
-    embedType: 'unity',
+    liveUrl:
+      'https://github.com/Azrinfreeman/gbm-voice-demo/releases/latest/download/GBMSuaraDemo.apk',
+    liveLabel: 'Download Android APK',
     mobileOk: false,
-    stack: ['Unity 6', 'C#', 'WebGL', 'Web Speech API (ms-MY)', '.jslib bridge'],
+    stack: ['Unity 6', 'C#', 'Android (IL2CPP)', 'Android Speech Recognizer'],
     problem:
-      'Malay-speaking beginners needed a safe way to practise spoken syllables aloud and get instant, encouraging feedback — without accounts, uploads or installed apps.',
+      'Malay-speaking beginners needed a safe way to practise spoken syllables aloud and get instant, encouraging feedback — without accounts or uploads.',
     solution:
-      'Adapted the shipped Android voice game for the browser: the Android recogniser is replaced by the Web Speech API (Malay, ms-MY) through a small .jslib bridge, reusing the same best-match syllable scoring. Server features are disabled in the demo build, and each level is trimmed to its first 10 questions.',
+      'The web demo is paused: in testing, browser speech recognition often missed short Malay syllables such as “bu”, so players could not progress. The playable demo is now the Android app — the phone built-in recogniser checks spoken syllables against the same best-match scoring, with server features disabled and the first 10 questions of each level.',
     highlights: [
-      'Browser speech recognition in Malay via a Unity .jslib bridge — no speech model is shipped, works in Chrome and Edge, with a clear message in unsupported browsers.',
-      'Same best-match scoring as the Android original (pass score 0.67 on level 1, 0.87 on levels 2–3), after fixing freeze loops in the live recogniser and a cross-level save crash.',
-      'Privacy-safe demo: leaderboard, score upload and online delete are turned off, and progress is stored only in the visitor browser.',
-      '21 MB gzipped WebGL build, down from an original design that bundled a 68 MB offline English speech model.',
+      'Android demo APK (72 MB) — installs alongside the original app; needs microphone permission and an internet connection for speech recognition.',
+      'Same best-match syllable scoring as the shipped game (pass score 0.67 on level 1, 0.87 on levels 2–3), after fixing freeze loops in the live recogniser and a cross-level save crash.',
+      'Privacy-safe demo: leaderboard, score upload and online delete are turned off, no ads are initialised, and progress is stored only on your device.',
+      'Install notes: Android 8.0 or later on a 64-bit phone; allow installs from unknown sources for your browser or file manager.',
     ],
     disclosureNote:
-      'Public demo build only; the full Unity source stays in a private repository. Microphone audio is processed by your browser speech service (Google in Chrome) — please avoid real names or personal information while playing. Progress is saved only on your own device.',
+      'Public demo APK only; the full Unity source stays in a private repository. Speech audio is processed by your phone speech service (usually Google) — please avoid real names or personal information while playing. The earlier WebGL demo is paused because browser speech recognition often missed short Malay syllables.',
     aiDirectedNote:
-      'Claude Code was used via Unity MCP to audit the project, fix the voice and profile bugs and build the WebGL port; all changes were reviewed and approved by the developer.',
+      'Claude Code was used via Unity MCP to audit the project, fix the voice and profile bugs and build the demo APK; all changes were reviewed and approved by the developer.',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',
