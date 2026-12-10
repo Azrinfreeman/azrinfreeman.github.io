@@ -18,6 +18,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'unity-subscription-unlock',
   'genius-upkk-adventure',
   'genius-celik-jawi-demo',
+  'gbm-voice-demo',
   'hopboard',
   'hzswitcher',
   'virtual-lab',
@@ -286,6 +287,33 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'This repository serves only the generated WebGL demo build. The full Unity source project is published separately as Azrinfreeman/spacerun.',
     aiDirectedNote:
       'Claude Code was used via Unity MCP to audit, refactor and test the Unity project (pooling, quiz consolidation, Input System migration), with all changes personally reviewed and played.',
+  },
+  'gbm-voice-demo': {
+    repoName: 'gbm-voice-demo',
+    id: 'gbm-voice-demo',
+    title: 'GBM Suara — Malay Speaking Practice',
+    tagline:
+      'Unity 6 WebGL demo where children practise Malay syllables out loud and browser speech recognition (ms-MY) checks their answers.',
+    category: 'edtech',
+    liveUrl: 'https://azrinfreeman.github.io/gbm-voice-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'unity',
+    mobileOk: false,
+    stack: ['Unity 6', 'C#', 'WebGL', 'Web Speech API (ms-MY)', '.jslib bridge'],
+    problem:
+      'Malay-speaking beginners needed a safe way to practise spoken syllables aloud and get instant, encouraging feedback — without accounts, uploads or installed apps.',
+    solution:
+      'Adapted the shipped Android voice game for the browser: the Android recogniser is replaced by the Web Speech API (Malay, ms-MY) through a small .jslib bridge, reusing the same best-match syllable scoring. Server features are disabled in the demo build, and each level is trimmed to its first 10 questions.',
+    highlights: [
+      'Browser speech recognition in Malay via a Unity .jslib bridge — no speech model is shipped, works in Chrome and Edge, with a clear message in unsupported browsers.',
+      'Same best-match scoring as the Android original (pass score 0.67 on level 1, 0.87 on levels 2–3), after fixing freeze loops in the live recogniser and a cross-level save crash.',
+      'Privacy-safe demo: leaderboard, score upload and online delete are turned off, and progress is stored only in the visitor browser.',
+      '21 MB gzipped WebGL build, down from an original design that bundled a 68 MB offline English speech model.',
+    ],
+    disclosureNote:
+      'Public demo build only; the full Unity source stays in a private repository. Microphone audio is processed by your browser speech service (Google in Chrome) — please avoid real names or personal information while playing. Progress is saved only on your own device.',
+    aiDirectedNote:
+      'Claude Code was used via Unity MCP to audit the project, fix the voice and profile bugs and build the WebGL port; all changes were reviewed and approved by the developer.',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',
