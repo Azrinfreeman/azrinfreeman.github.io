@@ -288,6 +288,33 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     aiDirectedNote:
       'Claude Code was used via Unity MCP to audit, refactor and test the Unity project (pooling, quiz consolidation, Input System migration), with all changes personally reviewed and played.',
   },
+  'mathracing-demo': {
+    repoName: 'mathracing-demo',
+    id: 'mathracing-demo',
+    title: 'MathRacing',
+    tagline:
+      'Offline-first KSSR maths racing game for 2-5 pupils on one touchscreen — picture-count questions, seeded fairness, and teacher evidence that never leaves the device.',
+    category: 'edtech',
+    liveUrl: 'https://azrinfreeman.github.io/mathracing-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'web',
+    mobileOk: true,
+    stack: ['TypeScript', 'Phaser 4', 'Vite PWA', 'IndexedDB', 'Capacitor Android', 'Playwright'],
+    problem:
+      'Year 1-2 maths fluency practice in Malaysian classrooms usually means worksheets, or apps that need internet, accounts and a device per child — yet schools often share one touchscreen and may be offline.',
+    solution:
+      'MathRacing is an offline-first PWA (also packaged as an Android APK). Pupils race side-by-side on one touch screen, each answering picture-count questions aligned to KSSR Year 1-2 on their own panel, while cars cruise fairly with exact tie-breaks and gentle hints appear privately. Teachers get per-skill evidence stored only on the device, exportable as CSV.',
+    highlights: [
+      'One shared touchscreen for 2-5 pupils, with per-pupil multi-touch ownership so simultaneous answers can never cross panels.',
+      'Every question is a picture to count with one whole-number answer — enforced by a curriculum validator (picture == answer) over all generated items, money handled in integer sen.',
+      'Deterministic seeded races with tick-exact cruise movement and tie-breaks; a crash-proof render loop means a drawing error can never freeze the game mid-lesson.',
+      'Privacy by design: runs fully offline after first load, no accounts or network calls in play, and pupil names are never persisted — evidence stays in the browser and exports as CSV.',
+    ],
+    disclosureNote:
+      'This repository serves only the compiled demo build. The full MathRacing source stays in a private repository; progress and evidence are saved only in your browser on your own device.',
+    aiDirectedNote:
+      'Built by directing AI coding agents (a two-agent Claude/Codex workflow), then personally reviewed and verified with automated unit tests and full-browser Playwright races — including against the live demo itself.',
+  },
   'gbm-voice-demo': {
     repoName: 'gbm-voice-demo',
     id: 'gbm-voice-demo',

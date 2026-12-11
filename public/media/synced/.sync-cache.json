@@ -141,7 +141,7 @@
     "durationBadge": "Video Demo"
   },
   "betternotes": {
-    "key": "BetterNotes@2026-12-01T11:24:22Z",
+    "key": "BetterNotes@2026-12-10T20:21:06Z",
     "posterUrl": "/media/synced/betternotes-poster.webp",
     "gallery": [
       {
@@ -233,5 +233,24 @@
       }
     ],
     "durationBadge": "Video Demo"
+  },
+  "mathracing-demo": {
+    "key": "mathracing-demo@2026-12-11T00:08:03Z",
+    "posterUrl": "/media/synced/mathracing-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/mathracing-demo-poster.webp",
+        "caption": "Mathracing Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-2.webp",
+        "caption": "Mathracing Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-3.webp",
+        "caption": "Mathracing Demo screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
   }
 }

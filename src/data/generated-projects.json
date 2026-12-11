@@ -1,5 +1,74 @@
 [
   {
+    "repoKey": "mathracing-demo",
+    "repoName": "mathracing-demo",
+    "id": "mathracing-demo",
+    "title": "Mathracing Demo",
+    "tagline": "Offline-first KSSR maths racing game for 2-5 pupils on one touchscreen — picture-count questions, seeded fairness, and teacher evidence that never leaves the device.",
+    "category": "edtech",
+    "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/mathracing-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/mathracing-demo-poster.webp",
+        "caption": "Mathracing Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-2.webp",
+        "caption": "Mathracing Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-3.webp",
+        "caption": "Mathracing Demo screenshot 3"
+      }
+    ],
+    "stack": [
+      "TypeScript",
+      "Phaser 4",
+      "Vite PWA",
+      "IndexedDB",
+      "Capacitor Android",
+      "Vitest + Playwright",
+      "HTML"
+    ],
+    "problem": "Year 1-2 maths fluency practice in Malaysian classrooms usually means worksheets, or apps that need internet, accounts and a device per child — yet schools often share one touchscreen and may be offline.",
+    "solution": "MathRacing is an offline-first PWA (also packaged as an Android APK). Pupils race side-by-side on one touch screen, each answering picture-count questions aligned to KSSR Year 1-2 on their own panel, while cars cruise fairly with exact tie-breaks and gentle hints appear privately. Teachers get per-skill evidence stored only on the device, exportable as CSV.",
+    "highlights": [
+      "One shared touchscreen for 2-5 pupils, with per-pupil multi-touch panels that can never cross-talk.",
+      "Every question is a picture to count with one whole-number answer, aligned to KSSR Year 1-2 topics.",
+      "Deterministic seeded races: the same seed deals the same questions, and exact cruise tie-breaks decide photo finishes."
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/mathracing-demo",
+    "liveUrl": "https://azrinfreeman.github.io/mathracing-demo/",
+    "primaryLanguage": "HTML",
+    "updatedAt": "2026-12-11T00:08:03Z"
+  },
+  {
+    "repoKey": "gbm-voice-demo",
+    "repoName": "gbm-voice-demo",
+    "id": "gbm-voice-demo",
+    "title": "Gbm Voice Demo",
+    "tagline": "GBM Suara playable WebGL demo - Malay syllable speaking practice with browser speech recognition (ms-MY).",
+    "category": "edtech",
+    "featuredInReel": false,
+    "stack": [
+      "HTML"
+    ],
+    "problem": "Demo of GBM Suara, a Malay-language speaking-practice game for children",
+    "solution": "(Unity 6, Android). Children hear/read a Malay syllable, say it out loud,",
+    "highlights": [
+      "Install: Android 8.0 or later, 64-bit phone, with an internet",
+      "Microphone: permission is requested only when you tap the mic button.",
+      "Privacy: microphone audio is processed by your phone's speech"
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/gbm-voice-demo",
+    "releaseUrl": "https://github.com/Azrinfreeman/gbm-voice-demo/releases/tag/v1.0.0-demo",
+    "releaseTag": "v1.0.0-demo",
+    "primaryLanguage": "HTML",
+    "updatedAt": "2026-12-10T14:12:23Z"
+  },
+  {
     "repoKey": "spacerun-demo",
     "repoName": "spacerun-demo",
     "id": "spacerun-demo",
@@ -568,10 +637,10 @@
       "Your notes stay in your own account. Backups go to your Google Drive, not to a server I run."
     ],
     "repoUrl": "https://github.com/Azrinfreeman/BetterNotes",
-    "releaseUrl": "https://github.com/Azrinfreeman/BetterNotes/releases/tag/v1.1.3",
-    "releaseTag": "v1.1.3",
+    "releaseUrl": "https://github.com/Azrinfreeman/BetterNotes/releases/tag/v1.1.5",
+    "releaseTag": "v1.1.5",
     "primaryLanguage": "Dart",
-    "updatedAt": "2026-12-01T11:24:22Z"
+    "updatedAt": "2026-12-10T20:21:06Z"
   },
   {
     "repoKey": "hujan",
