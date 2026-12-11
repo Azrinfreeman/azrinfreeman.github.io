@@ -322,7 +322,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'jawi-jump-demo',
     title: 'Jawi Jump — Modul 2',
     tagline:
-      'A 3D endless runner in Unity where children hear a Jawi word and pick the right card to clear the obstacle.',
+      'A 3D runner in Unity where children hear a Jawi word and tap the right card to clear the obstacle.',
     category: 'edtech',
     liveUrl: 'https://azrinfreeman.github.io/jawi-jump-demo/',
     liveLabel: 'Play Web Demo',
@@ -332,9 +332,9 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     problem:
       'Malaysian children learning Jawi (the Arabic-script Malay alphabet) needed a playful way to recognise words by ear and sight — at home or in class, without accounts or adverts.',
     solution:
-      'Designed and built (solo) a 3D endless runner in Unity: a spoken Jawi word plays while the character runs, and the player steers into the card showing the matching word. Correct answers clear the obstacle and earn stars; wrong answers cost a heart. Four levels ramp up in difficulty, the last one timed, with local player profiles, a local leaderboard, stars, badges and unlockable characters. Shipped on Android, and ported to a fully offline WebGL demo for the browser.',
+      'Designed and built (solo) a 3D runner in Unity: a spoken Jawi word plays while the character runs, and the player taps the card showing the matching word. Correct answers clear the obstacle and earn stars; wrong answers cost a heart. Four levels ramp up in difficulty, the last one timed, with local player profiles, a local leaderboard, stars, badges and unlockable characters. Built for Android, and ported to a fully offline WebGL demo for the browser.',
     highlights: [
-      'Listen-and-choose gameplay: a spoken Jawi word plays and the player steers into the matching word card to jump the obstacle.',
+      'Listen-and-choose gameplay: a spoken Jawi word plays and the player taps the matching word card to jump the obstacle.',
       'Four levels with increasing difficulty (the final level is timed), plus stars, badges and unlockable characters.',
       'Local player profiles with switching and deletion, and a leaderboard computed on-device — the demo build makes no network calls.',
       'Portrait and landscape layouts with tablet support, and bundled spoken audio prompts throughout.',
@@ -342,7 +342,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     disclosureNote:
       'This repository serves only the generated WebGL demo build. The full Unity source project stays in a private repository. Progress is saved in your browser on your own device.',
     aiDirectedNote:
-      'The offline WebGL demo was prepared with AI assistance (Claude Code via Unity MCP) — debranding, local-only scores/ranking, and the WebGL build — with all changes personally reviewed and played.',
+      'The offline WebGL demo was prepared with AI assistance (Claude Code via Unity MCP) — debranding, local-only scores and ranking, the WebGL build and the cover image.',
   },
   'gbm-voice-demo': {
     repoName: 'gbm-voice-demo',

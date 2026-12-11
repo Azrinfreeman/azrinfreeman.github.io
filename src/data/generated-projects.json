@@ -4,19 +4,19 @@
     "repoName": "jawi-jump-demo",
     "id": "jawi-jump-demo",
     "title": "Jawi Jump — Modul 2",
-    "tagline": "A 3D endless runner in Unity where children hear a Jawi word and pick the right card to clear the obstacle.",
+    "tagline": "A 3D runner in Unity where children hear a Jawi word and tap the right card to clear the obstacle.",
     "category": "edtech",
     "featuredInReel": false,
     "durationBadge": "3 Shots",
-    "posterUrl": "/media/posters/jawi-jump-gameplay.webp",
+    "posterUrl": "/media/posters/jawi-jump-cover.webp",
     "gallery": [
       {
-        "src": "/media/posters/jawi-jump-gameplay.webp",
-        "caption": "Listen-and-choose run: hear a Jawi word, then steer into the matching word card to clear the obstacle."
+        "src": "/media/posters/jawi-jump-cover.webp",
+        "caption": "Jawi Jump: hear the word, tap the card, jump the obstacle."
       },
       {
-        "src": "/media/posters/jawi-jump-menu.webp",
-        "caption": "Home screen with local player profiles, leaderboard and the Jawi Jump title."
+        "src": "/media/posters/jawi-jump-gameplay.webp",
+        "caption": "Listen-and-choose run: hear a Jawi word, then tap the matching word card to clear the obstacle."
       },
       {
         "src": "/media/posters/jawi-jump-level-start.webp",
@@ -33,9 +33,9 @@
       "Android (IL2CPP)"
     ],
     "problem": "Malaysian children learning Jawi (the Arabic-script Malay alphabet) needed a playful way to recognise words by ear and sight — at home or in class, without accounts or adverts.",
-    "solution": "Built a 3D endless runner in Unity: a spoken Jawi word plays while the character runs, and the player steers into the card showing the matching word. Correct answers clear the obstacle and earn stars; wrong answers cost a heart. Four levels ramp up in difficulty, the last one timed, with local player profiles, a local leaderboard, stars, badges and unlockable characters. Shipped on Android, and ported to a fully offline WebGL demo for the browser.",
+    "solution": "Built a 3D runner in Unity: a spoken Jawi word plays while the character runs, and the player taps the card showing the matching word. Correct answers clear the obstacle and earn stars; wrong answers cost a heart. Four levels ramp up in difficulty, the last one timed, with local player profiles, a local leaderboard, stars, badges and unlockable characters. Built for Android, and ported to a fully offline WebGL demo for the browser.",
     "highlights": [
-      "Listen-and-choose gameplay: a spoken Jawi word plays and the player steers into the matching word card to jump the obstacle.",
+      "Listen-and-choose gameplay: a spoken Jawi word plays and the player taps the matching word card to jump the obstacle.",
       "Four levels with increasing difficulty (the final level is timed), plus stars, badges and unlockable characters.",
       "Local player profiles with switching and deletion, and a leaderboard computed on-device — the demo build makes no network calls.",
       "Portrait and landscape layouts with tablet support; bundled spoken audio prompts throughout."
@@ -44,7 +44,7 @@
     "repoUrl": "https://github.com/Azrinfreeman/jawi-jump-demo",
     "liveUrl": "https://azrinfreeman.github.io/jawi-jump-demo/",
     "primaryLanguage": "HTML",
-    "updatedAt": "2026-12-11T15:15:37Z"
+    "updatedAt": "2026-12-11T16:15:01Z"
   },
   {
     "repoKey": "mathracing-demo",
