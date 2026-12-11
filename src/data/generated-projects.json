@@ -1,5 +1,50 @@
 [
   {
+    "repoKey": "mathracing-demo",
+    "repoName": "mathracing-demo",
+    "id": "mathracing-demo",
+    "title": "Mathracing Demo",
+    "tagline": "Offline-first KSSR maths racing game for 2-5 pupils on one touchscreen — picture-count questions, seeded fairness, and teacher evidence that never leaves the device.",
+    "category": "games",
+    "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/mathracing-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/mathracing-demo-poster.webp",
+        "caption": "Mathracing Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-2.webp",
+        "caption": "Mathracing Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/mathracing-demo-shot-3.webp",
+        "caption": "Mathracing Demo screenshot 3"
+      }
+    ],
+    "stack": [
+      "TypeScript",
+      "Phaser 4",
+      "Vite PWA",
+      "IndexedDB",
+      "Capacitor Android",
+      "Vitest + Playwright",
+      "HTML"
+    ],
+    "problem": "Year 1-2 maths fluency practice in Malaysian classrooms usually means worksheets, or apps that need internet, accounts and a device per child — yet schools often share one touchscreen and may be offline.",
+    "solution": "MathRacing is an offline-first PWA (also packaged as an Android APK). Pupils race side-by-side on one touch screen, each answering picture-count questions aligned to KSSR Year 1-2 on their own panel, while cars cruise fairly with exact tie-breaks and gentle hints appear privately. Teachers get per-skill evidence stored only on the device, exportable as CSV.",
+    "highlights": [
+      "One shared touchscreen for 2-5 pupils, with per-pupil multi-touch panels that can never cross-talk.",
+      "Every question is a picture to count with one whole-number answer, aligned to KSSR Year 1-2 topics.",
+      "Deterministic seeded races: the same seed deals the same questions, and exact cruise tie-breaks decide photo finishes."
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/mathracing-demo",
+    "liveUrl": "https://azrinfreeman.github.io/mathracing-demo/",
+    "primaryLanguage": "HTML",
+    "updatedAt": "2026-12-11T00:45:45Z"
+  },
+  {
     "repoKey": "genius-wordrace-demo",
     "repoName": "genius-wordrace-demo",
     "id": "genius-wordrace-demo",
@@ -48,51 +93,6 @@
     "mobileOk": false,
     "primaryLanguage": "HTML",
     "updatedAt": "2026-12-11T00:14:30Z"
-  },
-  {
-    "repoKey": "mathracing-demo",
-    "repoName": "mathracing-demo",
-    "id": "mathracing-demo",
-    "title": "Mathracing Demo",
-    "tagline": "Offline-first KSSR maths racing game for 2-5 pupils on one touchscreen — picture-count questions, seeded fairness, and teacher evidence that never leaves the device.",
-    "category": "edtech",
-    "featuredInReel": false,
-    "durationBadge": "3 Shots",
-    "posterUrl": "/media/synced/mathracing-demo-poster.webp",
-    "gallery": [
-      {
-        "src": "/media/synced/mathracing-demo-poster.webp",
-        "caption": "Mathracing Demo screenshot 1"
-      },
-      {
-        "src": "/media/synced/mathracing-demo-shot-2.webp",
-        "caption": "Mathracing Demo screenshot 2"
-      },
-      {
-        "src": "/media/synced/mathracing-demo-shot-3.webp",
-        "caption": "Mathracing Demo screenshot 3"
-      }
-    ],
-    "stack": [
-      "TypeScript",
-      "Phaser 4",
-      "Vite PWA",
-      "IndexedDB",
-      "Capacitor Android",
-      "Vitest + Playwright",
-      "HTML"
-    ],
-    "problem": "Year 1-2 maths fluency practice in Malaysian classrooms usually means worksheets, or apps that need internet, accounts and a device per child — yet schools often share one touchscreen and may be offline.",
-    "solution": "MathRacing is an offline-first PWA (also packaged as an Android APK). Pupils race side-by-side on one touch screen, each answering picture-count questions aligned to KSSR Year 1-2 on their own panel, while cars cruise fairly with exact tie-breaks and gentle hints appear privately. Teachers get per-skill evidence stored only on the device, exportable as CSV.",
-    "highlights": [
-      "One shared touchscreen for 2-5 pupils, with per-pupil multi-touch panels that can never cross-talk.",
-      "Every question is a picture to count with one whole-number answer, aligned to KSSR Year 1-2 topics.",
-      "Deterministic seeded races: the same seed deals the same questions, and exact cruise tie-breaks decide photo finishes."
-    ],
-    "repoUrl": "https://github.com/Azrinfreeman/mathracing-demo",
-    "liveUrl": "https://azrinfreeman.github.io/mathracing-demo/",
-    "primaryLanguage": "HTML",
-    "updatedAt": "2026-12-11T00:08:03Z"
   },
   {
     "repoKey": "gbm-voice-demo",

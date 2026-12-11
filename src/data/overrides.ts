@@ -295,7 +295,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     title: 'MathRacing',
     tagline:
       'Offline-first KSSR maths racing game for 2-5 pupils on one touchscreen — picture-count questions, seeded fairness, and teacher evidence that never leaves the device.',
-    category: 'edtech',
+    category: 'games',
     liveUrl: 'https://azrinfreeman.github.io/mathracing-demo/',
     liveLabel: 'Play Web Demo',
     embedType: 'web',
