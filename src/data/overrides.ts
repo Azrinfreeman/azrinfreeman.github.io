@@ -19,6 +19,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'genius-upkk-adventure',
   'genius-celik-jawi-demo',
   'gbm-voice-demo',
+  'genius-wordrace-demo',
   'hopboard',
   'hzswitcher',
   'virtual-lab',
@@ -362,6 +363,33 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Public demo APK only; the full Unity source stays in a private repository. Speech audio is processed by your phone speech service (usually Google) — please avoid real names or personal information while playing. The earlier WebGL demo is paused because browser speech recognition often missed short Malay syllables.',
     aiDirectedNote:
       'Claude Code was used via Unity MCP to audit the project, fix the voice and profile bugs and build the demo APK; all changes were reviewed and approved by the developer.',
+  },
+  'genius-wordrace-demo': {
+    repoName: 'genius-wordrace-demo',
+    id: 'genius-wordrace-demo',
+    title: 'Genius Word Race',
+    tagline:
+      'English board-race game for Years 1-3: spin, move your car, and answer 134 Easy-English questions with recorded British-English voice prompts.',
+    category: 'edtech',
+    liveUrl: 'https://azrinfreeman.github.io/genius-wordrace-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'web',
+    mobileOk: false,
+    stack: ['Vanilla JavaScript', 'Vite', 'GSAP', 'Capacitor 6', 'Web Audio', 'Edge TTS voice clips', 'IndexedDB'],
+    problem:
+      'Young Malaysian learners needed a joyful, teacher-friendly English practice format for smartboards and tablets — speaking-first questions at an easy reading level, with no accounts or personal data.',
+    solution:
+      'Built a 1-4 player pass-and-play board race over a 30-tile track: spin a colour wheel, move your own car tile-by-tile (drag, tap, or teacher auto-hop), then answer Year 1-3 questions across choice, word-building, sequencing and sorting mechanics with hints, retries and streak bonuses — bundled British-English voice audio throughout, all progress kept on-device.',
+    highlights: [
+      '134 questions in 3 KPM-aligned Year 1-3 packs; difficulty adapts by board position, no repeats within 15 questions.',
+      'Four answer mechanics (choice, build, sequence, sort) with tap-order alternatives to drag for accessibility.',
+      'Recorded en-GB voice prompts with word-by-word highlighting; the same build ships as an offline Android smartboard app.',
+      'Crash-safe racing (mid-race save/resume), hardened with unit tests and a headless browser e2e.',
+    ],
+    disclosureNote:
+      'Full source stays in a private repository; this repo serves only the generated demo build. Question content is a teacher-review draft, not official KPM material. Demo progress stays in your browser.',
+    aiDirectedNote:
+      'Developed with AI coding assistance (Claude); game logic, the bug-hardening passes and the headless e2e suite were personally reviewed and tested.',
   },
   mathfuneducation: {
     repoName: 'MathFunEducation',

@@ -252,5 +252,24 @@
       }
     ],
     "durationBadge": "3 Shots"
+  },
+  "genius-wordrace-demo": {
+    "key": "genius-wordrace-demo@2026-12-11T00:14:30Z",
+    "posterUrl": "/media/synced/genius-wordrace-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/genius-wordrace-demo-poster.webp",
+        "caption": "Genius Wordrace Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/genius-wordrace-demo-shot-2.webp",
+        "caption": "Genius Wordrace Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/genius-wordrace-demo-shot-3.webp",
+        "caption": "Genius Wordrace Demo screenshot 3"
+      }
+    ],
+    "durationBadge": "3 Shots"
   }
 }
