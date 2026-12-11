@@ -76,6 +76,27 @@ const BUNDLED_MEDIA = {
       { src: '/media/posters/genius-upkk-quiz.webp', caption: 'Malay UPKK multiple-choice quiz round' },
     ],
   },
+  'jawi-jump-demo': {
+    posterUrl: '/media/posters/jawi-jump-gameplay.webp',
+    durationBadge: '3 Shots',
+    // Pinned: keep curated screenshots even after later pushes to the demo repo.
+    pinned: true,
+    gallery: [
+      {
+        src: '/media/posters/jawi-jump-gameplay.webp',
+        caption:
+          'Listen-and-choose run: hear a Jawi word, then steer into the matching word card to clear the obstacle.',
+      },
+      {
+        src: '/media/posters/jawi-jump-menu.webp',
+        caption: 'Home screen with local player profiles, leaderboard and the Jawi Jump title.',
+      },
+      {
+        src: '/media/posters/jawi-jump-level-start.webp',
+        caption: 'Level start screen with Play, settings and quality controls.',
+      },
+    ],
+  },
   betternotes: {
     posterUrl: '/media/posters/betternotes-icon.webp',
   },
