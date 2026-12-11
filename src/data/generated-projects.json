@@ -50,7 +50,7 @@
     "id": "genius-wordrace-demo",
     "title": "Genius Word Race",
     "tagline": "English board-race game for Years 1-3: spin, move your car, and answer 134 Easy-English questions with recorded British-English voice prompts.",
-    "category": "edtech",
+    "category": "games",
     "featuredInReel": false,
     "durationBadge": "3 Shots",
     "posterUrl": "/media/synced/genius-wordrace-demo-poster.webp",
@@ -92,7 +92,7 @@
     "embedType": "web",
     "mobileOk": false,
     "primaryLanguage": "HTML",
-    "updatedAt": "2026-12-11T00:14:30Z"
+    "updatedAt": "2026-12-11T01:14:49Z"
   },
   {
     "repoKey": "gbm-voice-demo",

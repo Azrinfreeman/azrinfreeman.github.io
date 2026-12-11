@@ -370,7 +370,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     title: 'Genius Word Race',
     tagline:
       'English board-race game for Years 1-3: spin, move your car, and answer 134 Easy-English questions with recorded British-English voice prompts.',
-    category: 'edtech',
+    category: 'games',
     liveUrl: 'https://azrinfreeman.github.io/genius-wordrace-demo/',
     liveLabel: 'Play Web Demo',
     embedType: 'web',
