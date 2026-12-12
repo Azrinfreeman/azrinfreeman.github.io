@@ -21,6 +21,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'gbm-voice-demo',
   'genius-wordrace-demo',
   'jawi-jump-demo',
+  'belajar-jawi-demo',
   'hopboard',
   'hzswitcher',
   'virtual-lab',
@@ -122,6 +123,33 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     ],
     disclosureNote:
       'Tested working prototype and reusable template, verified in testing but not launched to live end-users.',
+  },
+  'belajar-jawi-demo': {
+    repoName: 'belajar-jawi-demo',
+    id: 'belajar-jawi-demo',
+    title: 'Belajar Jawi: Jawi Learning Game',
+    tagline:
+      'An offline Unity 6 game that teaches Jawi letters and words to preschool and primary children through puzzles, timed rounds and animal rewards.',
+    category: 'edtech',
+    liveUrl: 'https://azrinfreeman.github.io/belajar-jawi-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'unity',
+    mobileOk: false,
+    stack: ['Unity 6', 'C#', 'TextMeshPro', 'Sprite Shape', 'WebGL', 'PlayerPrefs'],
+    problem:
+      'Young learners need a playful way to practise Jawi (the Arabic-script Malay alphabet) without accounts, adverts or a server connection.',
+    solution:
+      'Built a learning game in Unity with question and answer activities, an answer-arrangement puzzle, a countdown, a health system and animal rewards that unlock as learners progress. Player profiles and scores are saved on the device. The project was upgraded from Unity 2022 to Unity 6, and the online score reporting was replaced with local storage for the public demo.',
+    highlights: [
+      'Question and answer activities across four parts, plus an answer-arrangement puzzle.',
+      'Timed rounds and a health system that ends a round gently when health runs out.',
+      'Animal rewards and zoo scenes that unlock as learners progress.',
+      'Local player profiles, switching and deletion, and on-device ranking. The demo makes no network calls.',
+    ],
+    disclosureNote:
+      'This public repository holds the demo copy of the project. Commercial branding and the online endpoints of the original project were removed. Progress is saved in your browser on your own device.',
+    aiDirectedNote:
+      'The Unity 6 upgrade and the demo clean-up were done with AI assistance (Claude Code), with the game and its content reviewed by the developer.',
   },
   hopboard: {
     repoName: 'hopboard',
