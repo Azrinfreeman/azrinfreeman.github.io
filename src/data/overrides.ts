@@ -149,7 +149,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     disclosureNote:
       'This card describes the full project, whose source is private. The playable demo is a separate offline copy: it has no server connection, its leaderboard covers only the profiles on your device, and commercial branding is removed.',
     aiDirectedNote:
-      'The Unity 6 upgrade and the offline demo were prepared with AI assistance (Claude Code).',
+      'The Unity 6 upgrade and the offline demo were prepared with AI assistance (Claude Code), with the game and its content reviewed by the developer.',
   },
   hopboard: {
     repoName: 'hopboard',
