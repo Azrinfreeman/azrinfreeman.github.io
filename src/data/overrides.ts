@@ -132,6 +132,14 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'A Unity game that teaches Jawi to preschool and primary children, with player profiles, online score sync and a shared leaderboard.',
     category: 'edtech',
     liveUrl: 'https://azrinfreeman.github.io/belajar-jawi-demo/',
+    durationBadge: '4 Shots',
+    posterUrl: '/media/posters/belajar-jawi-gameplay.webp',
+    gallery: [
+      { src: '/media/posters/belajar-jawi-gameplay.webp', caption: 'Level 1: pick the Jawi letter from the balloons.' },
+      { src: '/media/posters/belajar-jawi-menu.webp', caption: 'Main menu with games, zoo and leaderboard.' },
+      { src: '/media/posters/belajar-jawi-levels.webp', caption: 'Level selection across six levels.' },
+      { src: '/media/posters/belajar-jawi-level-start.webp', caption: 'Level start with timer, stars and reward progress.' },
+    ],
     liveLabel: 'Play Offline Demo',
     embedType: 'unity',
     mobileOk: false,
@@ -147,7 +155,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Local saving of profiles, scores and unlocked animals. No ads, in-app purchases or Unity Analytics.',
     ],
     disclosureNote:
-      'This card describes the full project, whose source is private. The playable demo is a separate offline copy: it has no server connection, its leaderboard covers only the profiles on your device, and commercial branding is removed.',
+      'This card describes the full project, whose source is private. The playable demo is a separate offline copy: it has no server connection, its leaderboard covers only the profiles on your device, and commercial branding is removed. Fonts include Advent Pro and Mouse Memoirs (SIL Open Font License). Art, audio and other third-party assets belong to their owners and are not licensed for reuse.',
     aiDirectedNote:
       'The Unity 6 upgrade and the offline demo were prepared with AI assistance (Claude Code), with the game and its content reviewed by the developer.',
   },
