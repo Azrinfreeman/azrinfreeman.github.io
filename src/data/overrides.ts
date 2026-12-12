@@ -129,27 +129,27 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     id: 'belajar-jawi-demo',
     title: 'Belajar Jawi: Jawi Learning Game',
     tagline:
-      'An offline Unity 6 game that teaches Jawi letters and words to preschool and primary children through puzzles, timed rounds and animal rewards.',
+      'A Unity game that teaches Jawi to preschool and primary children, with player profiles, online score sync and a shared leaderboard.',
     category: 'edtech',
     liveUrl: 'https://azrinfreeman.github.io/belajar-jawi-demo/',
-    liveLabel: 'Play Web Demo',
+    liveLabel: 'Play Offline Demo',
     embedType: 'unity',
     mobileOk: false,
-    stack: ['Unity 6', 'C#', 'TextMeshPro', 'Sprite Shape', 'WebGL', 'PlayerPrefs'],
+    stack: ['Unity', 'C#', 'PHP', 'MySQL', 'UnityWebRequest', 'PlayerPrefs', 'TextMeshPro', 'Android'],
     problem:
-      'Young learners need a playful way to practise Jawi (the Arabic-script Malay alphabet) without accounts, adverts or a server connection.',
+      'Preschool and primary children need a playful way to practise Jawi (the Arabic-script Malay alphabet) and to see their progress.',
     solution:
-      'Built a learning game in Unity with question and answer activities, an answer-arrangement puzzle, a countdown, a health system and animal rewards that unlock as learners progress. Player profiles and scores are saved on the device. The project was upgraded from Unity 2022 to Unity 6, and the online score reporting was replaced with local storage for the public demo.',
+      'A commercial learning game built in Unity with question and answer activities, an answer-arrangement puzzle, timed rounds, health and animal rewards. Progress is saved on the device, and scores are sent to a PHP server with a MySQL database that feeds a shared leaderboard. The project was later upgraded from Unity 2022 to Unity 6.',
     highlights: [
-      'Question and answer activities across four parts, plus an answer-arrangement puzzle.',
-      'Timed rounds and a health system that ends a round gently when health runs out.',
-      'Animal rewards and zoo scenes that unlock as learners progress.',
-      'Local player profiles, switching and deletion, and on-device ranking. The demo makes no network calls.',
+      'Sign-up is by player name only: no email, password or login. One device can hold several player profiles.',
+      'Online score sync: the game sends the player name, a player ID, stars, rounds and device name to the server.',
+      'Shared online leaderboard loaded from the server, and account deletion from inside the game.',
+      'Local saving of profiles, scores and unlocked animals. No ads, in-app purchases or Unity Analytics.',
     ],
     disclosureNote:
-      'This public repository holds the demo copy of the project. Commercial branding and the online endpoints of the original project were removed. Progress is saved in your browser on your own device.',
+      'This card describes the full project, whose source is private. The playable demo is a separate offline copy: it has no server connection, its leaderboard covers only the profiles on your device, and commercial branding is removed.',
     aiDirectedNote:
-      'The Unity 6 upgrade and the demo clean-up were done with AI assistance (Claude Code), with the game and its content reviewed by the developer.',
+      'The Unity 6 upgrade and the offline demo were prepared with AI assistance (Claude Code), with the game and its content reviewed by the developer.',
   },
   hopboard: {
     repoName: 'hopboard',
