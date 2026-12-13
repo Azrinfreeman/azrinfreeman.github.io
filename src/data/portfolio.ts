@@ -118,7 +118,7 @@ function buildMergedProjects(): ProjectItem[] {
     const posterUrl = raw.posterUrl ?? ov.posterUrl;
     const videoUrl = raw.videoUrl ?? ov.videoUrl;
     const loopVideoUrl = raw.loopVideoUrl ?? ov.loopVideoUrl;
-    const gallery = raw.gallery ?? ov.gallery;
+    const gallery = ov.curatedGallery ?? raw.gallery ?? ov.gallery;
     const visualVariant =
       ov.visualVariant ?? (!posterUrl && !videoUrl ? 'auto' : undefined);
 

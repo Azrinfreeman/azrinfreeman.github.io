@@ -8,3 +8,8 @@ worker/.dev.vars*
 worker/.env*
 worker/.wrangler/
 *.tsbuildinfo
+# Stage 1 (local-only): exported Kampung 3D assets from the private
+# source project must not be committed/pushed yet.
+# Remove these lines in Stage 4 (go-live) after asset review.
+public/models/
+public/media/kampung/

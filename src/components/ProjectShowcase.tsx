@@ -24,6 +24,7 @@ interface ProjectShowcaseProps {
   activeCategory: ProjectCategory;
   onSelectCategory: (category: ProjectCategory) => void;
   onOpenProject: (project: ProjectItem, trigger: HTMLButtonElement) => void;
+  showHeading?: boolean;
 }
 
 function hasMedia(project: ProjectItem): boolean {
@@ -114,6 +115,7 @@ export function ProjectShowcase({
   activeCategory,
   onSelectCategory,
   onOpenProject,
+  showHeading = true,
 }: ProjectShowcaseProps) {
   const filteredProjects =
     activeCategory === 'all'
@@ -123,10 +125,8 @@ export function ProjectShowcase({
   const ledgerProjects = filteredProjects.filter((project) => !hasMedia(project));
 
   return (
-    <Section id="projects" tabIndex={-1} size={{ initial: '2', sm: '3' }}>
-      <Heading as="h2" size="6" mb="4">
-        Projects and demos
-      </Heading>
+    <Section id="projects" tabIndex={-1} size={showHeading ? { initial: '2', sm: '3' } : '1'}>
+      {showHeading && <Heading as="h2" size="6" mb="4">Projects and demos</Heading>}
 
       <Tabs.Root
         value={activeCategory}
@@ -289,40 +289,46 @@ export function ProjectShowcase({
           ) : null}
 
           {activeCategory === 'all' ? (
-            <Box asChild mt="6">
-              <section aria-labelledby="commercial-title">
-                <Separator size="4" mb="6" />
-                <Heading as="h3" id="commercial-title" size="5" mb="1">
-                  Commercial work
-                </Heading>
-                <Text as="p" size="2" color="gray" mb="4">
-                  Closed-source client and employer projects.
-                </Text>
-                <Grid columns={{ initial: '1', sm: '2' }} gap="4">
-                  {COMMERCIAL_HIGHLIGHTS.map((item) => (
-                    <Card key={item.id} size="2" variant="surface" asChild>
-                      <article>
-                        <Heading as="h4" size="3" mb="1">
-                          {item.title}
-                        </Heading>
-                        <Text as="p" size="2" color="gray" mb="2">
-                          {item.roleMeta}
-                        </Text>
-                        <Text as="p" size="2" mb="2">
-                          {item.summary}
-                        </Text>
-                        <Text as="p" size="1" color="gray">
-                          {item.stack.join(' · ')}
-                        </Text>
-                      </article>
-                    </Card>
-                  ))}
-                </Grid>
-              </section>
-            </Box>
+            <CommercialWork />
           ) : null}
         </Tabs.Content>
       </Tabs.Root>
     </Section>
+  );
+}
+
+export function CommercialWork() {
+  return (
+    <Box asChild mt="6">
+      <section aria-labelledby="commercial-title">
+        <Separator size="4" mb="6" />
+        <Heading as="h3" id="commercial-title" size="5" mb="1">
+          Commercial work
+        </Heading>
+        <Text as="p" size="2" color="gray" mb="4">
+          Closed-source client and employer projects.
+        </Text>
+        <Grid columns={{ initial: '1', sm: '2' }} gap="4">
+          {COMMERCIAL_HIGHLIGHTS.map((item) => (
+            <Card key={item.id} size="2" variant="surface" asChild>
+              <article>
+                <Heading as="h4" size="3" mb="1">
+                  {item.title}
+                </Heading>
+                <Text as="p" size="2" color="gray" mb="2">
+                  {item.roleMeta}
+                </Text>
+                <Text as="p" size="2" mb="2">
+                  {item.summary}
+                </Text>
+                <Text as="p" size="1" color="gray">
+                  {item.stack.join(' · ')}
+                </Text>
+              </article>
+            </Card>
+          ))}
+        </Grid>
+      </section>
+    </Box>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { FileTextIcon, GitHubLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons';
 import { Button, Flex, IconButton, Separator } from '@radix-ui/themes';
 import { AboutBand } from './components/AboutBand';
@@ -13,7 +13,18 @@ import { SiteTheme } from './components/SiteTheme';
 import { TechnicalStack } from './components/TechnicalStack';
 import { PROFILE, PROJECT_CATEGORIES } from './data/portfolio';
 import { useTheme } from './hooks/useTheme';
+import { candidate } from './portfolioRoutes';
+import type { KampungSection } from './scene/kampungNavigation';
 import type { ProjectCategory, ProjectItem } from './types';
+
+const KampungViewer = import.meta.env.DEV ? lazy(() =>
+  import('./scene/KampungViewer').then((module) => ({ default: module.KampungViewer })),
+) : null;
+const KampungMenu = import.meta.env.DEV ? lazy(() =>
+  import('./scene/KampungMenu').then((module) => ({ default: module.KampungMenu })),
+) : null;
+
+const PlayableHero = import.meta.env.DEV || candidate ? lazy(() => import('./components/PlayableHero')) : null;
 
 const PORTFOLIO_SIDEBAR_GROUPS: SidebarNavGroup[] = [
   {
@@ -59,15 +70,19 @@ function readInitialCategory(): ProjectCategory {
 }
 
 export function App() {
+  const view = new URLSearchParams(window.location.search).get('view');
+  const menu = import.meta.env.DEV && (view === 'menu' || (!candidate && view === null));
+  const playable = candidate ? view !== 'classic' : import.meta.env.DEV && view === 'playable';
   const { theme, toggleTheme } = useTheme();
   const [category, setCategory] = useState<ProjectCategory>(readInitialCategory);
   const [selectedProject, setSelectedProject] = useState<{
     project: ProjectItem;
-    trigger: HTMLButtonElement;
+    trigger: HTMLButtonElement | null;
   } | null>(null);
+  const clearProject = useCallback(() => setSelectedProject(null), []);
 
   useEffect(() => {
-    if (category !== 'all' && window.location.search.includes('category=')) {
+    if (!menu && view !== 'viewer' && !playable && category !== 'all' && window.location.search.includes('category=')) {
       const element = document.getElementById('projects');
       if (element) {
         element.focus({ preventScroll: true });
@@ -122,6 +137,78 @@ export function App() {
     </Flex>
   );
 
+  if (KampungViewer && view === 'viewer') {
+    return (
+      <Suspense fallback={<div style={{ padding: 24 }}>Loading Kampung viewer…</div>}>
+        <KampungViewer />
+      </Suspense>
+    );
+  }
+
+  const projects = (
+    <ProjectShowcase
+      activeCategory={category}
+      onSelectCategory={handleSelectCategory}
+      onOpenProject={handleOpenProject}
+      showHeading={!menu}
+    />
+  );
+  const projectDetails = selectedProject && (
+    <ProjectModal
+      key={selectedProject.project.id}
+      project={selectedProject.project}
+      trigger={selectedProject.trigger}
+      onClosed={clearProject}
+    />
+  );
+
+  if (KampungMenu && menu) {
+    function dismissProject() {
+      const trigger = selectedProject?.trigger;
+      setSelectedProject(null);
+      requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+    }
+    function renderSection(section: KampungSection) {
+      switch (section) {
+        case 'projects': return <>{projects}{projectDetails}</>;
+        case 'backend': return <BackendPlayground />;
+        case 'experience': return <><ExperienceSection /><TechnicalStack /></>;
+        case 'about': return <><AboutBand /><ContactFooter variant="portfolio" /></>;
+      }
+    }
+    return (
+      <Suspense fallback={<main>
+        <h1>{PROFILE.name}</h1>
+        <p><a href="/?view=classic#projects">Projects &amp; Games</a></p>
+        <p><a href={PROFILE.resumeUrl}>Résumé (PDF)</a></p>
+        <p><a href="/?view=classic">Classic View</a></p>
+      </main>}>
+        <KampungMenu theme={theme} toggleTheme={toggleTheme} renderSection={renderSection} onAddressChange={clearProject}
+          dismissProject={selectedProject ? dismissProject : undefined}
+        />
+      </Suspense>
+    );
+  }
+
+  if (PlayableHero && playable) {
+    return (
+      <SiteTheme playableTheme={theme}>
+        <main id="top">
+          <Suspense fallback={<p>Loading featured projects…</p>}>
+            <PlayableHero
+              theme={theme}
+              toggleTheme={toggleTheme}
+              category={category}
+              onCategory={setCategory}
+              selection={selectedProject}
+              setSelection={setSelectedProject}
+            />
+          </Suspense>
+        </main>
+      </SiteTheme>
+    );
+  }
+
   return (
     <SiteTheme>
       <DocsShell
@@ -134,11 +221,7 @@ export function App() {
         <HeroShowreel onOpenProject={handleOpenProject} />
         <Separator size="4" />
 
-        <ProjectShowcase
-          activeCategory={category}
-          onSelectCategory={handleSelectCategory}
-          onOpenProject={handleOpenProject}
-        />
+        {projects}
         <Separator size="4" />
 
         <BackendPlayground />
@@ -153,14 +236,7 @@ export function App() {
         <AboutBand />
       </DocsShell>
 
-      {selectedProject ? (
-        <ProjectModal
-          key={selectedProject.project.id}
-          project={selectedProject.project}
-          trigger={selectedProject.trigger}
-          onClosed={() => setSelectedProject(null)}
-        />
-      ) : null}
+      {projectDetails}
     </SiteTheme>
   );
 }

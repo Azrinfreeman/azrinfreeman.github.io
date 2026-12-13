@@ -7,7 +7,9 @@
     "dev": "vite",
     "sync": "node scripts/sync-github.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build --mode candidate",
+    "build:candidate": "tsc --noEmit && vite build --mode candidate --outDir .verify/candidate",
+    "preview:candidate": "vite preview --mode candidate --outDir .verify/candidate",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,11 +18,13 @@
     "@radix-ui/react-icons": "^1.3.2",
     "@radix-ui/themes": "^3.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.8.2",
     "vite": "^6.2.2"

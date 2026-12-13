@@ -1,3 +1,4 @@
+import { hireHome, portfolioHome } from '../portfolioRoutes';
 import { CheckIcon, CopyIcon, EnvelopeClosedIcon } from '@radix-ui/react-icons';
 import {
   Box,
@@ -16,7 +17,7 @@ import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { PROFILE } from '../data/profile';
 
 interface ContactFooterProps {
-  variant: 'portfolio' | 'hire';
+  variant: 'portfolio' | 'hire' | 'playable' | 'playable-hire';
 }
 
 export function ContactFooter({ variant }: ContactFooterProps) {
@@ -30,6 +31,33 @@ export function ContactFooter({ variant }: ContactFooterProps) {
   const whatsappHref = `https://wa.me/${PROFILE.whatsappNumber}?text=${encodeURIComponent(
     "Hi Azrin, I'm reaching out from your portfolio site.",
   )}`;
+
+  if (variant === 'playable' || variant === 'playable-hire') {
+    return (
+      <footer id="contact" tabIndex={-1}>
+        <h2>Contact</h2>
+        <div className="email-line">
+          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <button onClick={handleCopyEmail}>
+            {copied ? <CheckIcon /> : <CopyIcon />}
+            {copied ? 'Copied' : 'Copy email'}
+          </button>
+        </div>
+        <span role="status" className="copy-status">{copyStatus}</span>
+        <nav aria-label="Contact and services">
+          <a href={PROFILE.linkedinUrl} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+          {variant === 'playable-hire' ? (
+            <a href={`${portfolioHome}#projects`} target="_blank" rel="noopener noreferrer">Portfolio in a new tab</a>
+          ) : (
+            <a href={hireHome} target="_blank" rel="noopener noreferrer">Freelance services</a>
+          )}
+        </nav>
+      </footer>
+    );
+  }
 
   const heading = variant === 'portfolio' ? 'Contact' : "Tell me what you're building";
   const intro =
