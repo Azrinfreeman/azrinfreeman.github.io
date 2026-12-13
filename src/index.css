@@ -91,6 +91,13 @@ body {
   height: clamp(20rem, 70dvh, 43rem);
 }
 
+.demo-status { border-bottom: 1px solid var(--gray-a4); }
+.live-demo-stage:not(:fullscreen) .exit-fullscreen { display: none; }
+.live-demo-stage:fullscreen .exit-fullscreen { min-height: 44px; flex-shrink: 0; }
+@media (max-width: 600px), (max-height: 500px) {
+  .live-demo-stage:fullscreen .demo-status { justify-content: end; padding-block: 0; }
+  .live-demo-stage:fullscreen .demo-status [role="status"] { display: none; }
+}
 .live-demo-stage:fullscreen {
   display: flex;
   flex-direction: column;

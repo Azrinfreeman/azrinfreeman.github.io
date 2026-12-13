@@ -1,0 +1,216 @@
+.kampung-viewer[data-mode='menu'] {
+  --kampung-menu-width: clamp(16.5rem, 24vw, 22rem);
+  grid-template-columns: var(--kampung-menu-width) minmax(0, 1fr);
+  grid-template-rows: 68px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'sidebar lighting'
+    'sidebar stage'
+    'sidebar tools';
+}
+
+[data-mode='menu'] .kampung-header {
+  grid-area: lighting;
+}
+
+[data-mode='menu'] .kampung-stage {
+  grid-area: stage;
+}
+
+[data-mode='menu'] .kampung-toolbar {
+  grid-area: tools;
+  justify-content: flex-end;
+}
+
+.kampung-menu-identity {
+  grid-area: sidebar;
+  align-self: start;
+  padding: clamp(1.4rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2.25rem) 1rem;
+}
+
+.kampung-menu-identity h1 {
+  margin: 0;
+  color: var(--kampung-ink);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.kampung-menu-identity p {
+  margin: 0.6rem 0 0;
+  color: var(--kampung-muted);
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+}
+
+.kampung-place {
+  color: var(--kampung-muted);
+}
+
+.kampung-menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.kampung-menu-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--kampung-ink);
+  text-underline-offset: 4px;
+}
+
+.kampung-menu-links a:first-child {
+  color: var(--kampung-selected);
+}
+
+.kampung-main-nav {
+  grid-area: sidebar;
+  align-self: start;
+  display: grid;
+  margin-top: clamp(12rem, 34vh, 20rem);
+  padding: 0 clamp(1rem, 2.5vw, 2.25rem) 1rem;
+}
+
+.kampung-main-nav button {
+  display: flex;
+  min-height: 55px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border: 0;
+  border-top: 1px solid var(--kampung-line);
+  border-radius: 0;
+  text-align: left;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+}
+
+.kampung-main-nav button:last-child {
+  border-bottom: 1px solid var(--kampung-line);
+}
+
+.kampung-main-nav button span {
+  color: var(--kampung-selected);
+  font-size: 1.4em;
+}
+
+.kampung-main-nav button:is(:hover, :focus-visible) {
+  color: var(--kampung-selected);
+}
+
+.kampung-landmarks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kampung-landmarks .kampung-landmark {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -100%);
+  min-height: 44px;
+  padding: 4px 11px;
+  border: 1px solid var(--kampung-selected);
+  border-radius: 4px;
+  background: var(--kampung-panel);
+  color: var(--kampung-ink);
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.kampung-landmarks .kampung-landmark[hidden] {
+  display: none;
+}
+
+.kampung-landmarks .kampung-landmark:is(:hover, :focus-visible) {
+  background: var(--kampung-selected);
+  color: var(--kampung-selected-ink);
+}
+
+.rt-DialogContent.kampung-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(64rem, 88vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  margin: 0;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+  animation: none;
+}
+
+.kampung-drawer-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: 8px 12px;
+  background: var(--color-panel-solid);
+}
+
+.kampung-drawer-header button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 720px) {
+  .kampung-viewer[data-mode='menu'] {
+    position: relative;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(12rem, 31dvh) auto auto;
+    grid-template-areas: 'identity' 'lighting' 'stage' 'tools' 'menu';
+  }
+
+  .kampung-menu-identity {
+    grid-area: identity;
+    padding: 14px 12px 0;
+  }
+
+  .kampung-menu-identity h1 {
+    font-size: 2rem;
+  }
+
+  .kampung-menu-links {
+    margin-top: 2px;
+  }
+
+  [data-mode='menu'] .kampung-header {
+    flex-direction: row;
+    align-items: center;
+    padding-block: 4px 8px;
+  }
+
+  [data-mode='menu'] .kampung-toolbar {
+    position: relative;
+    inset: auto;
+    padding: 4px 12px;
+  }
+
+  [data-mode='menu'] .kampung-tools {
+    position: static;
+    margin: 0;
+    justify-content: flex-end;
+  }
+
+  .kampung-main-nav {
+    grid-area: menu;
+    margin-top: 0;
+    padding: 0 12px 16px;
+  }
+
+  .kampung-main-nav button {
+    min-height: 48px;
+  }
+
+  .rt-DialogContent.kampung-drawer {
+    width: 100%;
+  }
+}

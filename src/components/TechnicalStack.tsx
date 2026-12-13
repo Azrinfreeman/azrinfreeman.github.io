@@ -2,7 +2,24 @@ import { InfoCircledIcon } from '@radix-ui/react-icons';
 import { Callout, Card, Grid, Heading, Section, Strong, Text } from '@radix-ui/themes';
 import { STACK_GROUPS } from '../data/portfolio';
 
-export function TechnicalStack() {
+export function TechnicalStack({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <section id="stack" tabIndex={-1}>
+        <h2>Technical skills</h2>
+        {STACK_GROUPS.map((group) => (
+          <div key={group.label}>
+            <h3>{group.label}</h3>
+            <p>{group.items.join(', ')}</p>
+          </div>
+        ))}
+        <p className="skill-note">
+          * I use AI coding agents to draft changes in these projects. I review the code and test
+          the affected features. For visual work, I use supplied mockups or a component library.
+        </p>
+      </section>
+    );
+  }
   return (
     <Section id="stack" size={{ initial: '2', sm: '3' }}>
       <Heading as="h2" size="6" mb="4">

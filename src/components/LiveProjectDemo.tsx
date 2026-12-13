@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   EnterFullScreenIcon,
+  ExitFullScreenIcon,
   InfoCircledIcon,
   OpenInNewWindowIcon,
   PlayIcon,
@@ -13,41 +14,51 @@ interface LiveProjectDemoProps {
   url: string;
   desktopOnly: boolean;
   unity: boolean;
+  game?: boolean;
   onWatchVideo?: () => void;
+  onExit?: () => void;
+  fallback?: string;
+  hasVideo?: boolean;
+  poster?: string;
 }
 
-function DemoFrame({ title, url, unity }: { title: string; url: string; unity: boolean }) {
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'slow'>('loading');
+function DemoFrame({ title, url, unity, poster }: Pick<LiveProjectDemoProps, 'title' | 'url' | 'unity' | 'poster'>) {
+  const [pending, setPending] = useState(true);
+  const [showHelp, setShowHelp] = useState(false);
 
+  // A cross-origin load event cannot confirm that Unity started or that embedding succeeded.
   useEffect(() => {
-    if (status !== 'loading') {
-      return;
-    }
-    const timer = window.setTimeout(() => setStatus('slow'), 12000);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [status]);
+    const timer = window.setTimeout(() => setShowHelp(true), 12000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  let hint = 'Click inside the demo to interact.';
+  if (pending) {
+    hint = 'Opening demo…';
+  } else if (unity) {
+    hint = 'Click inside the game to use the keyboard and mouse.';
+  }
+  if (showHelp) {
+    hint = 'Blank screen? Reload or open the demo in a new tab.';
+  }
 
   return (
     <>
-      <Box role="status" px="3" py="2" style={{ borderBottom: '1px solid var(--gray-a4)' }}>
-        <Text size="2" color="gray">
-          {status === 'loading' ? 'Loading demo…' : null}
-          {status === 'slow'
-            ? 'The demo is taking a while. You can reload it or open it in a new tab.'
-            : null}
-          {status === 'loaded' ? `${title} live preview` : null}
-        </Text>
-      </Box>
+      <Flex className="demo-status" align="center" justify="between" gap="2" px="3" py="2">
+        <Text role="status" size="2" color="gray">{hint}</Text>
+        <Button className="exit-fullscreen" variant="surface" color="gray"
+          onClick={() => document.exitFullscreen()}>
+          <ExitFullScreenIcon /> Exit fullscreen
+        </Button>
+      </Flex>
+      {pending && poster && !showHelp && <img className="demo-poster" src={poster} alt="" />}
       <iframe
         title={`${title} live demo`}
         src={url}
         sandbox="allow-scripts allow-same-origin allow-forms"
         allowFullScreen={unity}
         referrerPolicy="no-referrer"
-        onLoad={() => setStatus('loaded')}
-        inert={status === 'loading'}
+        onLoad={() => setPending(false)}
         className={unity ? 'live-demo-frame live-demo-frame--unity' : 'live-demo-frame'}
       />
     </>
@@ -59,13 +70,61 @@ export function LiveProjectDemo({
   url,
   desktopOnly,
   unity,
+  game = unity,
   onWatchVideo,
+  onExit,
+  fallback,
+  hasVideo,
+  poster,
 }: LiveProjectDemoProps) {
-  const [frameVersion, setFrameVersion] = useState(0);
+  const [frameVersion, setFrameVersion] = useState(onExit ? 1 : 0);
   const [frameSize, setFrameSize] = useState<'desktop' | 'phone'>('desktop');
   const [fullscreenError, setFullscreenError] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  const fullscreenButton = useRef<HTMLButtonElement>(null);
+  const toolbar = useRef<HTMLDivElement>(null);
+  const [away, setAway] = useState(false);
+  const inline = Boolean(onExit);
+
+  function returnToDemo() {
+    toolbar.current?.querySelector('button')?.focus({ preventScroll: true });
+    toolbar.current?.scrollIntoView({ block: 'start' });
+  }
+
+  useEffect(() => {
+    const controls = toolbar.current;
+    if (!inline || !controls) {
+      return;
+    }
+    returnToDemo();
+    const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));
+    observer.observe(controls.parentElement ?? controls);
+    return () => observer.disconnect();
+  }, [inline]);
+
   const demoLoaded = frameVersion > 0;
+
+  useEffect(() => {
+    const stage = frameRef.current;
+    if (!stage) {
+      return;
+    }
+
+    // Edge can reset the page scroll when leaving fullscreen.
+    function restoreInlineView() {
+      if (document.fullscreenElement === stage) {
+        stage?.querySelector<HTMLButtonElement>('.exit-fullscreen')?.focus({ preventScroll: true });
+      } else if (!document.fullscreenElement) {
+        fullscreenButton.current?.focus({ preventScroll: true });
+        if (inline) {
+          toolbar.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }
+    }
+
+    stage.addEventListener('fullscreenchange', restoreInlineView);
+    return () => stage.removeEventListener('fullscreenchange', restoreInlineView);
+  }, [inline, demoLoaded]);
 
   async function enterFullscreen() {
     setFullscreenError(false);
@@ -78,15 +137,32 @@ export function LiveProjectDemo({
 
   return (
     <Box asChild>
-      <section aria-label={`${title} live demo`}>
-        <Flex wrap="wrap" align="center" gap="2">
+      <section className={inline ? 'inline-demo' : undefined} aria-label={`${title} live demo`}>
+        {away && (
+          <button className="return-demo" onClick={returnToDemo} aria-label={`Return to ${title}`}>
+            <PlayIcon /> Return to demo
+          </button>
+        )}
+        <Flex ref={toolbar} wrap="wrap" align="center" gap="2">
+          {inline && <strong>{title}</strong>}
+          {onExit && <button className="primary" onClick={onExit}>{game ? 'Exit game' : 'Exit demo'}</button>}
+          {onExit && document.fullscreenEnabled && (
+            <Button ref={fullscreenButton} variant="surface" color="gray" onClick={enterFullscreen}>
+              <EnterFullScreenIcon /> Fullscreen
+            </Button>
+          )}
           <Button
             type="button"
             variant={demoLoaded ? 'surface' : 'solid'}
             color={demoLoaded ? 'gray' : undefined}
             size="2"
-            onClick={() => setFrameVersion((previous) => previous + 1)}
-            className={unity ? 'unity-desktop-only-inline' : undefined}
+            onClick={() => {
+              if (onExit && !window.confirm('Reload the demo? Unsaved progress may be lost.')) {
+                return;
+              }
+              setFrameVersion((previous) => previous + 1);
+            }}
+            className={unity && !onExit ? 'unity-desktop-only-inline' : undefined}
           >
             {demoLoaded ? <ReloadIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
             {demoLoaded ? 'Reload demo' : 'Load demo'}
@@ -97,6 +173,13 @@ export function LiveProjectDemo({
               Open in new tab
             </a>
           </Button>
+          {fallback && (
+            <Button asChild variant="ghost" color="gray" size="2">
+              <a href={fallback} target="_blank" rel="noopener noreferrer">
+                {hasVideo ? 'Watch video' : 'View screenshot'} <OpenInNewWindowIcon />
+              </a>
+            </Button>
+          )}
           {onWatchVideo ? (
             <Button type="button" variant="ghost" color="gray" size="2" onClick={onWatchVideo}>
               Watch video
@@ -104,7 +187,10 @@ export function LiveProjectDemo({
           ) : null}
         </Flex>
 
-        {desktopOnly ? (
+        {onExit && desktopOnly && (
+          <p className="demo-narrow-notice">For the best view, widen the window. Your demo is still running.</p>
+        )}
+        {desktopOnly && !onExit ? (
           <Callout.Root size="1" color="gray" variant="surface" mt="3">
             <Callout.Icon>
               <InfoCircledIcon aria-hidden="true" />
@@ -114,7 +200,7 @@ export function LiveProjectDemo({
         ) : null}
 
         {demoLoaded ? (
-          <Box mt="3" className={unity ? 'unity-desktop-only' : undefined}>
+          <Box mt="3" className={unity && !onExit ? 'unity-desktop-only' : undefined}>
             <Flex wrap="wrap" align="center" gap="3" mb="3">
               {!desktopOnly ? (
                 <Box display={{ initial: 'none', sm: 'block' }}>
@@ -130,8 +216,9 @@ export function LiveProjectDemo({
                 </Box>
               ) : null}
 
-              {document.fullscreenEnabled ? (
+              {!onExit && document.fullscreenEnabled ? (
                 <Button
+                  ref={fullscreenButton}
                   type="button"
                   variant="surface"
                   color="gray"
@@ -164,15 +251,16 @@ export function LiveProjectDemo({
             >
               <Card size="1" variant="surface">
                 <Inset clip="padding-box" side="all">
-                  <DemoFrame key={frameVersion} title={title} url={url} unity={unity} />
+                  <DemoFrame key={frameVersion} title={title} url={url} unity={unity} poster={poster} />
                 </Inset>
               </Card>
             </Box>
 
-            <Text as="p" size="2" color="gray" mt="2">
-              If the preview is blank or a feature needs browser storage, open the demo in a new
-              tab.
-            </Text>
+            {!inline && (
+              <Text as="p" size="2" color="gray" mt="2">
+                If the preview is blank or a feature needs browser storage, open the demo in a new tab.
+              </Text>
+            )}
           </Box>
         ) : null}
       </section>

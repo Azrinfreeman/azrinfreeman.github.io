@@ -2,6 +2,7 @@ import type { ProjectCategory, ProjectItem } from '../types';
 
 export interface ProjectOverride extends Partial<ProjectItem> {
   repoName: string;
+  curatedGallery?: ProjectItem['gallery'];
 }
 
 export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = {
@@ -11,6 +12,163 @@ export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = 
   games: 'Games',
   tools: 'AI Bots, Web & Desktop',
 };
+
+// First item leads the selected work layout. Archive ordering is independent.
+export const SELECTED_WORK = [
+  'evergreen-ai-virtual-lab',
+  'hopboard',
+  'monster-rush',
+  'monitor-remote',
+];
+
+// Match synced images by filename so a change in gallery order keeps the right caption.
+export const SCREENSHOT_LABELS: Record<string, string> = {
+  'gbm-suara-poster.webp': 'Three-lane run',
+  'gbm-suara-home.webp': 'Home screen',
+  'gbm-suara-profile.webp': 'Player profile',
+  'gbm-suara-finish.webp': 'Speaking prompt',
+  'mathracing-demo-poster.webp': 'Race or practise',
+  'mathracing-demo-shot-2.webp': 'Two-player race',
+  'mathracing-demo-shot-3.webp': 'Race results',
+  'genius-wordrace-demo-poster.webp': 'Race board',
+  'genius-wordrace-demo-shot-2.webp': 'Main menu',
+  'genius-wordrace-demo-shot-3.webp': 'First-letter quiz',
+  'spacerun-demo-poster.webp': 'Start screen',
+  'spacerun-demo-shot-2.webp': 'How to play',
+  'spacerun-demo-shot-3.webp': 'Collect letters',
+  'genius-celik-jawi-demo-poster.webp': 'Mission results',
+  'genius-celik-jawi-demo-shot-2.webp': 'Choose an activity',
+  'genius-celik-jawi-demo-shot-3.webp': 'Match Jawi letters',
+  'counting-critter-carnival-poster.webp': 'Choose a game',
+  'counting-critter-carnival-shot-2.webp': 'Counting practice',
+  'counting-critter-carnival-shot-3.webp': 'Two-player maths',
+  'soccer-pong-learning-poster.webp': 'Word Cup menu',
+  'soccer-pong-learning-shot-2.webp': 'Game options',
+  'hopboard-poster.webp': 'Pair devices',
+  'hopboard-shot-2.webp': 'Copy across devices',
+  'hopboard-shot-3.webp': 'Paste on another PC',
+  'screenpace-poster.webp': 'Display controls',
+  'screenpace-shot-2.webp': 'Refresh rate presets',
+  'screenpace-shot-3.webp': 'Tray menu',
+  'graduation-flower-card-poster.webp': 'Flower bouquets',
+  'graduation-flower-card-shot-2.webp': 'Quiz and letter',
+  'graduation-flower-card-shot-3.webp': 'Bouquet gallery',
+  'betternotes-poster.webp': 'Notes overview',
+  'betternotes-shot-2.webp': 'Note editor',
+  'monitor-remote-poster.webp': 'Set brightness',
+  'monitor-remote-shot-2.webp': 'Control audio',
+  'monitor-remote-shot-3.webp': 'PC power options',
+  'virtual-lab-poster.webp': 'Activity menu',
+  'virtual-lab-shot-2.webp': 'Lab simulation',
+  'virtual-lab-shot-3.webp': 'Digestive system',
+  'unity-subscription-unlock-poster.webp': 'Unity and PHP',
+  'unity-subscription-unlock-shot-2.webp': 'Account menu',
+  'unity-subscription-unlock-shot-3.webp': 'Registration form',
+  'jawi-jump-cover.webp': 'Jawi Jump',
+  'jawi-jump-gameplay.webp': 'Choose a word',
+  'jawi-jump-level-start.webp': 'Start a level',
+  'belajar-jawi-gameplay.webp': 'Letter balloons',
+  'belajar-jawi-menu.webp': 'Main menu',
+  'belajar-jawi-levels.webp': 'Choose a level',
+  'belajar-jawi-level-start.webp': 'Start a level',
+};
+
+// Reading order groups related work without changing the catalogue or Classic.
+export const CASE_STUDIES = [
+  {
+    id: 'genius-upkk-adventure',
+    summary: 'I built a Unity island adventure around five-question UPKK quizzes in Malay. Each correct answer earns ten stars.',
+  },
+  {
+    id: 'evergreen-ai-virtual-lab',
+    summary: 'I connected a Malay-language Unity science lab to an AI tutor that gives hints based on the current experiment.',
+  },
+  {
+    id: 'mathfun-education',
+    summary: 'I combined timed maths games with camera-based augmented reality activities in Unity.',
+  },
+  {
+    id: 'virtual-lab',
+    summary: 'For these 3D Unity experiments, I used PHP and MySQL to save student progress and quiz results.',
+  },
+  {
+    id: 'unity-subscription-unlock',
+    summary: 'Before Unity unlocks a stage, my PHP API checks the player’s Stripe subscription. The walkthrough uses sample data.',
+  },
+  {
+    id: 'talentlink-job-portal-demo',
+    summary: 'I built the Flutter app and connected it to Laravel APIs. It shipped as Student LMS. This demo uses fictional data.',
+  },
+  {
+    id: 'appointly',
+    summary: 'I designed this Flutter scheduler to work offline, with recurring appointments, local reminders and portable backups.',
+  },
+  {
+    id: 'betternotes',
+    summary: 'I gave each note its own sticky window in this Flutter app for Windows. Notes work offline and can sync through Supabase.',
+  },
+  {
+    id: 'hopboard',
+    summary: 'I paired Windows and Android devices in Flutter so users can copy text between them over encrypted local Wi-Fi.',
+  },
+  {
+    id: 'monster-rush',
+    summary: 'I built a maths arcade game with adaptive difficulty and a split-screen mode for two players on one device.',
+  },
+  {
+    id: 'monitor-remote',
+    summary: 'I built a Windows tray app that lets a phone browser control a PC over Wi-Fi. Users choose which controls to share.',
+  },
+  {
+    id: 'screenpace',
+    summary: 'My Windows utility lowers the display refresh rate during idle time or video playback and raises it for games.',
+  },
+  {
+    id: 'hujan',
+    summary: 'I packaged a Discord bot as a Windows tray app. It streams ambient sound and summarises meetings locally with consent.',
+  },
+  {
+    id: 'graduation-flower-card',
+    summary: 'I wrote a graduation card in vanilla JavaScript. A short quiz reveals a personal letter and eight bouquets drawn in code.',
+  },
+];
+
+export const GENIUS_SCENES = [
+  { label: 'Main menu', src: '/media/posters/genius-upkk-menu.webp', caption: 'Genius UPKK main menu' },
+  { label: 'Island', src: '/media/posters/genius-upkk-world.webp', caption: 'Exploring the island to gather resources' },
+  { label: 'Quiz', src: '/media/posters/genius-upkk-quiz.webp', caption: 'A multiple-choice revision question in Malay' },
+];
+
+export const FEATURED_STORIES = [
+  {
+    id: 'genius-upkk-adventure',
+    label: 'Games',
+    summary: 'Build an island and try a five-question revision round.',
+    note: 'I paired island progression with short quizzes. The questions and answer positions change between rounds. Each correct answer earns ten stars.',
+    chapters: [],
+  },
+  {
+    id: 'talentlink-job-portal-demo',
+    label: 'Apps',
+    summary: 'I built the Flutter app released as Student LMS. This demo uses fictional data.',
+    note: 'I connected the iOS and Android app to Laravel APIs so applicants can track a job from the listing to the interview.',
+    chapters: [
+      { seconds: 15, end: 18, label: 'View a role' },
+      { seconds: 21, end: 24, label: 'Track application' },
+      { seconds: 24, end: 27, label: 'See interview' },
+    ],
+  },
+  {
+    id: 'unity-subscription-unlock',
+    label: 'Backend',
+    summary: 'See how a PHP service checks access to Unity content.',
+    note: 'I connected the Unity client to a PHP service that checks subscription status. The walkthrough illustrates checkout with sample data.',
+    chapters: [
+      { seconds: 32, end: 35, label: 'Checkout' },
+      { seconds: 36, end: 41, label: 'Server confirmation' },
+    ],
+  },
+];
 
 export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
@@ -252,11 +410,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     category: 'games',
     durationBadge: '3 Shots',
     posterUrl: '/media/posters/genius-upkk.webp',
-    gallery: [
-      { src: '/media/posters/genius-upkk-menu.webp', caption: 'Main menu and island overview' },
-      { src: '/media/posters/genius-upkk-world.webp', caption: 'Island exploration and resource-gathering mission' },
-      { src: '/media/posters/genius-upkk-quiz.webp', caption: 'Malay UPKK multiple-choice quiz round' },
-    ],
+    curatedGallery: GENIUS_SCENES,
     liveUrl: 'https://azrinfreeman.github.io/Genius-UPKK-Adventure/',
     liveLabel: 'Play in browser',
     embedType: 'unity',

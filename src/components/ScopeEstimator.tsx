@@ -28,6 +28,9 @@ import { ESTIMATOR_OPTIONS, PROFILE } from '../data/hire';
 import type { Currency, DesignReadiness, EstimatorProjectType, EstimatorTier } from '../types';
 
 interface ScopeEstimatorProps {
+  tier: EstimatorTier;
+  onChangeTier: (tier: EstimatorTier) => void;
+  preview: boolean;
   selectedType: EstimatorProjectType;
   onChangeType: (type: EstimatorProjectType) => void;
   currency: Currency;
@@ -41,12 +44,14 @@ const TIER_LABELS: { id: EstimatorTier; label: string }[] = [
 ];
 
 export function ScopeEstimator({
+  tier,
+  onChangeTier,
+  preview,
   selectedType,
   onChangeType,
   currency,
   onChangeCurrency,
 }: ScopeEstimatorProps) {
-  const [tier, setTier] = useState<EstimatorTier>('mvp');
   const [designReadiness, setDesignReadiness] = useState<DesignReadiness>('ready-specs');
   const [customNote, setCustomNote] = useState('');
   const { copied, copyStatus, copy } = useCopyFeedback(
@@ -70,12 +75,14 @@ export function ScopeEstimator({
       ? 'I already have designs / clear specs'
       : 'Functional UI / prototype template needed';
 
+  const extraTime = preview && designReadiness === 'need-prototype';
+  const timeline = extraTime ? `${tierData.timeline} + 1–3 days for UI` : tierData.timeline;
   const briefText = [
     'Hi Azrin, I used your project estimator and want to discuss a project:',
     `- Project type: ${option.label}`,
     `- Scope tier: ${tierTitle}`,
     `- Design / specs: ${designLabel}`,
-    `- Ballpark shown: ${priceRange} (${tierData.timeline})`,
+    `- Ballpark shown: ${priceRange} (${timeline})`,
     customNote.trim() ? `- Details: ${customNote.trim()}` : null,
   ]
     .filter(Boolean)
@@ -155,7 +162,7 @@ export function ScopeEstimator({
               <RadioCards.Root
                 aria-labelledby="estimator-scope-label"
                 value={tier}
-                onValueChange={(value) => setTier(value as EstimatorTier)}
+                onValueChange={(value) => onChangeTier(value as EstimatorTier)}
                 columns={{ initial: '1', sm: '3' }}
                 size="1"
               >
@@ -167,6 +174,11 @@ export function ScopeEstimator({
                   </RadioCards.Item>
                 ))}
               </RadioCards.Root>
+              {preview && (
+                <a className="estimate-jump" href="#estimate-summary">
+                  See estimate · {priceRange}
+                </a>
+              )}
             </fieldset>
           </Box>
 
@@ -217,6 +229,7 @@ export function ScopeEstimator({
             </Text>
             <TextArea
               id="estimator-note"
+              placeholder={preview ? 'What should it do, who will use it, and when do you need it?' : undefined}
               mt="2"
               rows={3}
               resize="vertical"
@@ -229,11 +242,11 @@ export function ScopeEstimator({
         <Box minWidth="0" style={{ position: 'sticky', top: 72 }}>
           <Card size="3" variant="surface" asChild>
             <section aria-labelledby="estimate-summary">
-              <Heading as="h3" id="estimate-summary" size="5">
+              <Heading as="h3" id="estimate-summary" tabIndex={-1} size="5">
                 Project estimate
               </Heading>
 
-              <DataList.Root size="2" mt="4">
+              <DataList.Root size="2" mt="4" orientation={preview ? { initial: 'vertical', xs: 'horizontal' } : 'horizontal'}>
                 <DataList.Item>
                   <DataList.Label>Scope</DataList.Label>
                   <DataList.Value>
@@ -243,7 +256,7 @@ export function ScopeEstimator({
                 <DataList.Item>
                   <DataList.Label>Timeline</DataList.Label>
                   <DataList.Value>
-                    <Text weight="bold">{tierData.timeline}</Text>
+                    <Text weight="bold">{timeline}</Text>
                   </DataList.Value>
                 </DataList.Item>
               </DataList.Root>
@@ -252,7 +265,7 @@ export function ScopeEstimator({
 
               <Box aria-live="polite" aria-atomic="true">
                 <Text as="p" size="2" color="gray" mb="1">
-                  Estimated range
+                  Estimated range{preview && ` for ${option.shortLabel}`}
                 </Text>
                 <Text
                   as="p"
@@ -319,14 +332,19 @@ export function ScopeEstimator({
                 </Box>
               ) : null}
 
+              {preview && (
+                <Text as="p" size="2" color="gray" mt="3">
+                  Review the draft in your email app or WhatsApp before sending. Leave out passwords and private data.
+                </Text>
+              )}
               <Flex wrap="wrap" gap="2" mt="4">
                 <Button asChild size="2">
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    Send via WhatsApp
+                    {preview ? 'Open WhatsApp' : 'Send via WhatsApp'}
                   </a>
                 </Button>
                 <Button asChild variant="surface" color="gray" size="2">
-                  <a href={emailHref}>Send via email</a>
+                  <a href={emailHref}>{preview ? 'Draft email' : 'Send via email'}</a>
                 </Button>
                 <Button
                   type="button"

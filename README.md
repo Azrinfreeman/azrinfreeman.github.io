@@ -56,6 +56,23 @@ npm run build     # Typecheck + production build into dist/
 npm run preview   # Preview production build locally
 ```
 
+### Redesign preview and release
+
+With `npm run dev` running, append `/?view=playable` to the Vite address for the portfolio or `/hire/?view=playable` for freelance services. Add `&for=researchers` to the freelance link for the education view. Use `/?view=classic` for the Classic homepage. The local tour requires private assets. Keep this development server on localhost.
+
+To test the production defaults and project links locally, run these commands in order.
+
+```bash
+npm run build:candidate
+npm run preview:candidate
+```
+
+The candidate writes to `.verify/candidate/`. Open `/`, `/hire/`, `/hire/?for=researchers` or `/work/genius-upkk-adventure/` on the preview server. Append `?view=classic` to either main page to compare layouts. Rebuild after editing a project so its static sharing page matches the app.
+
+`npm run build`, which the Pages workflow runs, builds the redesign into `dist/`. Neither build includes the 3D viewer, private models, yard posters or sync cache. The candidate commands do not publish anything. To roll back after a release, remove `--mode candidate` from the `build` script in `package.json` and push.
+
+Edit `FEATURED_STORIES` and `CASE_STUDIES` in [overrides.ts](src/data/overrides.ts) to change featured projects, video chapter times and case study summaries. Use an existing project ID and verify chapter times against the video. See the [preview guide](docs/plans/playable-portfolio.md) for demo controls, rates and testing notes.
+
 ## Backend playground
 
 Open **Playground** from the navigation. Send the sample sign-in request, book the sample appointment twice to see a `409`, then create a Checkout session and replay its completion webhook twice to see duplicate handling. **Reset session** restores the initial state. The playground uses a browser-only simulator. Edit the sample payloads and simulated API behavior in [`src/data/backend-playground.ts`](src/data/backend-playground.ts).

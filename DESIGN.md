@@ -37,3 +37,90 @@ Configured on `.radix-themes` in `src/index.css`:
 ## Dark / Light Mode Persistence
 
 `index.html` and `hire/index.html` set `.dark` or `.light` and `colorScheme` on `<html>` from `localStorage.theme` when present, otherwise from `prefers-color-scheme`. Both entry points share `src/hooks/useTheme.ts`, keeping theme preference and `<meta name="theme-color">` synchronized across `/` and `/hire/`.
+
+## Local Kampung viewer
+
+The review layout keeps the 3D scene between two solid control bars. The bars
+use IBM Plex Sans, dark foliage green (`#212c25`), warm off-white text
+(`#f1eedb`), muted borders (`#687361`), and a pelita amber selection
+(`#ecc27b`). Controls have 4 px corners and at least 44 px height. On narrow
+screens the five camera stops wrap into two rows and the still/3D switch
+floats over the yard. Sign boards are lettered in code with IBM Plex Sans on
+pale timber. Frame and triangle counts appear only with `&stats` in the URL. Day, Petang and Night
+share the same controls and framing. Pale blue daylight, copper evening
+light and warm pelita against a blue-grey night sky give each preset a
+distinct look. See the
+local review plan.
+
+The portfolio menu uses the same viewer palette. The desktop layout puts
+the name and ruled section list beside the yard. On narrow screens the
+scene sits above the main section buttons and the résumé and Classic View
+links stay with the name. Landmark labels use the pelita amber as a
+border. The content drawer inherits the Radix portfolio theme.
+
+## Playable homepage preview
+
+The development route `/?view=playable` uses a wide foliage masthead
+(`#212c25`), rice paper type (`#f1eedb`) and pelita amber actions
+(`#ecc27b`). IBM Plex Sans carries the introduction and media controls.
+Use an 8 px spacing rhythm, 44 px targets and a single expandable stage
+beside the introduction. The landscape marks the transition to the Radix
+catalogue. See the [playable portfolio plan](docs/plans/playable-portfolio.md).
+
+The opening headline pairs a Georgia ampersand with IBM Plex Sans. The
+ampersand connects the two roles and picks up the colour of the sun.
+The [village illustration](src/components/YardHorizon.tsx) uses separate
+SVG layers. Allow 640 ms for sunrise or sunset and 240 ms for scene
+selection. Reduced motion skips both transitions. Reserve the bottom of
+the hero for the landscape so it stays clear of the project actions.
+
+Selected work pairs one large image with three supporting entries at
+1000 px and above. Narrow screens use one column. The full archive uses
+ruled rows and 164 px thumbnails on desktop. Phones use a single filter
+menu. Keep the archive switch beside the title and the active player
+above the results so changing filters preserves gameplay.
+
+Case studies keep the title and close control visible as the content
+scrolls. The engineering shortcut and chapter buttons use the existing
+Radix accent, amber at dusk and teal in daylight. The replay diagram shows checkout, deliveries and access
+in reading order. Below 761 px it stacks vertically. Text explains the
+outcome even when motion is disabled.
+
+The playable experience section uses the catalogue’s 1200 px measure,
+IBM Plex Sans and thin rules. Work history takes the wider column. Skills
+and education follow the roles at 850 px and below. The closing portrait
+and contact section uses foliage green with rice-paper text and an amber
+email link in both themes. In the optional tour, amber connects the
+focused menu item to its landmark. Lighting changes stay inside the yard.
+
+The timeline follows the backend replay. Use one continuous rule, a
+date above each employer and a public project thumbnail below the role.
+Keep private contract details in a separate disclosure. The closing
+landscape stays moonlit in both themes. Its windows brighten on email
+hover or keyboard focus. Keep the landscape below the links on both pages.
+
+The preview keeps one header for section navigation and returning to the
+tour. It uses a single row from 1080 px and two rows below that width.
+Keep section targets clear of the header. During a demo or at heights
+up to 500 px, let the header scroll away to leave room for the content.
+Mark the current section with an accent underline and `aria-current`.
+Allow 180 ms for the underline and 260 ms for the inline player to
+appear. Skip both animations for reduced motion. Keep Exit fullscreen
+available above the game even when the rest of the toolbar is hidden.
+
+The freelance preview uses the same header, typography, palette and yard
+illustration. A client or researcher chooses a work sample before the
+ruled services list. Keep rates aligned on the right on wide screens.
+The estimate sits beside the form from 1080 px. Below that width, a
+price link under the scope choices jumps to the full estimate.
+
+Case studies use a 960 px reading width with 24 px gutters, reduced to
+16 px on phones. Keep the project name visible above the media. Use
+Plex Sans for scene labels and Plex Mono for the image count. Mark the
+selected thumbnail with a heavier label and an accent rule. Only the
+large image moves when switching scenes. Respect reduced motion.
+In the replay, pair a rejected checkout with red text and its HTTP
+status. The lock and saved event count show whether access changed.
+On landscape screens up to 520 px tall, reserve 120 px for the dialog
+edges, title and spacing. Fit the media into the remaining height so
+video controls and the top of the picture can be seen together.
