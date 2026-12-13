@@ -43,8 +43,10 @@ jobs:
 
       # The sync script converts README screenshots and videos with ffmpeg,
       # which GitHub's Ubuntu runners do not include.
+      # A third-party apt source on the runner can fail to refresh, so only
+      # the install has to succeed.
       - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update || true; sudo apt-get install -y ffmpeg
 
       - name: Sync public portfolio repositories from GitHub
         env:
