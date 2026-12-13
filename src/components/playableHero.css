@@ -49,6 +49,7 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   --lamp: #ecc27b;
   --muted: #becbbb;
   --line: #536357;
+  --windows-off: #1a2d25;
   background: var(--yard);
   color: var(--paper);
   position: relative;
@@ -61,6 +62,16 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   --lamp: #115e56;
   --muted: #43594c;
   --line: #a9b2a3;
+  --windows-off: #547261;
+}
+
+.playable[data-sky="petang"] {
+  --yard: #252220;
+  --paper: #f1eedb;
+  --lamp: #f0c47a;
+  --muted: #cbbdb1;
+  --line: #61534a;
+  --windows-off: #1f1a18;
 }
 
 .yard-art {
@@ -69,6 +80,8 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   --near-hill: #3b5847;
   --water: #354e42;
   --glint: #b89b67;
+  --sun-core: #ffca80;
+  --sun-halo: #ffbe69;
   color: #10221c;
   fill: currentColor;
   position: absolute;
@@ -86,9 +99,42 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   --glint: #f9edba;
   color: #36584b;
 }
+.playable[data-sky="petang"] .yard-art {
+  --windows: #ffd594;
+  --far-hill: #4d3b35;
+  --near-hill: #382e2b;
+  --water: #3d332e;
+  --glint: #f0a160;
+  --sun-core: #f39a5b;
+  --sun-halo: #e8844c;
+  color: #1f1a18;
+}
 .yard-art .daystar { transform: translateY(35px); }
 .light .yard-art .daystar { transform: translateY(-10px); }
+.playable[data-sky="petang"] .yard-art .daystar { transform: translateY(14px); }
 .house-light { fill: var(--windows); }
+.yard-art .firefly { fill: #ffe699; opacity: 0; }
+.yard-art .wau-bulan { transform: translate(490px, 52px); }
+
+.yard-controls {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(16vw, 245px);
+  z-index: 2;
+  pointer-events: none;
+}
+.yard-controls button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.hero .feature { position: relative; z-index: 1; }
 
 .hero .feature:not(.expanded) { padding-block: 32px min(9.5vw, 150px); }
 .hero .intro { padding-bottom: 40px; }
@@ -221,8 +267,15 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
 .playable .actions { flex-wrap: wrap; margin: 18px 0 8px; }
 .playable button.primary { background: var(--lamp); color: var(--yard); border-radius: 4px; padding-inline: 20px; font-weight: 650; }
 .playable button.primary:hover { background: var(--paper); color: var(--yard); }
+.hero button.primary { background: var(--playable-action); color: var(--playable-ink); }
+.hero button.primary:hover { background: var(--playable-action-hover); color: var(--playable-ink); }
+.hero button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
 .playable summary { cursor: pointer; padding-block: 12px; width: fit-content; }
 .playable details p { color: var(--muted); }
+.disclosure summary { display: flex; align-items: center; gap: 6px; list-style: none; }
+.disclosure summary::-webkit-details-marker { display: none; }
+.disclosure-chevron { width: 15px; height: 15px; flex-shrink: 0; }
+.disclosure[open] > summary .disclosure-chevron { transform: rotate(90deg); }
 .playable .feature.expanded { display: block; }
 .playable .game { background: var(--color-background); color: var(--gray-12); padding: 16px; }
 .playable .game .rt-Button { min-height: 44px; }
@@ -252,24 +305,20 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
 .hero .steps [aria-current="step"] { color: var(--lamp); }
 .hero .steps [aria-current="step"] i::after { transform: scaleX(1); }
 
-.mobile-game {
-  display: grid;
-  grid-template-columns: 68px 1fr auto 44px;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-  margin-bottom: 20px;
+.mobile-game-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #18261e;
 }
-.mobile-game img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
-.mobile-game small { display: block; }
-.hero .mobile-game .primary { padding-inline: 12px; }
-.hero .mobile-game a { border: 1px solid var(--line); border-radius: 4px; }
+.hero .featured-story .game-switch {
+  margin-top: 8px;
+  color: var(--lamp);
+  font-size: 14px;
+}
 @media (max-width: 560px) {
-  .mobile-game { grid-template-columns: 1fr auto 44px; gap: 6px; }
-  .mobile-game img { display: none; }
-  .mobile-game small { font-size: 12px; }
-  .hero .mobile-game .primary { padding-inline: 9px; font-size: 14px; }
   .hero .feature.expanded { width: 100%; padding: 12px 0; }
   .hero .game { padding: 8px; }
   .hero .game .inline-demo strong { width: 100%; }
@@ -277,8 +326,19 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   .hero .game .inline-demo .primary { padding-inline: 12px; font-size: 14px; }
 }
 
-.hero .choices { gap: 0; margin-bottom: 20px; }
-.hero .choices button { flex: 1; gap: 10px; }
+.hero .choices { position: relative; gap: 0; margin-bottom: 20px; }
+.hero .choices button { flex: 1; min-width: 0; gap: 10px; }
+.hero .choices [aria-pressed="true"] { color: var(--lamp); border-bottom-color: transparent; }
+.hero .choice-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / var(--choice-count, 3));
+  height: 3px;
+  background: var(--lamp);
+  pointer-events: none;
+  transform: translateX(calc(var(--active-index, 0) * 100%));
+}
 .hero .choices svg { width: 18px; height: 18px; }
 .hero .storyboard {
   display: flex;
@@ -325,17 +385,25 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
 .playable .game .live-demo-frame { max-height: 70dvh; }
 .playable .game :fullscreen .live-demo-frame { max-height: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .playable .choices button { transition: color 150ms, border-color 150ms; }
+  .playable .choices button { transition: color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out); }
   .yard-art .daystar { transition: transform 640ms cubic-bezier(.22,.7,.25,1); }
   .hero, .hire-intro, .portfolio-header { transition: background-color 420ms ease, color 320ms ease; }
   .yard-art, .yard-art path, .yard-art circle { transition: color 460ms ease, fill 460ms ease; }
   .house-light { transition: fill 400ms ease; }
   .hero .storyboard button { transition: flex-grow 240ms ease, height 240ms ease; }
   .hero .storyboard img { transition: transform 240ms ease; }
-  .hero .storyboard button:hover img { transform: scale(1.03); }
+  .hero .choice-indicator { transition: transform 200ms var(--ease-out); }
+  .disclosure-chevron { transition: transform 160ms var(--ease-out); }
+  .disclosure[open] > .disclosure-body { animation: disclosure-in 180ms var(--ease-out); }
+  @keyframes disclosure-in { from { opacity: 0; transform: translateY(-4px); } }
   .portfolio-header nav a::after { transition: transform 180ms ease-out; }
-  .playable :is(.primary, .intro-links a) { transition: transform 140ms ease, background-color 140ms ease; }
-  .playable :is(.primary, .intro-links a):active { transform: translateY(2px); }
+  .playable :is(.primary, .intro-links a) { transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+  .playable-page .playable :is(.steps button, header > button, header .resume) {
+    transition: transform 140ms var(--ease-out), color 140ms ease, border-color 140ms ease;
+  }
+  .playable-page .playable :is(.primary, .intro-links a, .choices button, .steps button, header > button, header .resume):active {
+    transform: scale(0.97);
+  }
   .hero .steps i::after { transition: transform 220ms ease-out; }
   .hero .featured-story, .hire-intro figure {
     animation: sample-in 180ms ease-out;
@@ -343,11 +411,57 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   @keyframes sample-in { from { opacity: .55; transform: translateY(5px); } }
   .playable .game { animation: stage-open 260ms ease-out; }
   @keyframes stage-open { from { opacity: .6; transform: translateY(6px); } }
+  .yard-art[data-animate="true"] .firefly {
+    animation: firefly-drift 7s ease-in-out 1 both;
+  }
+  @keyframes firefly-drift {
+    0% { opacity: 0; transform: translate(0, 0); }
+    20% { opacity: .85; transform: translate(8px, -7px); }
+    55% { opacity: .45; transform: translate(18px, -3px); }
+    80% { opacity: .8; transform: translate(24px, -9px); }
+    100% { opacity: 0; transform: translate(30px, -4px); }
+  }
+  .yard-art[data-animate="true"] .river-glint.is-shimmering {
+    animation: river-shimmer 5s ease-in-out 1;
+  }
+  @keyframes river-shimmer {
+    0%, 100% { opacity: 1; }
+    35% { opacity: .55; }
+    65% { opacity: .95; }
+  }
+  .yard-art[data-animate="true"] .palm-sway {
+    transform-origin: 0 0;
+    animation: palm-breeze 7s ease-in-out 1;
+  }
+  .yard-art[data-animate="true"] .palm-sway--offset {
+    animation-delay: 280ms;
+  }
+  @keyframes palm-breeze {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(1.5deg); }
+    65% { transform: rotate(-1.2deg); }
+  }
+  .yard-art .wau-bulan {
+    animation: wau-glide 2.8s var(--ease-in-out) 1 forwards;
+  }
+  @keyframes wau-glide {
+    0% { opacity: 0; transform: translate(250px, 54px) rotate(-8deg); }
+    15% { opacity: 1; }
+    55% { transform: translate(560px, 28px) rotate(4deg); }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translate(880px, 46px) rotate(-4deg); }
+  }
+  .yard-art[data-paused="true"] * {
+    animation-play-state: paused !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .hero .storyboard button:hover img { transform: scale(1.03); }
 }
 @media (min-width: 1080px) and (max-height: 790px) {
   .hero .feature:not(.expanded) { padding-top: 18px; padding-bottom: 96px; }
   .hero .storyboard { height: 36dvh; min-height: 260px; }
-  .hero .yard-art { height: 178px; }
+  .hero .yard-art, .hero .yard-controls { height: 178px; }
   .featured-story video { max-height: 46dvh; }
   .featured-story .actions { margin-top: 12px; }
 }
@@ -365,13 +479,14 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
   .hero .intro-links { margin-top: 10px; }
   .hero .storyboard { height: min(52vw, 345px); }
   .hero .choices { margin-bottom: 12px; }
-  .hero .yard-art { height: 16vw; }
+  .hero .yard-art, .hero .yard-controls { height: 16vw; }
 }
 @media (max-width: 680px) {
   .playable header .identity { font-size: 18px; }
   .playable .identity img { width: 30px; height: 30px; }
   .playable header .resume { padding-inline: 8px; font-size: 14px; }
   .playable .choices, .playable .steps { justify-content: space-between; gap: 6px; font-size: 14px; }
+  .hero .choices { gap: 0; }
   .playable nav svg { display: none; }
   .playable .choices { margin-bottom: 12px; }
   .playable .steps button { display: block; font-size: 13px; }
@@ -383,13 +498,16 @@ html:has(.portfolio-tour[open]) { overflow: hidden; }
 @media (max-width: 380px) {
   .playable nav { font-size: 12px; }
   .playable .identity img { display: none; }
+  .playable-page .portfolio-header header { width: 94%; column-gap: 4px; }
+  .playable-page .portfolio-header .identity { font-size: 16px; }
+  .playable-page .portfolio-header .resume svg { display: none; }
 }
 
 
 @media (max-width: 680px) {
   .hero { overflow: clip; }
   .hero .feature:not(.expanded) { padding-block: 20px 30vw; gap: 16px; }
-  .hero .yard-art { width: 200%; height: 31vw; }
+  .hero .yard-art, .hero .yard-controls { width: 200%; height: 31vw; }
   .hero .intro-links { gap: 18px; font-size: 14px; }
   .hero .intro-links a:first-child { padding-inline: 12px; }
   .hero .choices button { gap: 5px; padding-bottom: 4px; }

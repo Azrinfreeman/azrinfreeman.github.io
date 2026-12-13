@@ -40,10 +40,13 @@ for (const id of SELECTED_WORK) {
   }
 }
 
-function readCollection() {
+function readCollection(): 'software' | 'playable' | 'instant' | null {
   const params = new URLSearchParams(window.location.search);
   if (params.get('demos') === 'playable') {
     return 'playable';
+  }
+  if (params.get('demos') === 'instant') {
+    return 'instant';
   }
   return params.get('collection') === 'software' ? 'software' : null;
 }
@@ -51,6 +54,10 @@ function readCollection() {
 function showArchive() {
   const params = new URLSearchParams(window.location.search);
   return params.get('archive') === 'all' || params.has('category') || Boolean(readCollection());
+}
+
+export function isPhonePlayable(project: ProjectItem) {
+  return Boolean(project.liveUrl) && project.embedType === 'web' && project.mobileOk === true;
 }
 
 function canLaunch(project: ProjectItem, wide: boolean) {
@@ -61,6 +68,27 @@ function canLaunch(project: ProjectItem, wide: boolean) {
     return wide;
   }
   return project.embedType === 'web' && (wide || project.mobileOk === true);
+}
+
+function formatProjectMeta(project: ProjectItem, wide: boolean) {
+  const lead = project.stack[0] || project.categoryLabel;
+  let availability = 'Case study';
+  if (canLaunch(project, wide)) {
+    availability = isPhonePlayable(project) ? 'Plays on phones' : 'Browser demo';
+  } else if (project.embedType && project.liveUrl) {
+    if (project.videoUrl) {
+      availability = 'Desktop demo · Video';
+    } else if (project.gallery?.length) {
+      availability = 'Desktop demo · Screenshots';
+    } else {
+      availability = 'Desktop demo';
+    }
+  } else if (project.videoUrl) {
+    availability = 'Video walkthrough';
+  } else if (project.gallery?.length) {
+    availability = 'Screenshots & case study';
+  }
+  return `${lead} · ${availability}`;
 }
 
 function CataloguePlayer({ project, end }: { project: ProjectItem; end: PlayerProps['end'] }) {
@@ -98,7 +126,7 @@ export function PlayableCatalogue({
     }
   }, [selection]);
 
-  const [collection, setCollection] = useState<'software' | 'playable' | null>(readCollection);
+  const [collection, setCollection] = useState<'software' | 'playable' | 'instant' | null>(readCollection);
   const [expanded, setExpanded] = useState(showArchive);
   const archive = expanded || selectedWork.length === 0;
   const demosOnly = collection === 'playable';
@@ -160,6 +188,9 @@ export function PlayableCatalogue({
   const visible = archive ? PROJECTS.filter(matchesFilter) : selectedWork;
 
   function matchesFilter(project: ProjectItem) {
+    if (collection === 'instant') {
+      return isPhonePlayable(project);
+    }
     if (demosOnly) {
       // Unity labs plus every browser game, matching what the Software filter leaves out.
       return Boolean(project.liveUrl) && (project.embedType === 'unity' || project.category === 'games');
@@ -181,10 +212,13 @@ export function PlayableCatalogue({
     url.searchParams.delete('collection');
     if (value === 'playable') {
       url.searchParams.set('demos', 'playable');
+    } else if (value === 'instant') {
+      url.searchParams.set('demos', 'instant');
     } else if (value === 'software') {
       url.searchParams.set('collection', 'software');
     }
-    const nextCollection = value === 'playable' || value === 'software' ? value : null;
+    const nextCollection =
+      value === 'playable' || value === 'software' || value === 'instant' ? value : null;
     setCollection(nextCollection);
     const match = PROJECT_CATEGORIES.find((item) => item.id === value);
     const next = match?.id ?? 'all';
@@ -252,6 +286,7 @@ export function PlayableCatalogue({
           ))}
           <option value="software">All software</option>
           <option value="playable">Games and labs</option>
+          <option value="instant">Plays on phones</option>
         </select>
         <button aria-pressed={collection === 'software'}
           onClick={() => filter(collection === 'software' ? 'all' : 'software')}>
@@ -287,10 +322,8 @@ export function PlayableCatalogue({
                 )}
                 <div className="catalogue-description">
                   <h3>{project.title}</h3>
+                  <small className="catalogue-meta">{formatProjectMeta(project, wide)}</small>
                   <p>{story?.summary ?? project.tagline}</p>
-                  {project.embedType && !wide && project.mobileOk !== true && (
-                    <small>Live demo on desktop</small>
-                  )}
                 </div>
                 <div className="catalogue-actions">
                   {launchable && (
@@ -320,6 +353,14 @@ export function PlayableCatalogue({
             </article>
           );
         })}
+        {visible.length === 0 && (
+          <div className="catalogue-empty">
+            <p>{collection === 'instant' ? 'No phone demos available right now.' : 'No matching projects.'}</p>
+            <button type="button" onClick={() => filter('all')}>
+              View all projects
+            </button>
+          </div>
+        )}
       </div>
       {selection && (
         <ProjectModal key={selection.project.id} project={selection.project} trigger={selection.trigger}

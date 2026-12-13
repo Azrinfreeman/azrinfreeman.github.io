@@ -1,8 +1,9 @@
-import { projectPath, readProjectId } from '../portfolioRoutes';
-import { useRef, useState } from 'react';
+import { formatChapterTime, projectPath, readProjectId } from '../portfolioRoutes';
+import { useEffect, useRef, useState } from 'react';
 import { CASE_STUDIES, FEATURED_STORIES, GENIUS_SCENES, SCREENSHOT_LABELS } from '../data/overrides';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { playUiSound } from '../hooks/useUiSound';
 import { Cross2Icon, InfoCircledIcon, CopyIcon, ArrowLeftIcon, ArrowRightIcon } from '@radix-ui/react-icons';
 import {
   AspectRatio,
@@ -83,6 +84,9 @@ export function ProjectModal({
   const previous = readingOrder[position - 1] ?? readingOrder.at(-1);
   const study = CASE_STUDIES.find((item) => item.id === project.id);
   const engineering = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
+  const filmstrip = useRef<HTMLDivElement>(null);
+  const syncFilmstripRef = useRef(false);
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(project.title)}`;
   const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(() => {
     if (project.videoUrl) {
@@ -119,6 +123,77 @@ export function ProjectModal({
   // Keep the dialog mounted until its exit animation ends; onCloseAutoFocus fires after it.
   const [action, setAction] = useState<CloseAction>('close');
   const [open, setOpen] = useState(true);
+
+  useEffect(() => {
+    const total = project.gallery?.length ?? 0;
+    if (!inlinePreview || !open || mediaTab !== 'gallery' || total <= 1) {
+      return;
+    }
+
+    function handleGalleryKey(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          'input, textarea, select, [contenteditable], video, audio, [role="radio"], [role="radiogroup"]',
+        )
+      ) {
+        return;
+      }
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+        return;
+      }
+      const target = event.target instanceof Node ? event.target : null;
+      const focusInGallery = Boolean(target && galleryRef.current?.contains(target));
+      const focusAfterGallery = Boolean(
+        !focusInGallery &&
+        target &&
+        galleryRef.current &&
+        (galleryRef.current.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING),
+      );
+      if (focusAfterGallery) {
+        return;
+      }
+      const dialog = galleryRef.current?.closest('.case-study');
+      const heading = dialog?.querySelector('.study-heading');
+      const visibleTop = heading?.getBoundingClientRect().bottom ?? dialog?.getBoundingClientRect().top ?? 0;
+      const visibleBottom = dialog?.getBoundingClientRect().bottom ?? window.innerHeight;
+      const mediaBox = galleryRef.current?.querySelector('[data-radix-aspect-ratio-wrapper]') ?? galleryRef.current;
+      const galleryRect = (mediaBox ?? filmstrip.current)?.getBoundingClientRect();
+      const galleryVisible = Boolean(
+        galleryRect && galleryRect.bottom > visibleTop && galleryRect.top < visibleBottom,
+      );
+      if (!focusInGallery && !galleryVisible) {
+        return;
+      }
+      event.preventDefault();
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      syncFilmstripRef.current = true;
+      setActiveShotIndex((previousIndex) => (previousIndex + delta + total) % total);
+    }
+
+    window.addEventListener('keydown', handleGalleryKey);
+    return () => window.removeEventListener('keydown', handleGalleryKey);
+  }, [inlinePreview, mediaTab, open, project.gallery]);
+
+  useEffect(() => {
+    if (!syncFilmstripRef.current) {
+      return;
+    }
+    syncFilmstripRef.current = false;
+    const target = filmstrip.current?.children[activeShotIndex];
+    if (target instanceof HTMLElement) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [activeShotIndex]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -203,12 +278,19 @@ export function ProjectModal({
                 engineering.current?.focus({ preventScroll: true });
                 engineering.current?.scrollIntoView({ block: 'start' });
               }}>Engineering</Button>
-              <Button variant="surface" onClick={() => copy(link)}>
+              <Button variant="surface" onClick={async () => {
+                const ok = await copy(link);
+                if (ok && inlinePreview) {
+                  playUiSound('tap');
+                }
+              }}>
                 <CopyIcon /> Copy project link
               </Button>
             </Flex>
             {project.embedType && project.liveUrl && !canLaunch && (
-              <Text as="p" size="2" color="gray" mb="3">Use a desktop browser for the live demo.</Text>
+              <Text as="p" size="2" color="gray" mb="3">
+                Use a desktop browser for the live demo. Copy the project link to try it on a computer.
+              </Text>
             )}
             <div role="status">
               {copied && <Text size="2">{copyStatus}</Text>}
@@ -311,7 +393,7 @@ export function ProjectModal({
                     player.play().catch(() => player.focus());
                   }
                 }}>
-                <span>0:{chapter.seconds}</span> {chapter.label}
+                <span>{formatChapterTime(chapter.seconds)}</span> {chapter.label}
               </Button>
             ))}
           </Flex>
@@ -319,7 +401,7 @@ export function ProjectModal({
 
         {displayedShot ? (
           <Box asChild m="0">
-            <figure className={genius ? 'portrait-gallery' : undefined}>
+            <figure ref={galleryRef} className={genius ? 'portrait-gallery' : undefined}>
               <AspectRatio ratio={genius ? 1 : 16 / 9}>
                 <Box
                   className="media-matte"
@@ -342,7 +424,7 @@ export function ProjectModal({
                 {inlinePreview && <span className="shot-count">{activeShotIndex + 1} / {project.gallery?.length}</span>}
                 {caption}
               </Text>
-              <Flex className={inlinePreview ? 'study-filmstrip' : undefined} wrap="wrap" gap="2" mt="3" role="group" aria-label="Choose a screenshot">
+              <Flex ref={filmstrip} className={inlinePreview ? 'study-filmstrip' : undefined} wrap="wrap" gap="2" mt="3" role="group" aria-label="Choose a screenshot">
                 {project.gallery?.map((shot, index) => (
                   inlinePreview ? (
                     <button key={shot.src} type="button" aria-pressed={index === activeShotIndex}

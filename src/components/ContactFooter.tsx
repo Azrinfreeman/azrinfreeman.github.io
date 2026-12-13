@@ -14,6 +14,7 @@ import {
   Text,
 } from '@radix-ui/themes';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { playUiSound } from '../hooks/useUiSound';
 import { PROFILE } from '../data/profile';
 
 interface ContactFooterProps {
@@ -26,20 +27,28 @@ export function ContactFooter({ variant }: ContactFooterProps) {
     'Could not copy the address. Use the email link.',
   );
 
-  const handleCopyEmail = () => copy(PROFILE.email);
+  const handleCopyEmail = async () => {
+    const ok = await copy(PROFILE.email);
+    if (ok && variant === 'playable') {
+      playUiSound('tap');
+    }
+  };
 
   const whatsappHref = `https://wa.me/${PROFILE.whatsappNumber}?text=${encodeURIComponent(
     "Hi Azrin, I'm reaching out from your portfolio site.",
   )}`;
 
   if (variant === 'playable' || variant === 'playable-hire') {
+    const year = new Date().getFullYear();
     return (
-      <footer id="contact" tabIndex={-1}>
+      <footer id="contact" tabIndex={-1} data-copied={variant === 'playable' ? copied : undefined}>
         <h2>Contact</h2>
         <div className="email-line">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <button onClick={handleCopyEmail}>
-            {copied ? <CheckIcon /> : <CopyIcon />}
+            <span key={copied ? 'check' : 'copy'} className="copy-icon">
+              {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+            </span>
             {copied ? 'Copied' : 'Copy email'}
           </button>
         </div>
@@ -49,12 +58,19 @@ export function ContactFooter({ variant }: ContactFooterProps) {
           <a href={PROFILE.githubUrl} target="_blank" rel="me noopener noreferrer">GitHub</a>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
-          {variant === 'playable-hire' ? (
+          {variant === 'playable-hire' && (
             <a href={`${portfolioHome}#projects`} target="_blank" rel="noopener noreferrer">Portfolio in a new tab</a>
-          ) : (
-            <a href={hireHome} target="_blank" rel="noopener noreferrer">Freelance services</a>
           )}
         </nav>
+        {variant === 'playable' && (
+          <p className="footer-freelance">
+            Need an app, API or Unity prototype?{' '}
+            <a href={hireHome} target="_blank" rel="noopener noreferrer">
+              View services and rates
+            </a>.
+          </p>
+        )}
+        <p className="footer-signoff">© {year} {PROFILE.name} · Kota Bharu, MY</p>
       </footer>
     );
   }

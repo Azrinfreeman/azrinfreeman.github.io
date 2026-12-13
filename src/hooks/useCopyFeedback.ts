@@ -21,22 +21,28 @@ export function useCopyFeedback(successMessage: string, failureMessage: string) 
   }, []);
 
   const copy = useCallback(
-    async (text: string) => {
+    async (text: string): Promise<boolean> => {
       window.clearTimeout(timerRef.current);
       try {
         await navigator.clipboard.writeText(text);
         // The clipboard prompt can outlast the component; skip updates once it unmounts.
-        if (!mountedRef.current) return;
+        if (!mountedRef.current) {
+          return false;
+        }
         setCopied(true);
         setCopyStatus(successMessage);
         timerRef.current = window.setTimeout(() => {
           setCopied(false);
           setCopyStatus('');
         }, RESET_DELAY_MS);
+        return true;
       } catch {
-        if (!mountedRef.current) return;
+        if (!mountedRef.current) {
+          return false;
+        }
         setCopied(false);
         setCopyStatus(failureMessage);
+        return false;
       }
     },
     [successMessage, failureMessage],

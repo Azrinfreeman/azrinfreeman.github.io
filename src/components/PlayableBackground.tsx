@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@radix-ui/react-icons';
+import { ArrowRightIcon, ChevronRightIcon } from '@radix-ui/react-icons';
 import { COMMERCIAL_HIGHLIGHTS, EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from '../data/portfolio';
 import { GENIUS_SCENES } from '../data/overrides';
 import type { ProjectItem } from '../types';
@@ -44,11 +44,16 @@ export function PlayableBackground({ onStudy }: BackgroundProps) {
                 </button>
               )}
               {contract && (
-                <details>
-                  <summary>Contract details <span>Closed source</span></summary>
-                  <p><strong>{contract.title}</strong></p>
-                  <p>{contract.roleMeta}</p>
-                  <p>{contract.summary}</p>
+                <details className="disclosure">
+                  <summary>
+                    <ChevronRightIcon className="disclosure-chevron" aria-hidden="true" />
+                    Contract details <span>Closed source</span>
+                  </summary>
+                  <div className="disclosure-body">
+                    <p><strong>{contract.title}</strong></p>
+                    <p>{contract.roleMeta}</p>
+                    <p>{contract.summary}</p>
+                  </div>
                 </details>
               )}
             </article>
@@ -71,7 +76,13 @@ export function PlayableBackground({ onStudy }: BackgroundProps) {
   );
 }
 
-export function PlayableContact() {
+export function PlayableContact({
+  paused = false,
+  litHouses,
+}: {
+  paused?: boolean;
+  litHouses?: [boolean, boolean];
+} = {}) {
   return (
     <section className="profile-band" id="about" tabIndex={-1} aria-labelledby="profile-title">
       <div className="profile-content">
@@ -79,14 +90,20 @@ export function PlayableContact() {
         <h2 id="profile-title">About me</h2>
         <div className="profile-copy">
           <p>
-            I’m Azrin, based in {PROFILE.location} ({PROFILE.timezone}).
-            I build revision games and virtual labs in Unity, and Flutter apps backed by Laravel APIs.
+            In Genius UPKK Adventure, pupils gather resources to build an island, then try a
+            five-question revision round. In my virtual labs, I used PHP and MySQL to save their
+            progress and quiz results.
+          </p>
+          <p>
+            Some of my projects solve smaller problems. Hopboard lets you copy text between a Windows
+            PC and an Android phone over Wi-Fi. ScreenPace lowers the display refresh rate when the
+            PC is idle or playing video and raises it for games.
           </p>
           <p>Available for remote or hybrid work. {PROFILE.relocationNote}.</p>
           <ContactFooter variant="playable" />
         </div>
       </div>
-      <YardHorizon closing />
+      <YardHorizon closing paused={paused} litHouses={litHouses} />
     </section>
   );
 }
