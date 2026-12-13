@@ -6,9 +6,10 @@ const STORAGE_KEY = 'uiSound';
 const listeners = new Set<() => void>();
 
 let soundEnabled = readInitialSound();
+let toggleVersion = 0;
 let audioCtx: AudioContext | null = null;
 let masterGain: GainNode | null = null;
-const activeNodes = new Set<OscillatorNode>();
+const activePairs = new Set<{ osc: OscillatorNode; env: GainNode }>();
 
 function readInitialSound(): boolean {
   try {
@@ -25,15 +26,20 @@ function notify() {
 }
 
 function stopActiveAudio() {
-  for (const osc of activeNodes) {
+  for (const pair of activePairs) {
     try {
-      osc.stop();
-      osc.disconnect();
+      pair.osc.stop();
     } catch {
-      // Oscillator may already have stopped.
+      // Oscillator may not have started or may already have stopped.
+    }
+    try {
+      pair.osc.disconnect();
+      pair.env.disconnect();
+    } catch {
+      // Nodes may already be disconnected.
     }
   }
-  activeNodes.clear();
+  activePairs.clear();
   if (masterGain && audioCtx) {
     try {
       masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
@@ -61,10 +67,6 @@ function getContext(): { ctx: AudioContext; gain: GainNode } | null {
   if (!masterGain) {
     return null;
   }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
-  masterGain.gain.setValueAtTime(1, audioCtx.currentTime);
   return { ctx: audioCtx, gain: masterGain };
 }
 
@@ -91,14 +93,29 @@ function scheduleTone(
   env.gain.exponentialRampToValueAtTime(0.0001, start + durationSec);
   osc.connect(env);
   env.connect(destination);
-  activeNodes.add(osc);
+  const pair = { osc, env };
+  activePairs.add(pair);
   osc.onended = () => {
-    activeNodes.delete(osc);
+    activePairs.delete(pair);
     osc.disconnect();
     env.disconnect();
   };
   osc.start(start);
   osc.stop(start + durationSec + 0.01);
+}
+
+function triggerCue(ctx: AudioContext, gain: GainNode, cue: UiSoundCue) {
+  gain.gain.setValueAtTime(1, ctx.currentTime);
+  if (cue === 'tap') {
+    scheduleTone(ctx, gain, 'sine', 420, 320, 0, 0.04, 0.045);
+  } else if (cue === 'sky') {
+    scheduleTone(ctx, gain, 'triangle', 330, 495, 0, 0.09, 0.04);
+  } else if (cue === 'unlock') {
+    scheduleTone(ctx, gain, 'triangle', 523.25, 523.25, 0, 0.065, 0.045);
+    scheduleTone(ctx, gain, 'triangle', 659.25, 659.25, 0.06, 0.08, 0.05);
+  } else if (cue === 'reject') {
+    scheduleTone(ctx, gain, 'triangle', 220, 165, 0, 0.11, 0.05);
+  }
 }
 
 export function playUiSound(cue: UiSoundCue): void {
@@ -111,15 +128,22 @@ export function playUiSound(cue: UiSoundCue): void {
       return;
     }
     const { ctx, gain } = audio;
-    if (cue === 'tap') {
-      scheduleTone(ctx, gain, 'sine', 420, 320, 0, 0.04, 0.045);
-    } else if (cue === 'sky') {
-      scheduleTone(ctx, gain, 'triangle', 330, 495, 0, 0.09, 0.04);
-    } else if (cue === 'unlock') {
-      scheduleTone(ctx, gain, 'triangle', 523.25, 523.25, 0, 0.065, 0.045);
-      scheduleTone(ctx, gain, 'triangle', 659.25, 659.25, 0.06, 0.08, 0.05);
-    } else if (cue === 'reject') {
-      scheduleTone(ctx, gain, 'triangle', 220, 165, 0, 0.11, 0.05);
+    if (ctx.state === 'running') {
+      triggerCue(ctx, gain, cue);
+      return;
+    }
+    if (ctx.state === 'suspended') {
+      const version = toggleVersion;
+      ctx.resume()
+        .then(() => {
+          if (!soundEnabled || toggleVersion !== version || ctx.state !== 'running') {
+            return;
+          }
+          triggerCue(ctx, gain, cue);
+        })
+        .catch(() => {
+          // Remain silent when browser blocks audio resume.
+        });
     }
   } catch {
     // Web Audio may be unavailable or restricted.
@@ -128,6 +152,7 @@ export function playUiSound(cue: UiSoundCue): void {
 
 export function toggleUiSound(): boolean {
   soundEnabled = !soundEnabled;
+  toggleVersion += 1;
   try {
     localStorage.setItem(STORAGE_KEY, soundEnabled ? 'on' : 'off');
   } catch {

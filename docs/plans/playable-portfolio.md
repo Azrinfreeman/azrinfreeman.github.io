@@ -54,7 +54,7 @@ In Edge at 390 × 844, Experience started 3.43 screens down on the unfiltered ho
 
 ### 6. Motion and acceptance checks (7.5F)
 
-*(Updated 14 December 2026 via [2d-portfolio-polish.md](2d-portfolio-polish.md): mobile Hero `Games` now opens cleanly on `Monster Rush` with an explicit switch to `Genius UPKK Adventure`, the catalogue adds `?demos=instant` (**Plays on phones**), `Graduation Flower Card` passed sandboxed verification and carries `mobileOk: true`, `YardHorizon` supports 3 sky moods and synced house lights, and `Backend lab` includes **Pulau Akidah** unlock/rejection/duplicate visual states plus an opt-in muted-by-default Web Audio toggle.)*
+*(Updated 14 December 2026 via [2d-portfolio-polish.md](2d-portfolio-polish.md): mobile Hero `Games` now opens cleanly on `Monster Rush` with an explicit switch to `Genius UPKK Adventure`, the catalogue adds `?demos=instant` (**Plays on phones**), `Graduation Flower Card` carries `mobileOk: true` based on sandboxed desktop and emulated-phone verification while physical-phone verification remains pending, `YardHorizon` supports 3 sky moods and synced house lights, and `Backend lab` includes **Pulau Akidah** unlock/rejection/duplicate visual states plus an opt-in muted-by-default Web Audio toggle.)*
 
 The final visual pass caught a cropped video in landscape. After the fix, the TalentLink video at 740 × 360, Genius gallery at 568 × 320 and subscription walkthrough at 844 × 390 each cleared the sticky title and dialog bottom in Edge. The redesigned pages use amber controls in dark mode and teal in light mode. Classic keeps its original theme.
 

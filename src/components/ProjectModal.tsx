@@ -84,7 +84,9 @@ export function ProjectModal({
   const previous = readingOrder[position - 1] ?? readingOrder.at(-1);
   const study = CASE_STUDIES.find((item) => item.id === project.id);
   const engineering = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
   const filmstrip = useRef<HTMLDivElement>(null);
+  const syncFilmstripRef = useRef(false);
   const email = `mailto:${PROFILE.email}?subject=${encodeURIComponent(project.title)}`;
   const [mediaTab, setMediaTab] = useState<'video' | 'gallery' | 'live'>(() => {
     if (project.videoUrl) {
@@ -149,23 +151,35 @@ export function ProjectModal({
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
         return;
       }
+      const focusInGallery =
+        event.target instanceof Node && Boolean(galleryRef.current?.contains(event.target));
+      const galleryRect = (galleryRef.current ?? filmstrip.current)?.getBoundingClientRect();
+      const galleryVisible = Boolean(
+        galleryRect && galleryRect.bottom > 0 && galleryRect.top < window.innerHeight,
+      );
+      if (!focusInGallery && !galleryVisible) {
+        return;
+      }
       event.preventDefault();
       const delta = event.key === 'ArrowRight' ? 1 : -1;
-      setActiveShotIndex((previousIndex) => {
-        const nextIndex = (previousIndex + delta + total) % total;
-        requestAnimationFrame(() => {
-          const target = filmstrip.current?.children[nextIndex];
-          if (target instanceof HTMLElement) {
-            target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-          }
-        });
-        return nextIndex;
-      });
+      syncFilmstripRef.current = true;
+      setActiveShotIndex((previousIndex) => (previousIndex + delta + total) % total);
     }
 
     window.addEventListener('keydown', handleGalleryKey);
     return () => window.removeEventListener('keydown', handleGalleryKey);
   }, [inlinePreview, mediaTab, open, project.gallery]);
+
+  useEffect(() => {
+    if (!syncFilmstripRef.current) {
+      return;
+    }
+    syncFilmstripRef.current = false;
+    const target = filmstrip.current?.children[activeShotIndex];
+    if (target instanceof HTMLElement) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [activeShotIndex]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -373,7 +387,7 @@ export function ProjectModal({
 
         {displayedShot ? (
           <Box asChild m="0">
-            <figure className={genius ? 'portrait-gallery' : undefined}>
+            <figure ref={galleryRef} className={genius ? 'portrait-gallery' : undefined}>
               <AspectRatio ratio={genius ? 1 : 16 / 9}>
                 <Box
                   className="media-matte"

@@ -128,6 +128,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
   const [videoError, setVideoError] = useState(false);
   const [ambienceKey, setAmbienceKey] = useState(0);
   const [litHouses, setLitHouses] = useState<[boolean, boolean]>(() => [sky !== 'day', sky !== 'day']);
+  const [housesCustomized, setHousesCustomized] = useState(false);
   const [wauActive, setWauActive] = useState(false);
   const [documentHidden, setDocumentHidden] = useState(() => document.visibilityState === 'hidden');
   const [reduceMotion, setReduceMotion] = useState(() =>
@@ -206,6 +207,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
     if (playing) {
       window.clearTimeout(wauTimerRef.current);
       setWauActive(false);
+      setAmbienceKey(0);
     }
   }, [playing]);
 
@@ -275,12 +277,14 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
     const nextSky = cycleSky();
     const nextLit = nextSky !== 'day';
     setLitHouses([nextLit, nextLit]);
+    setHousesCustomized(false);
     setAmbienceKey((previous) => previous + 1);
     playUiSound('sky');
   }
 
   function toggleHouse(index: 0 | 1) {
     playUiSound('tap');
+    setHousesCustomized(true);
     setLitHouses((previous) => {
       if (index === 0) {
         return [!previous[0], previous[1]];
@@ -689,7 +693,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
           onReturn={isBackend ? returnToWalkthrough : undefined} />
       </div>
       <PlayableBackground onStudy={openStudy} />
-      <PlayableContact paused={scenePaused} litHouses={litHouses} />
+      <PlayableContact paused={scenePaused} litHouses={housesCustomized ? litHouses : undefined} />
     </>
   );
 }
