@@ -3,6 +3,20 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@radix-ui/themes/styles.css";
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --playable-action: #115e56;
+  --playable-action-hover: #0d4b44;
+  --playable-ink: #ffffff;
+}
+
+.dark {
+  --playable-action: #ecc27b;
+  --playable-action-hover: #f1eedb;
+  --playable-ink: #212c25;
+}
+
 .radix-themes {
   --default-font-family: "IBM Plex Sans Variable", system-ui, sans-serif;
   --heading-font-family: "IBM Plex Sans Variable", system-ui, sans-serif;
@@ -152,5 +166,12 @@ body {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .playable-page :is(button, a, summary, .hero, .portfolio-header, .yard-art, .yard-art path, .yard-art circle, .house-light),
+  .case-study :is(button, a, .rt-Button) {
+    transition-property: color, background-color, border-color, fill, opacity;
+    transition-duration: 160ms !important;
+    transition-timing-function: ease;
   }
 }

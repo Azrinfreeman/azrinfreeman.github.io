@@ -139,6 +139,11 @@ export const GENIUS_SCENES = [
   { label: 'Quiz', src: '/media/posters/genius-upkk-quiz.webp', caption: 'A multiple-choice revision question in Malay' },
 ];
 
+export const MOBILE_GAME_HERO = {
+  id: 'monster-rush',
+  summary: 'Solve the sums before the monsters reach the line. Play solo or share the screen with a friend.',
+};
+
 export const FEATURED_STORIES = [
   {
     id: 'genius-upkk-adventure',
@@ -736,6 +741,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Built by directing AI coding agents, then personally reviewed and verified across mobile and desktop viewports.',
     liveUrl: 'https://azrinfreeman.github.io/graduation-flower-card/',
     embedType: 'web',
+    mobileOk: true,
     liveLabel: 'Live Web Demo',
   },
   'counting-critter-carnival': {

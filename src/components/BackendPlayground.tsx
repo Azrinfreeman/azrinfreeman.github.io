@@ -1,5 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
-import { CheckIcon, InfoCircledIcon, LockClosedIcon, LockOpen1Icon, EnvelopeClosedIcon, IdCardIcon } from '@radix-ui/react-icons';
+import { CheckIcon, ChevronRightIcon, InfoCircledIcon, LockClosedIcon, LockOpen1Icon, EnvelopeClosedIcon, IdCardIcon } from '@radix-ui/react-icons';
 import {
   Badge,
   Box,
@@ -24,6 +24,7 @@ import {
   type PlaygroundEndpoint,
   type PlaygroundResponse,
 } from '../data/backend-playground';
+import { playUiSound } from '../hooks/useUiSound';
 import { StripeSandbox } from './StripeSandbox';
 
 const endpoints = Object.keys(PLAYGROUND_REQUESTS) as PlaygroundEndpoint[];
@@ -91,7 +92,11 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
   const section = useRef<HTMLElement>(null);
   useImperativeHandle(replayRef, () => ({
     start() {
-      setRun(startReplay());
+      const nextRun = startReplay();
+      setRun(nextRun);
+      if (nextRun.deliveries.length === 1) {
+        playUiSound('unlock');
+      }
       primary.current?.focus({ preventScroll: true });
       section.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     },
@@ -120,10 +125,18 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
     }
     const response = run.api.send('webhook', json);
     if (response.status !== 200) {
+      playUiSound('reject');
       setRun({ ...run, requests, failure: response });
       return;
     }
-    setRun({ ...run, requests, deliveries: [...run.deliveries, response] });
+    const nextDeliveries = [...run.deliveries, response];
+    const isDuplicate = 'duplicate' in response.body && response.body.duplicate === true;
+    if (needsCorrection || nextDeliveries.length === 1) {
+      playUiSound('unlock');
+    } else if (isDuplicate) {
+      playUiSound('tap');
+    }
+    setRun({ ...run, requests, deliveries: nextDeliveries });
   }
 
   function reset() {
@@ -132,7 +145,13 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
   }
 
   let label = 'Run simulation';
-  let advance = () => setRun(startReplay());
+  let advance = () => {
+    const nextRun = startReplay();
+    setRun(nextRun);
+    if (nextRun.deliveries.length === 1) {
+      playUiSound('unlock');
+    }
+  };
   if (run?.failure || deliveries === 2) {
     label = 'Reset example';
     advance = reset;
@@ -141,17 +160,15 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
     advance = resend;
   }
 
-  let explanation = 'Start a simulated checkout to unlock a game level.';
+  let explanation = 'Start a simulated checkout to unlock Pulau Akidah.';
   if (run?.failure) {
     explanation = 'The request failed. Check the response below or reset the example.';
   } else if (duplicate) {
-    explanation = 'The server recognised the same event ID and ignored the duplicate. The level unlocked only once.';
+    explanation = 'This confirmation already arrived. The level stays unlocked.';
   } else if (needsCorrection) {
-    explanation = 'The confirmation names cs_unknown. No checkout matches that ID, so the server saved nothing. Retry with the ID from checkout.';
-  } else if (run?.rejected && deliveries === 1) {
-    explanation = 'The checkout now matches. The server accepted the same event ID because the failed attempt left no record.';
+    explanation = 'We couldn’t match that checkout. The level is still locked.';
   } else if (deliveries === 1) {
-    explanation = 'The first confirmation unlocked the level. Send the same confirmation again to test a retry.';
+    explanation = 'The confirmation matches. Pulau Akidah is unlocked.';
   }
 
   return (
@@ -170,10 +187,10 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
             <small>{needsCorrection ? '404 · Unknown checkout' : events[0]?.id ?? 'Awaiting confirmation'}</small>
           </div>
         </li>
-        <li data-complete={subscription === 'active'}>
+        <li data-complete={subscription === 'active'} data-duplicate={Boolean(duplicate)}>
           {subscription === 'active' ? <LockOpen1Icon /> : <LockClosedIcon />}
           <div>
-            <strong>{subscription === 'active' ? 'Level unlocked' : 'Level locked'}</strong>
+            <strong>{subscription === 'active' ? 'Pulau Akidah unlocked' : 'Pulau Akidah locked'}</strong>
             <small>{count} recorded {count === 1 ? 'event' : 'events'}</small>
           </div>
         </li>
@@ -186,7 +203,11 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
         <Button ref={primary} onClick={advance}>{label}</Button>
         {!run && (
           <Button variant="surface" onClick={() => {
-            setRun(startReplay(true));
+            const nextRun = startReplay(true);
+            setRun(nextRun);
+            if (nextRun.rejected) {
+              playUiSound('reject');
+            }
             primary.current?.focus({ preventScroll: true });
           }}>Try an unknown checkout</Button>
         )}
@@ -203,30 +224,35 @@ function EventReplay({ replayRef, onReturn }: ReplayProps) {
               <pre>{JSON.stringify(run.failure.body, null, 2)}</pre>
             </div>
           )}
-          <details>
-            <summary>Inspect requests and responses</summary>
-            <Grid columns={{ initial: '1', sm: '2' }} gap="3" mt="4">
-              {run.rejected && (
-                <div className="delivery rejected">
-                  <strong>Unknown checkout / {run.rejected.status} {run.rejected.reason}</strong>
-                  <pre>{JSON.stringify(run.rejected.body, null, 2)}</pre>
-                  <Text size="2">{run.rejected.explanation}</Text>
-                </div>
-              )}
-              {run.deliveries.map((response, index) => (
-                <div key={index} className="delivery">
-                  <strong>{index === 0 ? 'Accepted' : 'Duplicate'} / {response.status} {response.reason}</strong>
-                  <pre>{JSON.stringify(response.body, null, 2)}</pre>
-                  <Text size="2">{response.explanation}</Text>
+          <details className="disclosure">
+            <summary>
+              <ChevronRightIcon className="disclosure-chevron" aria-hidden="true" />
+              Inspect requests and responses
+            </summary>
+            <div className="disclosure-body">
+              <Grid columns={{ initial: '1', sm: '2' }} gap="3" mt="4">
+                {run.rejected && (
+                  <div className="delivery rejected">
+                    <strong>Unknown checkout / {run.rejected.status} {run.rejected.reason}</strong>
+                    <pre>{JSON.stringify(run.rejected.body, null, 2)}</pre>
+                    <Text size="2">{run.rejected.explanation}</Text>
+                  </div>
+                )}
+                {run.deliveries.map((response, index) => (
+                  <div key={index} className="delivery">
+                    <strong>{index === 0 ? 'Accepted' : 'Duplicate'} / {response.status} {response.reason}</strong>
+                    <pre>{JSON.stringify(response.body, null, 2)}</pre>
+                    <Text size="2">{response.explanation}</Text>
+                  </div>
+                ))}
+              </Grid>
+              {run.requests.map(({ endpoint, json }) => (
+                <div key={json}>
+                  <code>POST {PLAYGROUND_REQUESTS[endpoint].path}</code>
+                  <pre>{json}</pre>
                 </div>
               ))}
-            </Grid>
-            {run.requests.map(({ endpoint, json }) => (
-              <div key={json}>
-                <code>POST {PLAYGROUND_REQUESTS[endpoint].path}</code>
-                <pre>{json}</pre>
-              </div>
-            ))}
+            </div>
           </details>
         </>
       )}
@@ -250,7 +276,9 @@ export function BackendPlayground({ guided = false, replayRef, onReturn }: Repla
 
   return (
     <Section id="playground" size={{ initial: '2', sm: '3' }} aria-labelledby="playground-title">
-      <Heading as="h2" id="playground-title" size="6" mb="2">Backend playground</Heading>
+      <Heading as="h2" id="playground-title" size="6" mb="2">
+        {guided ? 'Backend lab' : 'Backend playground'}
+      </Heading>
       {guided && (
         <>
           <EventReplay replayRef={replayRef} onReturn={onReturn} />

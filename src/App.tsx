@@ -73,7 +73,7 @@ export function App() {
   const view = new URLSearchParams(window.location.search).get('view');
   const menu = import.meta.env.DEV && (view === 'menu' || (!candidate && view === null));
   const playable = candidate ? view !== 'classic' : import.meta.env.DEV && view === 'playable';
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, sky, cycleSky } = useTheme();
   const [category, setCategory] = useState<ProjectCategory>(readInitialCategory);
   const [selectedProject, setSelectedProject] = useState<{
     project: ProjectItem;
@@ -193,11 +193,13 @@ export function App() {
   if (PlayableHero && playable) {
     return (
       <SiteTheme playableTheme={theme}>
-        <main id="top">
+        <main id="top" className="playable-page">
           <Suspense fallback={<p>Loading featured projects…</p>}>
             <PlayableHero
               theme={theme}
               toggleTheme={toggleTheme}
+              sky={sky}
+              cycleSky={cycleSky}
               category={category}
               onCategory={setCategory}
               selection={selectedProject}
