@@ -151,11 +151,25 @@ export function ProjectModal({
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
         return;
       }
-      const focusInGallery =
-        event.target instanceof Node && Boolean(galleryRef.current?.contains(event.target));
-      const galleryRect = (galleryRef.current ?? filmstrip.current)?.getBoundingClientRect();
+      const target = event.target instanceof Node ? event.target : null;
+      const focusInGallery = Boolean(target && galleryRef.current?.contains(target));
+      const focusAfterGallery = Boolean(
+        !focusInGallery &&
+        target &&
+        galleryRef.current &&
+        (galleryRef.current.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING),
+      );
+      if (focusAfterGallery) {
+        return;
+      }
+      const dialog = galleryRef.current?.closest('.case-study');
+      const heading = dialog?.querySelector('.study-heading');
+      const visibleTop = heading?.getBoundingClientRect().bottom ?? dialog?.getBoundingClientRect().top ?? 0;
+      const visibleBottom = dialog?.getBoundingClientRect().bottom ?? window.innerHeight;
+      const mediaBox = galleryRef.current?.querySelector('[data-radix-aspect-ratio-wrapper]') ?? galleryRef.current;
+      const galleryRect = (mediaBox ?? filmstrip.current)?.getBoundingClientRect();
       const galleryVisible = Boolean(
-        galleryRect && galleryRect.bottom > 0 && galleryRect.top < window.innerHeight,
+        galleryRect && galleryRect.bottom > visibleTop && galleryRect.top < visibleBottom,
       );
       if (!focusInGallery && !galleryVisible) {
         return;
