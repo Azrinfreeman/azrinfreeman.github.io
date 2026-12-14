@@ -35,12 +35,16 @@ export function writeProjectPages(output: string) {
     const title = escapeHtml(project.title);
     const study = CASE_STUDIES.find((item) => item.id === id);
     const description = escapeHtml(study?.summary ?? project.tagline);
-    let image = '/media/og-card.png';
+    let image = '/media/og-card-v2.png';
     const poster = project.posterUrl;
     if (poster?.startsWith('/media/') && !poster.includes('..') && existsSync(join(output, poster))) {
       image = poster;
     }
     const imageUrl = escapeHtml(origin + image);
+    const imageAlt = escapeHtml(`${project.title}: ${study?.summary ?? project.tagline}`);
+    const imageDimensions = image === '/media/og-card-v2.png'
+      ? `\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />`
+      : '';
     const metadata = `<link rel="canonical" href="${url}" />
     <title>${title} | Azrin Amran</title>
     <meta name="portfolio-title" content="${homeTitle}" />
@@ -50,7 +54,8 @@ export function writeProjectPages(output: string) {
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${title} | Azrin Amran" />
     <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="${imageUrl}" />
+    <meta property="og:image" content="${imageUrl}" />${imageDimensions}
+    <meta property="og:image:alt" content="${imageAlt}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title} | Azrin Amran" />
     <meta name="twitter:description" content="${description}" />
