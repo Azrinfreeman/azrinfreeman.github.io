@@ -1,13 +1,14 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
 const MAX_PNG_BYTES = 250_000;
 
-const ROOT = resolve('.');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_MEDIA = join(ROOT, 'public', 'media');
 
 function requireFile(path, label) {
@@ -615,11 +616,12 @@ function main() {
 
   const scratchDir = mkdtempSync(join(tmpdir(), 'og-cards-'));
   try {
+    const stagedOutputs = [];
     for (const card of cards) {
       const htmlPath = join(scratchDir, `${card.id}.html`);
       const rawPngPath = join(scratchDir, `${card.id}-raw.png`);
-      const versionedPath = join(PUBLIC_MEDIA, card.versionedFile);
-      const legacyPath = join(PUBLIC_MEDIA, card.legacyFile);
+      const stagedPngPath = join(scratchDir, `${card.id}-opt.png`);
+      const profileDir = join(scratchDir, `profile-${card.id}`);
 
       writeFileSync(htmlPath, renderCardDocument(card, assets), 'utf8');
 
@@ -630,11 +632,12 @@ function main() {
           '--disable-gpu',
           '--no-sandbox',
           '--hide-scrollbars',
+          `--user-data-dir=${profileDir}`,
           '--force-device-scale-factor=2',
           `--window-size=${CARD_WIDTH},${CARD_HEIGHT}`,
           '--virtual-time-budget=2000',
           `--screenshot=${rawPngPath}`,
-          `file:///${htmlPath.replace(/\\/g, '/')}`,
+          pathToFileURL(htmlPath).href,
         ],
         { stdio: ['ignore', 'ignore', 'pipe'] },
       );
@@ -643,8 +646,19 @@ function main() {
         throw new Error(`Browser failed to write screenshot for ${card.id}: ${rawPngPath}`);
       }
 
-      const finalBytes = optimizePng(pythonBin, rawPngPath, versionedPath);
-      copyFileSync(versionedPath, legacyPath);
+      const finalBytes = optimizePng(pythonBin, rawPngPath, stagedPngPath);
+      stagedOutputs.push({
+        card,
+        stagedPngPath,
+        finalBytes,
+      });
+    }
+
+    for (const { card, stagedPngPath, finalBytes } of stagedOutputs) {
+      const versionedPath = join(PUBLIC_MEDIA, card.versionedFile);
+      const legacyPath = join(PUBLIC_MEDIA, card.legacyFile);
+      copyFileSync(stagedPngPath, versionedPath);
+      copyFileSync(stagedPngPath, legacyPath);
       const legacyBytes = statSync(legacyPath).size;
       console.log(`${card.versionedFile} (${finalBytes} B) -> synced ${card.legacyFile} (${legacyBytes} B)`);
     }
