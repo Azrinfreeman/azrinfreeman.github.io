@@ -29,3 +29,4 @@ PHP, Laravel, MySQL, Flutter, Dart, Unity, C#, Stripe API, OpenAI API.
 - [Appointly](https://azrinfreeman.github.io/Appointly/): Flutter appointment manager with recurring schedules and reminders.
 - [Graduation Flower Card](https://azrinfreeman.github.io/graduation-flower-card/): interactive graduation web experience.
 - [Evergreen STEM Virtual AI Lab](https://azrinfreeman.github.io/evergreen-ai-virtual-lab/): Malay-language 2D science lab in Unity 6 with drag-and-drop experiments and an OpenAI tutor.
+- [E-Lab Prime](https://azrinfreeman.github.io/work/e-lab-prime/): Form 1 3D virtual science laboratory in Unity 6 with 8 guided experiments, bilingual Malay/English narration, practical reports, and PHP/MySQL progress sync.

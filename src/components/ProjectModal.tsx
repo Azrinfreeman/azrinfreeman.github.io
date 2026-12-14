@@ -65,6 +65,9 @@ function evidence(project: ProjectItem) {
   if (project.id === 'genius-upkk-adventure') {
     return 'Hanana Academy / Browser game';
   }
+  if (project.id === 'e-lab-prime') {
+    return 'Unity 6 / PHP & MySQL';
+  }
   if (project.embedType && project.liveUrl) {
     return 'Public browser demo';
   }

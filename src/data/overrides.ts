@@ -81,6 +81,11 @@ export const SCREENSHOT_LABELS: Record<string, string> = {
   'brainey-poster.webp': 'Homepage hero',
   'brainey-shop.webp': 'WooCommerce shop',
   'brainey-product.webp': 'Product order page',
+  'e-lab-prime-poster.webp': 'Water electrolysis',
+  'e-lab-prime-pendulum.webp': 'Pendulum motion',
+  'e-lab-prime-refraction.webp': 'Light refraction',
+  'e-lab-prime-report.webp': 'Practical report',
+  'e-lab-prime-staff.webp': 'Staff workspace',
 };
 
 // Reading order groups related work without changing the catalogue or Classic.
@@ -92,6 +97,10 @@ export const CASE_STUDIES = [
   {
     id: 'evergreen-ai-virtual-lab',
     summary: 'I connected a Malay-language Unity science lab to an AI tutor that gives hints based on the current experiment.',
+  },
+  {
+    id: 'e-lab-prime',
+    summary: 'I built an eight-experiment Form 1 3D virtual science lab in Unity 6 with bilingual Malay/English narration, practical reports, and PHP/MySQL progress sync.',
   },
   {
     id: 'mathfun-education',
@@ -191,6 +200,7 @@ export const FEATURED_STORIES = [
 
 export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
+  'e-lab-prime',
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
   'brainey-my',
@@ -810,5 +820,54 @@ export const MANUAL_PROJECTS: ManualProject[] = [
       'Deployed and managed on cPanel hosting with updates, backups, and site maintenance for one year.',
     ],
     disclosureNote: 'Client e-commerce website; source and hosting credentials remain private.',
+  },
+  {
+    repoKey: 'e-lab-prime',
+    repoName: 'E-Lab-Prime',
+    id: 'e-lab-prime',
+    title: 'E-Lab Prime',
+    tagline:
+      'Form 1 3D virtual science laboratory in Unity 6 with 8 guided experiments, bilingual Malay/English narration, practical report export, and PHP/MySQL progress sync.',
+    category: 'edtech',
+    durationBadge: '5 Shots',
+    posterUrl: '/media/posters/e-lab-prime-poster.webp',
+    gallery: [
+      {
+        src: '/media/posters/e-lab-prime-poster.webp',
+        caption: 'Experiment 2 (Water Electrolysis): 3D beaker, electrodes, wiring, ammeter, and live gas data display.',
+      },
+      {
+        src: '/media/posters/e-lab-prime-pendulum.webp',
+        caption: 'Experiment 1 (Pendulum Motion): interactive string-length slider, protractor, stopwatch, and voice guide.',
+      },
+      {
+        src: '/media/posters/e-lab-prime-refraction.webp',
+        caption: 'Experiment 8 (Light Refraction): top-down ray box, glass block, protractor, and 3D experiment notebook.',
+      },
+      {
+        src: '/media/posters/e-lab-prime-report.webp',
+        caption: 'Science Practical Report compiling all eight experiments with recorded tables, plotted graphs, and export.',
+      },
+      {
+        src: '/media/posters/e-lab-prime-staff.webp',
+        caption: 'In-Unity Canvas Administrator & Teacher workspace for managing classes, teachers, students, and audit logs.',
+      },
+    ],
+    stack: ['Unity 6', 'C#', 'URP', 'PHP 8', 'MySQL', 'TextMeshPro', 'uGUI'],
+    problem:
+      'Form 1 science pupils needed a hands-on virtual lab where they can manipulate 3D apparatus, record measurements, review graphs, and complete practical reports in both Bahasa Melayu and English.',
+    solution:
+      'Built an 8-experiment 3D science laboratory in Unity 6 (URP) featuring interactive apparatus, step-by-step guides with offline Malay and English voice narration, plotted practical reports with PDF/image export, and a PHP 8/MySQL backend for server-validated student progress and rewards. Added an in-Unity Canvas workspace for teachers and administrators to manage classes, enrollment codes, and student records.',
+    highlights: [
+      'Eight interactive 3D experiments covering pendulum motion, water electrolysis, heating water, evaporation, dissolving rate, air composition, light reflection, and light refraction.',
+      'Bilingual Bahasa Melayu and English UI across scenes, paired with bundled offline voice narration cues and replay/mute controls.',
+      'Unified Friendly Science visual and accessibility theme across 19 canonical scenes, preserving accurate scientific apparatus colours, graphs, and measurements.',
+      'PHP 8 REST API and MySQL backend with server-side quiz grading, XP/credit receipt tracking, and an offline-queued Unity sync client.',
+      'Native Unity Canvas Teacher and Administrator workspace with class codes, student progress inspection, and audit logs.',
+    ],
+    disclosureNote:
+      'Built in Unity 6 with a dedicated PHP/MySQL backend. Student account sync is deployed on a private API host; the in-Unity Teacher/Admin server package is implemented and verified locally pending remote deployment. An earlier 11-scene prototype repository is public on GitHub, while the full updated project and client branding remain private.',
+    aiDirectedNote:
+      'Claude Code, OpenAI Codex, and Unity MCP were used to unify the Friendly Science UI theme, bilingual narration wiring, report export, and backend/staff QA suites, with all scenes and changes reviewed and verified by the developer.',
   },
 ];
