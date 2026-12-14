@@ -68,6 +68,9 @@ function evidence(project: ProjectItem) {
   if (project.embedType && project.liveUrl) {
     return 'Public browser demo';
   }
+  if (!project.repoUrl && project.liveUrl) {
+    return 'Live client website';
+  }
   if (project.releaseUrl) {
     return 'GitHub release';
   }
@@ -546,11 +549,13 @@ export function ProjectModal({
         <Separator size="4" my="4" />
 
         <Flex wrap="wrap" align="center" gap="3">
-          <Button asChild size="2">
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-              {project.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'}
-            </a>
-          </Button>
+          {project.repoUrl ? (
+            <Button asChild size="2">
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                {project.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'}
+              </a>
+            </Button>
+          ) : null}
           {project.releaseUrl ? (
             <Button asChild size="2" variant="soft">
               <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
@@ -559,7 +564,7 @@ export function ProjectModal({
             </Button>
           ) : null}
           {project.liveUrl && !(inlinePreview && project.embedType) ? (
-            <Button asChild size="2" variant="soft">
+            <Button asChild size="2" variant={project.repoUrl ? 'soft' : undefined}>
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 {project.liveLabel ?? 'Project page'}
               </a>

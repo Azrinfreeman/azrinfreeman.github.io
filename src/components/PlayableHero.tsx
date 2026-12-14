@@ -519,9 +519,11 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
                       <div className="disclosure-body">
                         <p>{mobileGameStudy.summary}</p>
                         {mobileGame.disclosureNote && <p>{mobileGame.disclosureNote}</p>}
-                        <a href={mobileGame.repoUrl} target="_blank" rel="noopener noreferrer">
-                          GitHub source <ArrowTopRightIcon />
-                        </a>
+                        {mobileGame.repoUrl && (
+                          <a href={mobileGame.repoUrl} target="_blank" rel="noopener noreferrer">
+                            GitHub source <ArrowTopRightIcon />
+                          </a>
+                        )}
                       </div>
                     </details>
                   )}
@@ -616,9 +618,11 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
                     <div className="disclosure-body">
                       <p>{story.note}</p>
                       <p>{project.disclosureNote}</p>
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                        {story.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'} <ArrowTopRightIcon />
-                      </a>
+                      {project.repoUrl && (
+                        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                          {story.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'} <ArrowTopRightIcon />
+                        </a>
+                      )}
                     </div>
                   </details>
                   {isGame && !wide && mobileGame?.liveUrl && (

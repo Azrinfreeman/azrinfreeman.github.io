@@ -182,7 +182,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
     column-gap: clamp(32px, 4vw, 64px);
   }
-  .selected-work article:first-child { grid-row: 1 / span 3; }
+  .selected-work article:first-child { grid-row: 1 / span 4; }
   .selected-work article:nth-child(2) { border: 0; }
   .selected-work article:nth-child(2) .catalogue-row { padding-top: 0; }
   .selected-work article:last-child .catalogue-row { padding-bottom: 0; }

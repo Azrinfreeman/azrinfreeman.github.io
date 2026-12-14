@@ -2,7 +2,14 @@ export type ThemeMode = 'dark' | 'light';
 
 export type AudienceMode = 'client' | 'researcher';
 
-export type ProjectCategory = 'all' | 'mobile' | 'backend' | 'edtech' | 'games' | 'tools';
+export type ProjectCategory =
+  | 'all'
+  | 'mobile'
+  | 'backend'
+  | 'wordpress'
+  | 'edtech'
+  | 'games'
+  | 'tools';
 
 export type Currency = 'RM' | 'USD';
 export type DemoEmbed = 'web' | 'flutter' | 'unity' | 'playground';
@@ -40,7 +47,7 @@ export interface ProjectItem {
   solution: string;
   highlights: string[];
   disclosureNote?: string;
-  repoUrl: string;
+  repoUrl?: string;
   releaseUrl?: string;
   releaseTag?: string;
   liveUrl?: string;

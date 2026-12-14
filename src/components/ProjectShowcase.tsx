@@ -73,15 +73,17 @@ function LedgerRow({
               >
                 {detailsLabel}
               </Button>
-              <Link
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                size="2"
-                aria-label={`${project.title} on GitHub`}
-              >
-                GitHub
-              </Link>
+              {project.repoUrl ? (
+                <Link
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="2"
+                  aria-label={`${project.title} on GitHub`}
+                >
+                  GitHub
+                </Link>
+              ) : null}
               {project.releaseUrl ? (
                 <Link href={project.releaseUrl} target="_blank" rel="noopener noreferrer" size="2">
                   Release {project.releaseTag}
@@ -227,15 +229,17 @@ export function ProjectShowcase({
                             >
                               {detailsLabel}
                             </Button>
-                            <Link
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              size="2"
-                              aria-label={`${project.title} on GitHub`}
-                            >
-                              GitHub
-                            </Link>
+                            {project.repoUrl ? (
+                              <Link
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                size="2"
+                                aria-label={`${project.title} on GitHub`}
+                              >
+                                GitHub
+                              </Link>
+                            ) : null}
                             {project.releaseUrl ? (
                               <Link
                                 href={project.releaseUrl}

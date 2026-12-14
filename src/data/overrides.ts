@@ -5,9 +5,15 @@ export interface ProjectOverride extends Partial<ProjectItem> {
   curatedGallery?: ProjectItem['gallery'];
 }
 
+export interface ManualProject extends Omit<ProjectItem, 'categoryLabel'> {
+  repoKey: string;
+  repoName: string;
+}
+
 export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = {
   mobile: 'Mobile (Flutter)',
   backend: 'Backend & Stripe',
+  wordpress: 'WordPress & Websites',
   edtech: 'EdTech, Unity & AR',
   games: 'Games',
   tools: 'AI Bots, Web & Desktop',
@@ -16,6 +22,7 @@ export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = 
 // First item leads the selected work layout. Archive ordering is independent.
 export const SELECTED_WORK = [
   'evergreen-ai-virtual-lab',
+  'brainey-my',
   'hopboard',
   'monster-rush',
   'monitor-remote',
@@ -71,6 +78,9 @@ export const SCREENSHOT_LABELS: Record<string, string> = {
   'belajar-jawi-menu.webp': 'Main menu',
   'belajar-jawi-levels.webp': 'Choose a level',
   'belajar-jawi-level-start.webp': 'Start a level',
+  'brainey-poster.webp': 'Homepage hero',
+  'brainey-shop.webp': 'WooCommerce shop',
+  'brainey-product.webp': 'Product order page',
 };
 
 // Reading order groups related work without changing the catalogue or Classic.
@@ -94,6 +104,10 @@ export const CASE_STUDIES = [
   {
     id: 'unity-subscription-unlock',
     summary: 'Before Unity unlocks a stage, my PHP API checks the player’s Stripe subscription. The walkthrough uses sample data.',
+  },
+  {
+    id: 'brainey-my',
+    summary: 'I built this WordPress and WooCommerce e-commerce site for Madu Kelulut with Elementor, theme customization, cPanel hosting, and one year of maintenance.',
   },
   {
     id: 'talentlink-job-portal-demo',
@@ -179,6 +193,7 @@ export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
+  'brainey-my',
   'genius-upkk-adventure',
   'genius-celik-jawi-demo',
   'gbm-voice-demo',
@@ -755,3 +770,45 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       'Built by directing AI coding agents, then personally reviewed and verified with automated unit and browser tests.',
   },
 };
+
+// Non-GitHub client and live website projects kept safe across GitHub sync runs.
+export const MANUAL_PROJECTS: ManualProject[] = [
+  {
+    repoKey: 'brainey-my',
+    repoName: 'brainey-my',
+    id: 'brainey-my',
+    title: 'Brainey — Madu Kelulut Store',
+    tagline:
+      'WordPress and WooCommerce e-commerce site for Malaysian Madu Kelulut (stingless bee honey), built with Elementor, custom theme styling, and cPanel hosting.',
+    category: 'wordpress',
+    durationBadge: '3 Shots',
+    posterUrl: '/media/posters/brainey-poster.webp',
+    gallery: [
+      {
+        src: '/media/posters/brainey-poster.webp',
+        caption: 'Homepage hero banner featuring Brainey branding, navigation, and WooCommerce store links.',
+      },
+      {
+        src: '/media/posters/brainey-shop.webp',
+        caption: 'WooCommerce storefront displaying Madu Kelulut 150g, 270g, and 680g product listings.',
+      },
+      {
+        src: '/media/posters/brainey-product.webp',
+        caption: 'Product ordering view with RM pricing, quantity controls, and Add to Cart.',
+      },
+    ],
+    liveUrl: 'https://brainey.my/',
+    liveLabel: 'Visit website',
+    stack: ['WordPress', 'Elementor', 'WooCommerce', 'PHP', 'Theme Customization', 'cPanel'],
+    problem:
+      'Brainey needed an online storefront to showcase its dehydrated Madu Kelulut (stingless bee honey) products, share its brand story, and let customers order directly from the website.',
+    solution:
+      'Built the full WordPress website using Elementor with custom theme styling and WooCommerce store configuration for direct online ordering, deployed on cPanel hosting with one year of ongoing maintenance.',
+    highlights: [
+      'Full Elementor page build and theme customization aligned to Brainey branding and product line.',
+      'WooCommerce catalog and cart setup for Madu Kelulut 150g, 270g, and 680g variants with direct online ordering.',
+      'Deployed and managed on cPanel hosting with updates, backups, and site maintenance for one year.',
+    ],
+    disclosureNote: 'Client e-commerce website; source and hosting credentials remain private.',
+  },
+];

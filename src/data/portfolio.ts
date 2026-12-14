@@ -10,6 +10,7 @@ import generatedProjects from './generated-projects.json';
 import { PROFILE } from './profile';
 import {
   CATEGORY_LABELS,
+  MANUAL_PROJECTS,
   PINNED_REPO_ORDER,
   PROJECT_OVERRIDES,
 } from './overrides';
@@ -73,6 +74,7 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All projects' },
   { id: 'mobile', label: 'Flutter apps' },
   { id: 'backend', label: 'Backend & Stripe' },
+  { id: 'wordpress', label: 'WordPress & websites' },
   { id: 'edtech', label: 'EdTech, Unity & AR' },
   { id: 'games', label: 'Games' },
   { id: 'tools', label: 'AI bots, web & desktop' },
@@ -96,7 +98,7 @@ interface RawSyncedProject {
   solution: string;
   highlights: string[];
   disclosureNote?: string;
-  repoUrl: string;
+  repoUrl?: string;
   releaseUrl?: string;
   releaseTag?: string;
   liveUrl?: string;
@@ -109,7 +111,10 @@ interface RawSyncedProject {
 }
 
 function buildMergedProjects(): ProjectItem[] {
-  const rawList = (generatedProjects as RawSyncedProject[]) || [];
+  const rawList = [
+    ...((generatedProjects as RawSyncedProject[]) || []),
+    ...MANUAL_PROJECTS,
+  ];
 
   const merged = rawList.map((raw): ProjectItem & { _repoKey: string } => {
     const key = (raw.repoKey || raw.repoName || raw.id).toLowerCase();
