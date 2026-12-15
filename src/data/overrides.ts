@@ -25,7 +25,7 @@ export const SELECTED_WORK = [
   'brainey-my',
   'hopboard',
   'monster-rush',
-  'monitor-remote',
+  'microfun',
 ];
 
 // Match synced images by filename so a change in gallery order keeps the right caption.
@@ -86,6 +86,10 @@ export const SCREENSHOT_LABELS: Record<string, string> = {
   'e-lab-prime-refraction.webp': 'Light refraction',
   'e-lab-prime-report.webp': 'Practical report',
   'e-lab-prime-staff.webp': 'Staff workspace',
+  'microfun-poster.webp': 'Activities hub',
+  'microfun-exhibit.webp': '3D organism exhibit',
+  'microfun-mindmap.webp': 'Micro Thinker mind map',
+  'microfun-quiz.webp': 'Malay quiz',
 };
 
 // Reading order groups related work without changing the catalogue or Classic.
@@ -101,6 +105,10 @@ export const CASE_STUDIES = [
   {
     id: 'e-lab-prime',
     summary: 'I built an eight-experiment Form 1 3D virtual science lab in Unity 6 with bilingual Malay/English narration, practical reports, and PHP/MySQL progress sync.',
+  },
+  {
+    id: 'microfun',
+    summary: 'I built an eight-module Malay science game in Unity 6 with 15 interactive 3D microorganism exhibits, mind-map exercises, and narrated quizzes.',
   },
   {
     id: 'mathfun-education',
@@ -201,6 +209,7 @@ export const FEATURED_STORIES = [
 export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
   'e-lab-prime',
+  'microfun',
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
   'brainey-my',
@@ -252,6 +261,51 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     disclosureNote: 'Public on GitHub with client permission.',
     aiDirectedNote:
       'Unity MCP, Claude Code, and OpenAI Codex were used to inspect scenes and polish uGUI interfaces, with all changes personally reviewed and tested.',
+  },
+  microfun: {
+    repoName: 'MicroFun',
+    id: 'microfun',
+    title: 'MicroFun',
+    tagline:
+      'Bahasa Melayu primary-school science learning game in Unity 6 covering microorganisms across 8 interactive activity modules, 15 3D organism exhibits, and Malay narration.',
+    category: 'edtech',
+    durationBadge: '4 Shots',
+    posterUrl: '/media/posters/microfun-poster.webp',
+    liveUrl: 'https://azrinfreeman.github.io/MicroFun/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'unity',
+    mobileOk: false,
+    gallery: [
+      {
+        src: '/media/posters/microfun-poster.webp',
+        caption: 'Central Activities hub linking all eight microorganism learning modules.',
+      },
+      {
+        src: '/media/posters/microfun-exhibit.webp',
+        caption: 'Interactive 3D Bakteriofaj exhibit with drag-to-rotate, zoom controls, and Malay fact cards.',
+      },
+      {
+        src: '/media/posters/microfun-mindmap.webp',
+        caption: 'Micro Thinker interactive mind-map exercise with word bank, answer checks, and local saving.',
+      },
+      {
+        src: '/media/posters/microfun-quiz.webp',
+        caption: 'Unified Malay quiz interface with shuffled answers, progress indicator, and audio narration.',
+      },
+    ],
+    stack: ['Unity 6', 'C#', 'URP', 'uGUI', 'TextMeshPro', 'Input System'],
+    problem:
+      'Malaysian primary science pupils studying microorganisms needed an interactive Bahasa Melayu learning app that combines microscopy exploration, growth conditions, everyday uses, and harmful effects beyond static worksheets.',
+    solution:
+      'Built an 8-module educational app in Unity 6 across 41 scenes, pairing illustrated lessons and 15 rotatable 3D organism exhibits with drag-and-drop experiments, a mind-map puzzle, Malay voice-over narration, and randomized quizzes.',
+    highlights: [
+      'Eight structured activity modules covering microorganism types, life processes, growth factors, real-world uses, harmful effects, and a mind-map synthesis exercise.',
+      '15 interactive 3D organism exhibits across fungi, bacteria, algae, protozoa, and viruses with rotation controls and Malay fact cards.',
+      '10 quiz scenes featuring shuffled answer options, per-question Malay audio narration, and progress indicators.',
+      'Editor UI-builder and consistency-scanner pipeline keeping navigation, cards, and motion uniform across all 41 build scenes.',
+    ],
+    aiDirectedNote:
+      'Claude Code, OpenAI Codex, and Unity MCP were used to unify the Activity 1–8 UI builders, narration wiring, and scene QA scans, with all scenes and fixes reviewed and verified by the developer.',
   },
   'talentlink-job-portal-demo': {
     repoName: 'talentlink-job-portal-demo',

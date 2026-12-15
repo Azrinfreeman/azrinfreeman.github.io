@@ -90,6 +90,17 @@ const BUNDLED_MEDIA = {
   betternotes: {
     posterUrl: '/media/posters/betternotes-icon.webp',
   },
+  microfun: {
+    posterUrl: '/media/posters/microfun-poster.webp',
+    durationBadge: '4 Shots',
+    pinned: true,
+    gallery: [
+      { src: '/media/posters/microfun-poster.webp', caption: 'Central Activities hub linking all eight microorganism learning modules.' },
+      { src: '/media/posters/microfun-exhibit.webp', caption: 'Interactive 3D Bakteriofaj exhibit with drag-to-rotate, zoom controls, and Malay fact cards.' },
+      { src: '/media/posters/microfun-mindmap.webp', caption: 'Micro Thinker interactive mind-map exercise with word bank, answer checks, and local saving.' },
+      { src: '/media/posters/microfun-quiz.webp', caption: 'Unified Malay quiz interface with shuffled answers, progress indicator, and audio narration.' },
+    ],
+  },
 };
 
 const BANNED_PATTERNS = [

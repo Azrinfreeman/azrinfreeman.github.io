@@ -1,5 +1,127 @@
 [
   {
+    "repoKey": "microfun",
+    "repoName": "MicroFun",
+    "id": "microfun",
+    "title": "MicroFun",
+    "tagline": "Bahasa Melayu primary-school science learning game in Unity 6 covering microorganisms across 8 interactive activity modules, 15 3D organism exhibits, and Malay narration.",
+    "category": "edtech",
+    "featuredInReel": false,
+    "durationBadge": "4 Shots",
+    "posterUrl": "/media/posters/microfun-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/posters/microfun-poster.webp",
+        "caption": "Central Activities hub linking all eight microorganism learning modules."
+      },
+      {
+        "src": "/media/posters/microfun-exhibit.webp",
+        "caption": "Interactive 3D Bakteriofaj exhibit with drag-to-rotate, zoom controls, and Malay fact cards."
+      },
+      {
+        "src": "/media/posters/microfun-mindmap.webp",
+        "caption": "Micro Thinker interactive mind-map exercise with word bank, answer checks, and local saving."
+      },
+      {
+        "src": "/media/posters/microfun-quiz.webp",
+        "caption": "Unified Malay quiz interface with shuffled answers, progress indicator, and audio narration."
+      }
+    ],
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP",
+      "uGUI",
+      "TextMeshPro",
+      "Input System"
+    ],
+    "problem": "Malaysian primary science pupils studying microorganisms needed an interactive Bahasa Melayu learning app that combines microscopy exploration, growth conditions, everyday uses, and harmful effects beyond static worksheets.",
+    "solution": "Built an 8-module educational app in Unity 6 across 41 scenes, pairing illustrated lessons and 15 rotatable 3D organism exhibits with drag-and-drop experiments, a mind-map puzzle, Malay voice-over narration, and randomized quizzes.",
+    "highlights": [
+      "Eight structured activity modules covering microorganism types, life processes, growth factors, real-world uses, harmful effects, and a mind-map synthesis exercise.",
+      "15 interactive 3D organism exhibits across fungi, bacteria, algae, protozoa, and viruses with rotation controls and Malay fact cards.",
+      "10 quiz scenes featuring shuffled answer options, per-question Malay audio narration, and progress indicators.",
+      "Editor UI-builder and consistency-scanner pipeline keeping navigation, cards, and motion uniform across all 41 build scenes."
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/MicroFun",
+    "liveUrl": "https://azrinfreeman.github.io/MicroFun/",
+    "liveLabel": "Play Web Demo",
+    "embedType": "unity",
+    "mobileOk": false,
+    "primaryLanguage": "C#",
+    "updatedAt": "2026-12-14T21:16:18Z"
+  },
+  {
+    "repoKey": "gbm-tracing-demo",
+    "repoName": "gbm-tracing-demo",
+    "id": "gbm-tracing-demo",
+    "title": "Genius Bahasa Melayu — Letter Tracing",
+    "tagline": "A Unity 6 game where children trace letters and collect animals named in Malay.",
+    "category": "games",
+    "featuredInReel": false,
+    "durationBadge": "3 Shots",
+    "posterUrl": "/media/synced/gbm-tracing-demo-poster.webp",
+    "gallery": [
+      {
+        "src": "/media/synced/gbm-tracing-demo-poster.webp",
+        "caption": "Gbm Tracing Demo screenshot 1"
+      },
+      {
+        "src": "/media/synced/gbm-tracing-demo-shot-2.webp",
+        "caption": "Gbm Tracing Demo screenshot 2"
+      },
+      {
+        "src": "/media/synced/gbm-tracing-demo-shot-3.webp",
+        "caption": "Gbm Tracing Demo screenshot 3"
+      }
+    ],
+    "stack": [
+      "Unity 6",
+      "C#",
+      "URP 2D",
+      "WebGL",
+      "Android",
+      "HTML"
+    ],
+    "problem": "Young children learning to write need to practise letter strokes in the right order, with a reason to keep going.",
+    "solution": "Built on a letter-tracing template: children follow numbered strokes from A to Z, earn stars, and fill a reward meter that unlocks animals and words for each letter.",
+    "highlights": [
+      "Guided tracing for 26 uppercase letters, with stroke order enforced and a star rating.",
+      "Reward collection that unlocks a new picture and its Malay name after repeated practice.",
+      "Upgraded from Unity 2022.3 to Unity 6, with a playable WebGL build."
+    ],
+    "disclosureNote": "Built on Indie Studio's English Alphabet A-Z template from the Unity Asset Store. Published with Hanana Academy's permission. This repository holds only the web build.",
+    "repoUrl": "https://github.com/Azrinfreeman/gbm-tracing-demo",
+    "liveUrl": "https://azrinfreeman.github.io/gbm-tracing-demo/",
+    "liveLabel": "Play Web Demo",
+    "embedType": "unity",
+    "mobileOk": false,
+    "primaryLanguage": "HTML",
+    "updatedAt": "2026-12-13T12:19:51Z"
+  },
+  {
+    "repoKey": "belajar-jawi-demo",
+    "repoName": "belajar-jawi-demo",
+    "id": "belajar-jawi-demo",
+    "title": "Belajar Jawi Demo",
+    "tagline": "Belajar Jawi: an offline Unity learning game for teaching Jawi to young children (portfolio demo)",
+    "category": "edtech",
+    "featuredInReel": false,
+    "stack": [
+      "C#"
+    ],
+    "problem": "A Unity game that teaches Jawi to preschool and primary-school children through question and arrangement puzzles, timed challenges and animal rewards.",
+    "solution": "This is a portfolio demo. It runs fully offline: profiles, scores and the ranking are stored on the device.",
+    "highlights": [
+      "Public GitHub repository written primarily in C#.",
+      "Includes source code and documentation on GitHub."
+    ],
+    "repoUrl": "https://github.com/Azrinfreeman/belajar-jawi-demo",
+    "liveUrl": "https://azrinfreeman.github.io/belajar-jawi-demo/",
+    "primaryLanguage": "C#",
+    "updatedAt": "2026-12-12T13:52:55Z"
+  },
+  {
     "repoKey": "jawi-jump-demo",
     "repoName": "jawi-jump-demo",
     "id": "jawi-jump-demo",
@@ -44,7 +166,7 @@
     "repoUrl": "https://github.com/Azrinfreeman/jawi-jump-demo",
     "liveUrl": "https://azrinfreeman.github.io/jawi-jump-demo/",
     "primaryLanguage": "HTML",
-    "updatedAt": "2026-12-11T16:15:01Z"
+    "updatedAt": "2026-12-11T22:55:54Z"
   },
   {
     "repoKey": "mathracing-demo",
