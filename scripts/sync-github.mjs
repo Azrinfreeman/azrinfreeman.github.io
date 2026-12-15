@@ -90,7 +90,7 @@ const BUNDLED_MEDIA = {
   betternotes: {
     posterUrl: '/media/posters/betternotes-icon.webp',
   },
-  microfun: {
+  'microfun-demo': {
     posterUrl: '/media/posters/microfun-poster.webp',
     durationBadge: '4 Shots',
     pinned: true,

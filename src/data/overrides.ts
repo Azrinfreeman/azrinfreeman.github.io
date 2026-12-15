@@ -209,7 +209,7 @@ export const FEATURED_STORIES = [
 export const PINNED_REPO_ORDER: string[] = [
   'evergreen-ai-virtual-lab',
   'e-lab-prime',
-  'microfun',
+  'microfun-demo',
   'talentlink-job-portal-demo',
   'unity-subscription-unlock',
   'brainey-my',
@@ -262,8 +262,8 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     aiDirectedNote:
       'Unity MCP, Claude Code, and OpenAI Codex were used to inspect scenes and polish uGUI interfaces, with all changes personally reviewed and tested.',
   },
-  microfun: {
-    repoName: 'MicroFun',
+  'microfun-demo': {
+    repoName: 'microfun-demo',
     id: 'microfun',
     title: 'MicroFun',
     tagline:
@@ -271,7 +271,7 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
     category: 'edtech',
     durationBadge: '4 Shots',
     posterUrl: '/media/posters/microfun-poster.webp',
-    liveUrl: 'https://azrinfreeman.github.io/MicroFun/',
+    liveUrl: 'https://azrinfreeman.github.io/microfun-demo/',
     liveLabel: 'Play Web Demo',
     embedType: 'unity',
     mobileOk: false,
@@ -304,6 +304,8 @@ export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
       '10 quiz scenes featuring shuffled answer options, per-question Malay audio narration, and progress indicators.',
       'Editor UI-builder and consistency-scanner pipeline keeping navigation, cards, and motion uniform across all 41 build scenes.',
     ],
+    disclosureNote:
+      'This repository serves only the generated WebGL demo build. The full Unity source project stays in a private repository.',
     aiDirectedNote:
       'Claude Code, OpenAI Codex, and Unity MCP were used to unify the Activity 1–8 UI builders, narration wiring, and scene QA scans, with all scenes and fixes reviewed and verified by the developer.',
   },

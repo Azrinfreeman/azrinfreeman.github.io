@@ -1,10 +1,10 @@
 [
   {
-    "repoKey": "microfun",
-    "repoName": "MicroFun",
-    "id": "microfun",
-    "title": "MicroFun",
-    "tagline": "Bahasa Melayu primary-school science learning game in Unity 6 covering microorganisms across 8 interactive activity modules, 15 3D organism exhibits, and Malay narration.",
+    "repoKey": "microfun-demo",
+    "repoName": "microfun-demo",
+    "id": "microfun-demo",
+    "title": "Microfun Demo",
+    "tagline": "Playable WebGL demo of MicroFun — a Bahasa Melayu primary-school science learning game in Unity 6.",
     "category": "edtech",
     "featuredInReel": false,
     "durationBadge": "4 Shots",
@@ -28,28 +28,18 @@
       }
     ],
     "stack": [
-      "Unity 6",
-      "C#",
-      "URP",
-      "uGUI",
-      "TextMeshPro",
-      "Input System"
+      "HTML"
     ],
-    "problem": "Malaysian primary science pupils studying microorganisms needed an interactive Bahasa Melayu learning app that combines microscopy exploration, growth conditions, everyday uses, and harmful effects beyond static worksheets.",
-    "solution": "Built an 8-module educational app in Unity 6 across 41 scenes, pairing illustrated lessons and 15 rotatable 3D organism exhibits with drag-and-drop experiments, a mind-map puzzle, Malay voice-over narration, and randomized quizzes.",
+    "problem": "Playable browser build of MicroFun, a Bahasa Melayu primary-school science learning game built with Unity 6 covering microorganisms across 8 activity modules, 15 interactive 3D organism exhibits, and Malay narration.",
+    "solution": "Playable WebGL demo of MicroFun — a Bahasa Melayu primary-school science learning game in Unity 6.",
     "highlights": [
-      "Eight structured activity modules covering microorganism types, life processes, growth factors, real-world uses, harmful effects, and a mind-map synthesis exercise.",
-      "15 interactive 3D organism exhibits across fungi, bacteria, algae, protozoa, and viruses with rotation controls and Malay fact cards.",
-      "10 quiz scenes featuring shuffled answer options, per-question Malay audio narration, and progress indicators.",
-      "Editor UI-builder and consistency-scanner pipeline keeping navigation, cards, and motion uniform across all 41 build scenes."
+      "Live demo: https://azrinfreeman.github.io/microfun-demo/",
+      "Note: This repository serves only the compiled WebGL demo build. The full Unity source project stays in a private repository."
     ],
-    "repoUrl": "https://github.com/Azrinfreeman/MicroFun",
-    "liveUrl": "https://azrinfreeman.github.io/MicroFun/",
-    "liveLabel": "Play Web Demo",
-    "embedType": "unity",
-    "mobileOk": false,
-    "primaryLanguage": "C#",
-    "updatedAt": "2026-12-14T21:16:18Z"
+    "repoUrl": "https://github.com/Azrinfreeman/microfun-demo",
+    "liveUrl": "https://azrinfreeman.github.io/microfun-demo/",
+    "primaryLanguage": "HTML",
+    "updatedAt": "2026-12-15T02:00:07Z"
   },
   {
     "repoKey": "gbm-tracing-demo",
