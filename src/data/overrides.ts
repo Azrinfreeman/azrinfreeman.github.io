@@ -886,6 +886,10 @@ export const MANUAL_PROJECTS: ManualProject[] = [
       'Form 1 3D virtual science laboratory in Unity 6 with 8 guided experiments, bilingual Malay/English narration, practical report export, and PHP/MySQL progress sync.',
     category: 'edtech',
     durationBadge: '5 Shots',
+    liveUrl: 'https://azrinfreeman.github.io/e-lab-prime-demo/',
+    liveLabel: 'Play Web Demo',
+    embedType: 'unity',
+    mobileOk: false,
     posterUrl: '/media/posters/e-lab-prime-poster.webp',
     gallery: [
       {
@@ -922,7 +926,7 @@ export const MANUAL_PROJECTS: ManualProject[] = [
       'Native Unity Canvas Teacher and Administrator workspace with class codes, student progress inspection, and audit logs.',
     ],
     disclosureNote:
-      'Built in Unity 6 with a dedicated PHP/MySQL backend. Student account sync is deployed on a private API host; the in-Unity Teacher/Admin server package is implemented and verified locally pending remote deployment. An earlier 11-scene prototype repository is public on GitHub, while the full updated project and client branding remain private.',
+      'Built in Unity 6 with a dedicated PHP/MySQL backend; the full updated source code remains private while the public WebGL demo serves only the compiled offline guest build (server sign-in and staff sync disabled; progress stays in your browser). Student account sync is deployed on a private API host; the in-Unity Teacher/Admin server package is implemented and verified locally pending remote deployment.',
     aiDirectedNote:
       'Claude Code, OpenAI Codex, and Unity MCP were used to unify the Friendly Science UI theme, bilingual narration wiring, report export, and backend/staff QA suites, with all scenes and changes reviewed and verified by the developer.',
   },
