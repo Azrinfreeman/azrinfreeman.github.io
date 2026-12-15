@@ -98,6 +98,7 @@ interface RawSyncedProject {
   solution: string;
   highlights: string[];
   disclosureNote?: string;
+  aiDirectedNote?: string;
   repoUrl?: string;
   releaseUrl?: string;
   releaseTag?: string;
@@ -111,10 +112,20 @@ interface RawSyncedProject {
 }
 
 function buildMergedProjects(): ProjectItem[] {
-  const rawList = [
-    ...((generatedProjects as RawSyncedProject[]) || []),
-    ...MANUAL_PROJECTS,
-  ];
+  // Keep manual entries authoritative if a matching GitHub repo is later tagged "portfolio".
+  const manualKeys = new Set<string>();
+  for (const item of MANUAL_PROJECTS) {
+    manualKeys.add((item.repoKey || item.repoName || item.id).toLowerCase());
+    manualKeys.add(item.id.toLowerCase());
+  }
+
+  const syncedList = ((generatedProjects as RawSyncedProject[]) || []).filter((raw) => {
+    const key = (raw.repoKey || raw.repoName || raw.id).toLowerCase();
+    const id = raw.id.toLowerCase();
+    return !manualKeys.has(key) && !manualKeys.has(id);
+  });
+
+  const rawList = [...syncedList, ...MANUAL_PROJECTS];
 
   const merged = rawList.map((raw): ProjectItem & { _repoKey: string } => {
     const key = (raw.repoKey || raw.repoName || raw.id).toLowerCase();
@@ -150,13 +161,13 @@ function buildMergedProjects(): ProjectItem[] {
       solution: ov.solution ?? raw.solution,
       highlights: ov.highlights ?? raw.highlights,
       disclosureNote: ov.disclosureNote ?? raw.disclosureNote,
-      aiDirectedNote: ov.aiDirectedNote,
+      aiDirectedNote: ov.aiDirectedNote ?? raw.aiDirectedNote,
       repoUrl: raw.repoUrl,
       releaseUrl: raw.releaseUrl ?? ov.releaseUrl,
       releaseTag: raw.releaseTag ?? ov.releaseTag,
       liveUrl: ov.liveUrl ?? raw.liveUrl,
       liveLabel: ov.liveLabel ?? raw.liveLabel,
-      extraLinks: ov.extraLinks,
+      extraLinks: ov.extraLinks ?? raw.extraLinks,
       embedType: ov.embedType ?? raw.embedType,
       mobileOk: ov.mobileOk ?? raw.mobileOk,
       primaryLanguage: raw.primaryLanguage,

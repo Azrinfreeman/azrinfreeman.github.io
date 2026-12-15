@@ -549,38 +549,45 @@ export function ProjectModal({
           </Callout.Root>
         ) : null}
 
-        <Separator size="4" my="4" />
+        {(project.repoUrl ||
+          project.releaseUrl ||
+          (project.liveUrl && !(inlinePreview && project.embedType)) ||
+          Boolean(project.extraLinks?.length)) ? (
+          <>
+            <Separator size="4" my="4" />
 
-        <Flex wrap="wrap" align="center" gap="3">
-          {project.repoUrl ? (
-            <Button asChild size="2">
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                {project.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'}
-              </a>
-            </Button>
-          ) : null}
-          {project.releaseUrl ? (
-            <Button asChild size="2" variant="soft">
-              <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
-                Release {project.releaseTag}
-              </a>
-            </Button>
-          ) : null}
-          {project.liveUrl && !(inlinePreview && project.embedType) ? (
-            <Button asChild size="2" variant={project.repoUrl ? 'soft' : undefined}>
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                {project.liveLabel ?? 'Project page'}
-              </a>
-            </Button>
-          ) : null}
-          {project.extraLinks?.map((link) => (
-            <Button key={link.url} asChild size="2" variant="soft">
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            </Button>
-          ))}
-        </Flex>
+            <Flex wrap="wrap" align="center" gap="3">
+              {project.repoUrl ? (
+                <Button asChild size="2">
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                    {project.id === 'talentlink-job-portal-demo' ? 'Demo source' : 'GitHub source'}
+                  </a>
+                </Button>
+              ) : null}
+              {project.releaseUrl ? (
+                <Button asChild size="2" variant="soft">
+                  <a href={project.releaseUrl} target="_blank" rel="noopener noreferrer">
+                    Release {project.releaseTag}
+                  </a>
+                </Button>
+              ) : null}
+              {project.liveUrl && !(inlinePreview && project.embedType) ? (
+                <Button asChild size="2" variant={project.repoUrl ? 'soft' : undefined}>
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {project.liveLabel ?? 'Project page'}
+                  </a>
+                </Button>
+              ) : null}
+              {project.extraLinks?.map((link) => (
+                <Button key={link.url} asChild size="2" variant="soft">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </Button>
+              ))}
+            </Flex>
+          </>
+        ) : null}
         {inlinePreview && (
           <>
             <Separator size="4" my="4" />

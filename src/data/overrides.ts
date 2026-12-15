@@ -23,7 +23,7 @@ export const CATEGORY_LABELS: Record<Exclude<ProjectCategory, 'all'>, string> = 
 export const SELECTED_WORK = [
   'evergreen-ai-virtual-lab',
   'brainey-my',
-  'hopboard',
+  'e-lab-prime',
   'monster-rush',
   'microfun',
 ];
