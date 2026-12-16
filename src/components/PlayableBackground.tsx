@@ -1,3 +1,4 @@
+import { srcSetFor } from '../data/imageCopies';
 import { useState, type PointerEvent } from 'react';
 import {
   ArrowRightIcon, CheckIcon, ChevronRightIcon, CopyIcon, EnvelopeClosedIcon, GitHubLogoIcon, LinkedInLogoIcon,
@@ -92,7 +93,7 @@ export function PlayableBackground({ onStudy }: BackgroundProps) {
                 <p>{role.detail}</p>
                 {example && (
                   <button className="role-example" data-cursor="view" onClick={(event) => onStudy(example, event.currentTarget)}>
-                    {thumbnail && <img src={thumbnail} loading="lazy" alt="" />}
+                    {thumbnail && <img srcSet={srcSetFor(thumbnail)} sizes="(max-width: 700px) 70px, 104px" src={thumbnail} loading="lazy" alt="" />}
                     <span>{example.title} <small>View case study</small></span>
                     <ArrowRightIcon aria-hidden="true" />
                   </button>
