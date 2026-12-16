@@ -49,13 +49,18 @@ export function useScrollReveal() {
           }
           observer?.unobserve(entry.target);
           entry.target.removeAttribute('data-reveal');
+          if (entry.boundingClientRect.bottom <= 0) {
+            continue;
+          }
           // A one-off animation leaves no filter or transition behind on the element.
           entry.target.animate(
             [{ opacity: 0, filter: 'blur(8px)', translate: '0 12px' }, {}],
             { duration: 600, easing: 'cubic-bezier(.2, .7, .2, 1)' },
           );
         }
-      });
+        // The top margin counts anything already scrolled past, so a jump or a fast flick
+        // can't leave sections hidden above the screen.
+      }, { rootMargin: '100000px 0px 0px' });
       for (const element of document.querySelectorAll(targets)) {
         if (element.getBoundingClientRect().top > window.innerHeight) {
           element.setAttribute('data-reveal', '');

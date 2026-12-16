@@ -1,17 +1,18 @@
 /* Page shell for the Senja homepage: glass header, section map, section tints, dock. */
 
-/* Section tints. The body carries the colour so it can crossfade. */
-html[data-look="senja"] body { --page-tint: var(--senja-bg); background-color: var(--page-tint); }
-html.light[data-look="senja"] body[data-tint="santan"] { --page-tint: #fbf5e9; }
-html.light[data-look="senja"] body[data-tint="pandan"] { --page-tint: #dff3e8; }
-html.light[data-look="senja"] body[data-tint="kunyit"] { --page-tint: #fff3d6; }
-html.light[data-look="senja"] body[data-tint="blush"] { --page-tint: #fbe1ea; }
-html.light[data-look="senja"] body[data-tint="krim"] { --page-tint: #f7efe0; }
-html.dark[data-look="senja"] body[data-tint="krim"] { --page-tint: #241d19; }
-html.dark[data-look="senja"] body[data-tint="blush"] { --page-tint: #2c1620; }
-html.dark[data-look="senja"] body[data-tint="santan"] { --page-tint: #241a22; }
-html.dark[data-look="senja"] body[data-tint="pandan"] { --page-tint: #13261e; }
-html.dark[data-look="senja"] body[data-tint="kunyit"] { --page-tint: #2a2114; }
+/* Section tints. The body carries the colour so it can crossfade. Keep it out of a custom
+   property: those inherit, so every tint change would restyle the whole page mid-scroll. */
+html[data-look="senja"] body { background-color: var(--senja-bg); }
+html.light[data-look="senja"] body[data-tint="santan"] { background-color: #fbf5e9; }
+html.light[data-look="senja"] body[data-tint="pandan"] { background-color: #dff3e8; }
+html.light[data-look="senja"] body[data-tint="kunyit"] { background-color: #fff3d6; }
+html.light[data-look="senja"] body[data-tint="blush"] { background-color: #fbe1ea; }
+html.light[data-look="senja"] body[data-tint="krim"] { background-color: #f7efe0; }
+html.dark[data-look="senja"] body[data-tint="krim"] { background-color: #241d19; }
+html.dark[data-look="senja"] body[data-tint="blush"] { background-color: #2c1620; }
+html.dark[data-look="senja"] body[data-tint="santan"] { background-color: #241a22; }
+html.dark[data-look="senja"] body[data-tint="pandan"] { background-color: #13261e; }
+html.dark[data-look="senja"] body[data-tint="kunyit"] { background-color: #2a2114; }
 html[data-look="senja"] #root > .radix-themes { background-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-look="senja"] body { transition: background-color 600ms ease; }
