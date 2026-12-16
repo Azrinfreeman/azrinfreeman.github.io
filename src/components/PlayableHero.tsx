@@ -528,7 +528,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
                   <h2 aria-live="polite">{mobileGame.title}</h2>
                   <p>{MOBILE_GAME_HERO.summary}</p>
                   <div className="actions mobile-game">
-                    <button className="primary" aria-label={`Play ${mobileGame.title} here`}
+                    <button className="primary" aria-label={`Play here: ${mobileGame.title}`}
                       onClick={(event) => start(mobileGame, event.currentTarget, 'hero')}>
                       <PlayIcon /> Play here
                     </button>

@@ -329,7 +329,7 @@ export function PlayableCatalogue({
                 <div className="catalogue-actions">
                   {launchable && (
                     <button className="launch" hidden={running} onClick={(event) => start(project, event.currentTarget)}
-                      aria-label={`${game ? 'Play' : 'Try'} ${project.title} here`}>
+                      aria-label={`${game ? 'Play' : 'Try'} here: ${project.title}`}>
                       <PlayIcon /> {game ? 'Play here' : 'Try here'}
                     </button>
                   )}
