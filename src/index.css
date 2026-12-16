@@ -1,7 +1,18 @@
 @import "@fontsource-variable/ibm-plex-sans";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
-@import "@radix-ui/themes/styles.css";
+/* Only the Radix palettes this site uses. A new accent, gray or `color` prop needs its file added here. */
+@import "@radix-ui/themes/tokens/colors/gray.css";
+@import "@radix-ui/themes/tokens/colors/mauve.css";
+@import "@radix-ui/themes/tokens/colors/sage.css";
+@import "@radix-ui/themes/tokens/colors/amber.css";
+@import "@radix-ui/themes/tokens/colors/crimson.css";
+@import "@radix-ui/themes/tokens/colors/teal.css";
+@import "@radix-ui/themes/tokens/colors/red.css";
+@import "@radix-ui/themes/tokens/colors/green.css";
+@import "@radix-ui/themes/tokens/base.css";
+@import "@radix-ui/themes/components.css";
+@import "@radix-ui/themes/utilities.css";
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

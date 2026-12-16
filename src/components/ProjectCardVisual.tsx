@@ -1,3 +1,4 @@
+import { srcSetFor } from '../data/imageCopies';
 import { Flex } from '@radix-ui/themes';
 import type { ProjectItem } from '../types';
 
@@ -33,6 +34,8 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
 
   return (
     <img
+      srcSet={srcSetFor(project.posterUrl)}
+      sizes="(max-width: 600px) calc(100vw - 53px), (max-width: 1100px) 100vw, 620px"
       src={project.posterUrl}
       alt=""
       loading="lazy"
