@@ -6,7 +6,7 @@ const tints = [
   ['process', 'krim'],
   ['experience', 'kunyit'],
   ['about', 'blush'],
-  ['testimonials', 'pandan'],
+  ['how-i-work', 'pandan'],
 ] as const;
 
 /** Marks <body> with the tint of the section being read. shell.css maps it to a colour. */

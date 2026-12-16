@@ -1,7 +1,6 @@
 import type { MouseEvent } from 'react';
 import { useSectionNav } from '../hooks/useSectionNav';
 import { Ketupat } from './motifs/Ketupat';
-import { hasTestimonials } from './PlayableProcess';
 
 const sections: [string, string][] = [
   ['featured', 'Featured'],
@@ -10,11 +9,9 @@ const sections: [string, string][] = [
   ['process', 'How I build'],
   ['experience', 'Experience'],
   ['about', 'About'],
+  ['how-i-work', 'How I work'],
+  ['contact', 'Contact'],
 ];
-if (hasTestimonials) {
-  sections.push(['testimonials', 'Kind words']);
-}
-sections.push(['contact', 'Contact']);
 
 interface SectionMapProps {
   onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void;

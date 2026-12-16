@@ -1,12 +1,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon } from '@radix-ui/react-icons';
-import { PROCESS_STEPS, TESTIMONIALS, TESTIMONIAL_DRAFTS } from '../data/portfolio';
+import { OPINIONS, PROCESS_STEPS } from '../data/portfolio';
 import { Ketupat } from './motifs/Ketupat';
-
-// Drafts show in `npm run dev` only. Production builds drop them from the bundle.
-const quotes = import.meta.env.DEV && TESTIMONIALS.length === 0 ? TESTIMONIAL_DRAFTS : TESTIMONIALS;
-
-export const hasTestimonials = quotes.length > 0;
 
 export function HowIBuild() {
   return (
@@ -26,14 +21,10 @@ export function HowIBuild() {
   );
 }
 
-export function TestimonialsStack() {
+export function HowIWork() {
   const [index, setIndex] = useState(0);
-  if (!hasTestimonials) {
-    return null;
-  }
-
   function move(by: number) {
-    setIndex((index + by + quotes.length) % quotes.length);
+    setIndex((index + by + OPINIONS.length) % OPINIONS.length);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -50,32 +41,25 @@ export function TestimonialsStack() {
   }
 
   return (
-    <section className="kind-words" id="testimonials" tabIndex={-1} aria-labelledby="testimonials-title"
+    <section className="kind-words" id="how-i-work" tabIndex={-1} aria-labelledby="how-i-work-title"
       aria-roledescription="carousel" onKeyDown={onKeyDown}>
-      <h2 id="testimonials-title">Kind words</h2>
-      {import.meta.env.DEV && TESTIMONIALS.length === 0 && (
-        <p className="draft-note">Draft quotes. Only visible on your computer until real ones are added.</p>
-      )}
+      <h2 id="how-i-work-title">How I work</h2>
       <div className="paper">
         <div className="paper-stack" aria-live="polite">
-          {quotes.map((item, position) => (
-            <figure key={item.id} data-active={position === index}>
-              <blockquote><p>{item.quote}</p></blockquote>
-              <figcaption>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
-              </figcaption>
-            </figure>
+          {OPINIONS.map((text, position) => (
+            <div className="opinion" key={text} data-active={position === index}>
+              <p>{text}</p>
+            </div>
           ))}
         </div>
       </div>
-      {quotes.length > 1 && (
+      {OPINIONS.length > 1 && (
         <div className="paper-controls">
-          <button className="glass" onClick={() => move(-1)} aria-label="Previous quote">
+          <button className="glass" onClick={() => move(-1)} aria-label="Previous opinion">
             <ArrowLeftIcon aria-hidden="true" />
           </button>
-          <span>{index + 1} / {quotes.length}</span>
-          <button className="glass" onClick={() => move(1)} aria-label="Next quote">
+          <span>{index + 1} / {OPINIONS.length}</span>
+          <button className="glass" onClick={() => move(1)} aria-label="Next opinion">
             <ArrowRightIcon aria-hidden="true" />
           </button>
         </div>
