@@ -208,6 +208,57 @@ export const COMMERCIAL_HIGHLIGHTS: CommercialHighlightItem[] = [
   },
 ];
 
+export const PROCESS_STEPS = [
+  {
+    title: 'Figure out the actual problem',
+    body: 'Before I open Unity or write a migration, I want to know who’s going to use it, what’s annoying them today, and what really has to be in v1. A 20-minute chat here can save a week later.',
+  },
+  {
+    title: 'Get something clickable early',
+    body: 'I put a rough build together fast, on a real phone or a staging server. It’s much easier to tell me “no, not like that” when you can tap it.',
+  },
+  {
+    title: 'Do the boring parts properly',
+    body: 'Auth, payment webhooks, offline mode, database indexes. Nobody screenshots this stuff, but it’s what breaks after launch. I also try to write it so the next dev doesn’t hate me.',
+  },
+  {
+    title: 'Ship it and stay around',
+    body: 'Store release, server deploy, a short handover doc for your team, whatever it needs to run without me. And if something breaks the week after, you can still message me.',
+  },
+];
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+}
+
+// Real, approved quotes only. The Kind words section stays hidden while this is empty.
+export const TESTIMONIALS: Testimonial[] = [];
+
+// Made-up placeholders for previewing the layout in `npm run dev`. Never shown in a build.
+export const TESTIMONIAL_DRAFTS: Testimonial[] = [
+  {
+    id: 'draft-hanana',
+    quote: 'Azrin didn’t just hand over a Unity build and call it a day. When our test tablets lagged on the Malay voice-over scenes, he stripped it down, made it work offline, and got the APK ready before the school term started.',
+    name: '[Name]',
+    role: '[Role], Hanana Academy',
+  },
+  {
+    id: 'draft-iktisass',
+    quote: 'We already had a Laravel web system and needed a mobile app without rebuilding everything from scratch. He wired the REST API cleanly, handled the admin roles properly, and actually flagged edge cases we hadn’t thought of.',
+    name: '[Name]',
+    role: 'Project Lead, IKTISASS',
+  },
+  {
+    id: 'draft-techies',
+    quote: 'Most devs we talked to either knew Unity or knew backend, not both. Azrin built the 3D lab activities and the PHP progress tracking together, which saved us weeks of back-and-forth.',
+    name: '[Name]',
+    role: 'Client / Researcher, Techies Inc',
+  },
+];
+
 export const STACK_GROUPS = [
   {
     label: 'Backend & APIs',

@@ -1,0 +1,203 @@
+/* Page shell for the Senja homepage: glass header, section map, section tints, dock. */
+
+/* Section tints. The body carries the colour so it can crossfade. */
+html[data-look="senja"] body { --page-tint: var(--senja-bg); background-color: var(--page-tint); }
+html.light[data-look="senja"] body[data-tint="santan"] { --page-tint: #fbf5e9; }
+html.light[data-look="senja"] body[data-tint="pandan"] { --page-tint: #dff3e8; }
+html.light[data-look="senja"] body[data-tint="kunyit"] { --page-tint: #fff3d6; }
+html.light[data-look="senja"] body[data-tint="blush"] { --page-tint: #fbe1ea; }
+html.light[data-look="senja"] body[data-tint="krim"] { --page-tint: #f7efe0; }
+html.dark[data-look="senja"] body[data-tint="krim"] { --page-tint: #241d19; }
+html.dark[data-look="senja"] body[data-tint="blush"] { --page-tint: #2c1620; }
+html.dark[data-look="senja"] body[data-tint="santan"] { --page-tint: #241a22; }
+html.dark[data-look="senja"] body[data-tint="pandan"] { --page-tint: #13261e; }
+html.dark[data-look="senja"] body[data-tint="kunyit"] { --page-tint: #2a2114; }
+html[data-look="senja"] #root > .radix-themes { background-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-look="senja"] body { transition: background-color 600ms ease; }
+}
+
+/* Header: a full-width glass bar. */
+html[data-look="senja"] .playable.portfolio-header.glass {
+  border-width: 0 0 1px;
+}
+html[data-look="senja"] .portfolio-header header { border-bottom: 0; }
+html[data-look="senja"] .portfolio-header nav :is(a, button) {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html[data-look="senja"] .playable header > button.glass {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border);
+}
+
+@media (min-width: 1080px) and (max-width: 1279px) {
+  html[data-look="senja"] .portfolio-header header { width: 94%; gap: 12px; }
+  html[data-look="senja"] .portfolio-header nav { gap: 14px; }
+  html[data-look="senja"] .portfolio-header nav :is(a, button) { font-size: 11.5px; letter-spacing: .06em; }
+  html[data-look="senja"] .playable header .identity { font-size: 19px; }
+}
+
+/* Below the desktop breakpoint the nav row becomes a scrolling strip of glass chips. */
+@media (max-width: 1079px) {
+  html[data-look="senja"] .portfolio-header nav {
+    justify-content: safe center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 4px 8px;
+  }
+  html[data-look="senja"] .portfolio-header nav :is(a, button) {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding-inline: 14px;
+    font-size: 11.5px;
+    letter-spacing: .07em;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--senja-line);
+    background: color-mix(in srgb, var(--senja-surface) 62%, transparent);
+    text-decoration: none;
+  }
+  html[data-look="senja"] .portfolio-header nav :is(a, button):focus-visible { outline-offset: 1px; }
+  html[data-look="senja"] .portfolio-header nav a::after { display: none; }
+  html[data-look="senja"] .portfolio-header nav a[aria-current] {
+    color: var(--yard);
+    background: var(--lamp);
+    border-color: transparent;
+  }
+  html[data-look="senja"]:has(.portfolio-header[data-playing="false"]) { scroll-padding-top: 120px; }
+}
+@media (max-width: 1079px) and (max-height: 500px) {
+  html[data-look="senja"]:has(.portfolio-header[data-playing="false"]) { scroll-padding-top: 12px; }
+}
+
+/* Section map. */
+.section-map { display: none; }
+@media (min-width: 1100px) {
+  html[data-look="senja"] .senja-body {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    padding-left: max(20px, calc((100% - 1500px) / 2));
+  }
+  html[data-look="senja"] .section-map {
+    display: block;
+    padding-top: 64px;
+  }
+  html[data-look="senja"] .section-map nav {
+    position: sticky;
+    top: 92px;
+    padding: 18px 10px 10px;
+    border-radius: var(--r-lg);
+    color: var(--senja-ink);
+  }
+  .section-map p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px 10px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--senja-muted);
+  }
+  .section-map .ketupat { width: 18px; height: 22px; }
+  .section-map ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .section-map a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: var(--r-md);
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .section-map a span {
+    font: 11px "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--senja-muted);
+  }
+  .section-map a:hover { background: color-mix(in srgb, var(--senja-accent) 8%, transparent); }
+  .section-map a:focus-visible { outline: 2px solid var(--senja-accent); outline-offset: 1px; }
+  .section-map a[aria-current] {
+    background: color-mix(in srgb, var(--senja-accent) 14%, transparent);
+    font-weight: 650;
+  }
+  .section-map a[aria-current] span { color: var(--senja-accent); }
+}
+
+/* Back-to-top dock. */
+.back-to-top {
+  position: fixed;
+  z-index: 3;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--r-pill);
+  color: var(--senja-ink);
+  text-decoration: none;
+}
+html[data-look="senja"] .back-to-top .glass { border-radius: var(--r-pill); }
+.back-to-top .label {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-to-top .medallion {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+}
+.back-to-top svg { width: 42px; height: 42px; }
+.back-to-top:focus-visible { outline: 3px solid var(--senja-accent); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .back-to-top .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .back-to-top .medallion { width: 48px; height: 48px; }
+  .back-to-top svg { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top svg { transition: rotate 260ms ease; }
+  .back-to-top:is(:hover, :focus-visible) svg { rotate: -12deg; }
+}
+
+/* One header row on phones: the sky and sound buttons leave no room for the Résumé label. */
+@media (max-width: 560px) {
+  html[data-look="senja"] .playable-page .portfolio-header header { width: 94%; column-gap: 6px; }
+  html[data-look="senja"] .playable-page .portfolio-header .identity { font-size: 16px; gap: 6px; min-width: 0; }
+  html[data-look="senja"] .playable-page .portfolio-header header .resume {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  html[data-look="senja"] .playable-page .portfolio-header header .resume svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+}

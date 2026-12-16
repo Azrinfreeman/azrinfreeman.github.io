@@ -315,12 +315,13 @@ export function PlayableCatalogue({
             <article key={project.id} data-row={project.id}>
               <div className="catalogue-row">
                 {project.posterUrl && (
-                  <button className="catalogue-art" aria-label={`View ${project.title} case study`}
+                  <button className="catalogue-art" data-cursor="view" aria-label={`View ${project.title} case study`}
                     onClick={(event) => onDetails(project, event.currentTarget, false)}>
                     <ProjectCardVisual project={project} />
                   </button>
                 )}
                 <div className="catalogue-description">
+                  {!archive && <p className="catalogue-kind">{project.categoryLabel}</p>}
                   <h3>{project.title}</h3>
                   <small className="catalogue-meta">{formatProjectMeta(project, wide)}</small>
                   <p>{story?.summary ?? project.tagline}</p>
