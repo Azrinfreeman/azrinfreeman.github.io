@@ -1,3 +1,5 @@
+> Superseded by [kampung-glass-redesign.md](kampung-glass-redesign.md) (2026-12-16).
+
 # Portfolio redesign: type, colour, copy, layout and motion
 
 Goal: remove the "AI-made" look (Fraunces + DM Sans, cream/peach blobs, pill chrome, templated copy) and add restrained, purposeful motion. Every real fact, URL, rate and disclosure stays as it is.

@@ -1,0 +1,176 @@
+/* Dusk bookends for the Senja homepage: the hero and the contact section. */
+
+html[data-look="senja"] .playable:is(.hero, .contact-dusk) {
+  --yard: var(--manggis-900);
+  --paper: var(--santan-50);
+  --lamp: var(--pelita-400);
+  --muted: #e6cddd;
+  --line: rgb(255 255 255 / .24);
+  --glass-tint: #2b0f2e;
+  --glass-opacity: 48%;
+  --glass-border: rgb(255 255 255 / .16);
+  --glass-highlight: rgb(255 255 255 / .2);
+  --glass-specular: rgb(255 255 255 / .1);
+  --glass-shadow: rgb(10 2 12 / .6);
+  overflow: clip;
+  background-color: var(--yard);
+}
+/* Text crosses these gradients, so the lightest stop stays dark enough for gold on top (4.5:1). */
+html[data-look="senja"] .playable.hero {
+  background-image: radial-gradient(125% 110% at 12% -10%, #8f2a1d 0%, #76203c 34%, #4d1742 62%, #2b0f2e 90%);
+}
+html.dark[data-look="senja"] .playable.hero {
+  background-image: radial-gradient(125% 110% at 12% -10%, #5f1c1a 0%, #47142f 36%, #2b0f2e 66%, #17071a 100%);
+}
+html[data-look="senja"] .playable.contact-dusk {
+  background-image: radial-gradient(130% 115% at 68% -15%, #8f2a1d 0%, #721f3d 34%, #481541 64%, #240c27 96%);
+}
+html.dark[data-look="senja"] .playable.contact-dusk {
+  background-image: radial-gradient(130% 115% at 68% -15%, #5f1c1a 0%, #431330 38%, #260d29 70%, #15061a 100%);
+}
+
+.songket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: #f5b53d;
+  opacity: .07;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent 88%);
+  mask-image: linear-gradient(#000 20%, transparent 88%);
+}
+
+/* Both bookends are dusk in both themes; daylight gets a warmer village. */
+html.light[data-look="senja"] .playable:is(.hero, .contact-dusk) .yard-art {
+  --windows: var(--kunyit-300);
+  --far-hill: #7c2b50;
+  --near-hill: #571b46;
+  --water: #6b244a;
+  --glint: var(--pelita-400);
+  color: #1d0720;
+}
+
+html[data-look="senja"] .hero h1 { font-weight: 400; }
+html[data-look="senja"] .hero h1 b { font-weight: 750; }
+
+html[data-look="senja"] .hero .showcase.glass {
+  border-radius: var(--r-xl);
+  padding: 8px 20px 12px;
+}
+html[data-look="senja"] .hero .feature.expanded .showcase.glass { padding: 12px; }
+@media (max-width: 680px) {
+  html[data-look="senja"] .hero .showcase.glass { border-radius: var(--r-lg); padding: 4px 12px 10px; }
+}
+
+html[data-look="senja"] .hero .intro-links a:first-child {
+  background: rgb(255 255 255 / .08);
+}
+
+/* Contact. */
+.contact-dusk .contact-content {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+  padding: clamp(64px, 9vw, 128px) 0 max(150px, 19vw);
+}
+.contact-dusk h2.contact-headline {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.contact-dusk .contact-headline span {
+  display: block;
+  font-weight: 400;
+  color: var(--lamp);
+}
+.contact-dusk .contact-address {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+html[data-look="senja"] .playable .contact-pills :is(a, button) {
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: var(--r-pill);
+}
+html[data-look="senja"] .playable .contact-pills .gold {
+  background: var(--pelita-400);
+  color: var(--manggis-900);
+  font-weight: 650;
+}
+html[data-look="senja"] .playable .contact-pills .gold:hover { background: var(--santan-50); }
+html[data-look="senja"] .playable .contact-pills .glass:hover { border-color: var(--lamp); }
+.contact-dusk .copy-status {
+  display: block;
+  min-height: 1.5em;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.contact-dusk nav.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  order: 0;
+  width: auto;
+  gap: 0 24px;
+  margin-top: 18px;
+  font-size: inherit;
+}
+.contact-dusk .contact-links a { text-decoration: underline; text-underline-offset: 4px; }
+.contact-dusk .contact-sign {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.contact-dusk .yard-art { --windows: var(--pelita-400); }
+.contact-dusk:has(.contact-pills :is(:hover, :focus-visible)) .yard-art { --windows: #fff3c9; }
+@media (max-width: 680px) {
+  .contact-dusk .contact-content { padding-bottom: 40vw; }
+  .contact-dusk .yard-art { width: 200%; height: 31vw; }
+}
+
+/* Petang: a warmer ember sky between day and night. */
+html.dark[data-look="senja"] .playable.hero[data-sky="petang"] {
+  --yard: #3a1420;
+  background:
+    radial-gradient(120% 90% at 18% 100%, rgb(226 85 45 / .55), transparent 62%),
+    linear-gradient(175deg, var(--manggis-900), #4d1a22);
+}
+html.dark[data-look="senja"] .playable.hero[data-sky="petang"] .yard-art {
+  --windows: #ffd594;
+  --far-hill: #6b2a2c;
+  --near-hill: #4a1b23;
+  --water: #55222a;
+  --glint: #f0a160;
+  --sun-core: #f39a5b;
+  --sun-halo: #e8844c;
+  color: #1f0b12;
+}
+
+html[data-look="senja"] .playable.hero {
+  --playable-action: var(--pelita-400);
+  --playable-action-hover: var(--santan-50);
+  --playable-ink: var(--manggis-900);
+}
+html[data-look="senja"] .playable.hero button.primary {
+  background: var(--playable-action);
+  color: var(--playable-ink);
+}
+html[data-look="senja"] .playable.hero button.primary:hover { background: var(--playable-action-hover); }

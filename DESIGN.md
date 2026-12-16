@@ -2,9 +2,50 @@
 
 Implemented with **Radix UI Themes (`@radix-ui/themes`)** and **`@radix-ui/react-icons`**, documented in `docs/plans/radix-themes-revamp.md`.
 
+## Homepage look: Senja Kampung
+
+The production homepage (`/`, `PlayableHero`) uses the "kampung at dusk" look from
+[the glass redesign plan](docs/plans/kampung-glass-redesign.md). It is implemented in
+`src/styles/senja.css` and `src/styles/glass.css`, scoped to `html[data-look="senja"]`,
+which `PlayableHero` sets while mounted. `/hire/`, `?view=classic` and the Kampung
+viewer keep the teal and sage system described under "Theme & Colour".
+
+- **Palette:** mangosteen `#2b0f2e`, sunset ember `#e2552d`, oil-lamp gold `#f5b53d`,
+  turmeric `#ffd75e`, pandan `#1f7a55`, hibiscus `#d63a6a`, coconut cream `#fbf5e9`.
+  The action colour is deep hibiscus `#a91f4c` in daylight and oil-lamp gold at dusk.
+- **Radix:** crimson accent by day, amber at dusk, mauve gray, `radius="large"`,
+  translucent panels, with surface and accent overrides in `senja.css`.
+- **Type:** Plus Jakarta Sans Variable for UI and headings, Fraunces italic for the
+  wordmark and headline ampersand, IBM Plex Mono for code. Self-hosted.
+- **Shape:** `--r-sm` 10px, `--r-md` 16px, `--r-lg` 24px, `--r-xl` 32px, `--r-pill`.
+  Buttons and chips are pills, media is 16px or more.
+- **Glass:** use the `.glass` class on chrome only (header, menus, chips, docks, dialog
+  controls). Prose and project content stay on opaque surfaces. It turns opaque without
+  `backdrop-filter` or under `prefers-reduced-transparency`.
+- **Shell** (`src/styles/shell.css`): glass header, a sticky "On this page" map from
+  1100 px (`SectionMap`), header nav as scrolling chips below 1080 px, per-section page
+  tints on `<body>`, and a wau back-to-top dock that hides while a demo is open.
+- **Bookends** (`src/styles/bookends.css`): the hero and contact section are dusk
+  gradients with a faint songket lattice in both themes. Keep the lightest gradient stop
+  dark enough for `#f5b53d` text to reach 4.5:1.
+- **Projects** (`src/styles/cards.css`): selected work is opaque 24px-radius cards, with
+  the first one full width and the rest in two columns from 700 px. The archive keeps
+  ruled rows inside one card. Filters are glass pill chips. This replaces the selected
+  work row layout described under "Playable homepage".
+- **Process and Kind words** (`process.css`): How I build is four steps joined by the ijuk rope, vertical on mobile. Kind words is a stacked-paper carousel that renders only when `TESTIMONIALS` has approved quotes; drafts appear in dev only.
+- **Motion** (`motion.css`): elements that start below the screen fade in from a blur once (`useScrollReveal`); `KampungCursor` adds a dotted ring with LIHAT/BUKA labels for mouse users. Both are off under reduced motion, and the native cursor stays.
+- **Background** (`src/styles/background.css`): experience hangs on an ijuk rope with
+  ketupat nodes, three columns where there is room. Skills are tiles that flood from the
+  pointer on hover, followed by a tool marquee with a pause button (static under reduced
+  motion). About has a woven portrait ring and a bamboo ruler whose stats are computed
+  from the portfolio data. This replaces the experience and closing-portrait layout
+  described under "Playable homepage".
+- **Gradients** belong to the hero and contact bookends. **Scroll reveals** run only
+  under `prefers-reduced-motion: no-preference`. No hover scale on cards.
+
 ## Theme & Colour
 
-Configured once in `src/components/SiteTheme.tsx`:
+Used by `/hire/` and `?view=classic`. Configured in `src/components/SiteTheme.tsx`:
 
 ```tsx
 <Theme
@@ -32,7 +73,7 @@ Configured on `.radix-themes` in `src/index.css`:
 
 - **Docs Shell (`src/components/DocsShell.tsx`):** `56px` sticky top bar, `240px` sticky left sidebar (`md+`) with scroll-spy (`ScrollArea` + `Button`) collapsing to a Radix `Dialog` menu on mobile, and a `Container size="4"` content column.
 - **Stock Radix Primitives & Components:** `Box`, `Flex`, `Grid`, `Section`, `Container`, `Separator`, `Card`, `Inset`, `AspectRatio`, `Tabs`, `SegmentedControl`, `Select`, `RadioCards`, `TextArea`, `DataList`, `Table`, `Callout`, `Dialog`, `Avatar`, `Badge`, `Code`, `Button`, `IconButton`, and `Link`.
-- **Anti-slop rules:** No Tailwind utility clutter, no glassmorphism, no pill buttons everywhere, no gradient chrome, no hover scale transforms on cards/images, and no decorative entrance keyframes.
+- **Anti-slop rules:** No Tailwind utility clutter and no hover scale transforms on cards. Outside the Senja homepage look: no glassmorphism, no pill buttons, no gradient chrome and no decorative entrance keyframes.
 
 ## Dark / Light Mode Persistence
 
@@ -58,11 +99,11 @@ scene sits above the main section buttons and the résumé and Classic View
 links stay with the name. Landmark labels use the pelita amber as a
 border. The content drawer inherits the Radix portfolio theme.
 
-## Playable homepage preview
+## Playable homepage
 
-The development route `/?view=playable` uses a wide foliage masthead
-(`#212c25`), rice paper type (`#f1eedb`) and pelita amber actions
-(`#ecc27b`). IBM Plex Sans carries the introduction and media controls.
+Production serves `PlayableHero` at `/` (`/?view=playable` in development). Colours,
+type and radii come from the Senja look above; the foliage, teal and Plex Sans values
+mentioned below now apply only to `/hire/`. The layout notes still hold.
 Use an 8 px spacing rhythm, 44 px targets and a single expandable stage
 beside the introduction. The landscape marks the transition to the Radix
 catalogue. See the [playable portfolio plan](docs/plans/playable-portfolio.md).

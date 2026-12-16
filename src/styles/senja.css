@@ -1,0 +1,194 @@
+/*
+ * "Senja Kampung" look for the playable homepage.
+ * Everything is scoped to html[data-look="senja"], which only PlayableHero sets,
+ * because /hire/ shares playableHero.css and playableBackground.css and keeps the old look.
+ * See docs/plans/kampung-glass-redesign.md.
+ */
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "./glass.css";
+@import "./shell.css";
+@import "./bookends.css";
+@import "./cards.css";
+@import "./background.css";
+@import "./process.css";
+@import "./motion.css";
+
+html[data-look="senja"] {
+  --manggis-900: #2b0f2e;
+  --manggis-700: #5a1a4f;
+  --senja-500: #e2552d;
+  --pelita-400: #f5b53d;
+  --kunyit-300: #ffd75e;
+  --pandan-600: #1f7a55;
+  --bunga-raya-500: #d63a6a;
+  --bunga-raya-700: #a91f4c;
+  --santan-50: #fbf5e9;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Semantic roles, daylight. */
+  --senja-bg: var(--santan-50);
+  --senja-surface: #fffdf8;
+  --senja-ink: var(--manggis-900);
+  --senja-muted: #6d4e68;
+  --senja-line: #dcc5cd;
+  --senja-accent: var(--bunga-raya-700);
+
+  --glass-tint: #fffdf8;
+  --glass-opacity: 68%;
+  --glass-blur: 18px;
+  --glass-border: rgb(255 255 255 / .65);
+  --glass-highlight: rgb(255 255 255 / .55);
+  --glass-specular: rgb(255 255 255 / .38);
+  --glass-shadow: rgb(43 15 46 / .28);
+}
+
+html.dark[data-look="senja"] {
+  --senja-bg: #1d0b20;
+  --senja-surface: #341537;
+  --senja-ink: var(--santan-50);
+  --senja-muted: #d9bfd3;
+  --senja-line: #6b4068;
+  --senja-accent: var(--pelita-400);
+
+  --glass-tint: #341537;
+  --glass-opacity: 80%;
+  --glass-border: rgb(255 255 255 / .14);
+  --glass-highlight: rgb(255 255 255 / .18);
+  --glass-specular: rgb(255 255 255 / .08);
+  --glass-shadow: rgb(0 0 0 / .55);
+}
+
+/* Radix: fonts, surfaces and a radius scale that never drops below --r-sm. */
+html[data-look="senja"] .radix-themes {
+  --default-font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --heading-font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-background: var(--senja-bg);
+  --color-panel-solid: var(--senja-surface);
+  --color-panel-translucent: color-mix(in srgb, var(--senja-surface) 82%, transparent);
+  --radius-1: var(--r-sm);
+  --radius-2: var(--r-sm);
+  --radius-3: 12px;
+  --radius-4: var(--r-md);
+  --radius-5: var(--r-lg);
+  --radius-6: var(--r-xl);
+}
+
+
+/* Existing homepage tokens, remapped. */
+html[data-look="senja"] .playable {
+  --yard: var(--senja-bg);
+  --paper: var(--senja-ink);
+  --lamp: var(--senja-accent);
+  --muted: var(--senja-muted);
+  --line: var(--senja-line);
+}
+html[data-look="senja"] .catalogue {
+  --action: var(--senja-accent);
+  --ink: #fff;
+}
+html.dark[data-look="senja"] .catalogue { --ink: var(--manggis-900); }
+
+/* Village illustration. */
+html[data-look="senja"] .yard-art {
+  --windows: var(--pelita-400);
+  --far-hill: #4a1d47;
+  --near-hill: #6f2a58;
+  --water: #552150;
+  --glint: var(--senja-500);
+  color: #14051a;
+}
+html.light[data-look="senja"] .playable .yard-art {
+  --windows: var(--kunyit-300);
+  --far-hill: #f2cfd5;
+  --near-hill: #cf8ba3;
+  --water: #eabcc7;
+  --glint: var(--kunyit-300);
+  color: var(--manggis-700);
+}
+
+/* Media mattes. */
+html[data-look="senja"] :is(.playable video, .inline-demo .demo-poster, .media-matte, .hero .storyboard button) {
+  background-color: #1c0a1f;
+}
+html[data-look="senja"] .hero .storyboard button { box-shadow: 0 8px 16px rgb(43 15 46 / .2); }
+html[data-look="senja"] .hero .storyboard span {
+  background: linear-gradient(transparent, rgb(28 10 31 / .92));
+}
+
+/* Type. */
+html[data-look="senja"] .playable header .identity {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-style: italic;
+  font-weight: 650;
+}
+html[data-look="senja"] .hero h1 em { font-family: "Fraunces Variable", Georgia, serif; }
+
+/* Shape: pills for buttons and chips. */
+html[data-look="senja"] :is(
+  .skip-link,
+  .rt-Button:not(.rt-variant-ghost),
+  .hero .intro-links a:first-child,
+  .playable header .resume,
+  .playable button.primary,
+  .mobile-game a,
+  .catalogue header :is(button, select),
+  .catalogue .catalogue-actions :is(button, a),
+  .catalogue-player .primary,
+  .inline-demo button.return-demo
+) { border-radius: var(--r-pill); }
+html[data-look="senja"] :is(.playable header > button, .rt-IconButton) { border-radius: 50%; }
+/* Chips wrap to several lines on phones, where a full pill would clip the label. */
+@media (max-width: 600px) {
+  html[data-look="senja"] .case-study .study-chapters .rt-Button { border-radius: var(--r-md); }
+}
+
+/* Shape: media and panels. */
+html[data-look="senja"] :is(
+  .playable .choices img,
+  .mobile-game img,
+  .study-filmstrip button,
+  .study-filmstrip img
+) { border-radius: var(--r-sm); }
+html[data-look="senja"] :is(
+  .playable video,
+  .playable .game,
+  .catalogue-art,
+  .catalogue-player,
+  .event-flow,
+  .event-replay .delivery
+) { border-radius: var(--r-md); }
+html[data-look="senja"] :is(
+  .hero .storyboard button,
+  .rt-Card,
+  .case-study.rt-DialogContent
+) { border-radius: var(--r-lg); }
+@media (max-width: 640px) {
+  html[data-look="senja"] .hero .storyboard button { border-radius: var(--r-md); }
+}
+
+/* Match Radix solid controls and subtle panels to the palette. */
+html.light[data-look="senja"] .radix-themes {
+  --accent-9: var(--bunga-raya-700);
+  --accent-10: #8c173d;
+  --accent-11: var(--bunga-raya-700);
+  --accent-contrast: #fff;
+  --focus-8: var(--bunga-raya-700);
+}
+html.dark[data-look="senja"] .radix-themes {
+  --accent-9: var(--pelita-400);
+  --accent-10: #ffc75c;
+  --accent-11: var(--pelita-400);
+  --accent-contrast: var(--manggis-900);
+  --gray-2: #2a112d;
+  --gray-3: #381a3b;
+}
+html.light[data-look="senja"] .radix-themes {
+  --gray-2: #f5eadf;
+  --gray-3: #efe0d9;
+}

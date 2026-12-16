@@ -192,7 +192,7 @@ export function App() {
 
   if (PlayableHero && playable) {
     return (
-      <SiteTheme playableTheme={theme}>
+      <SiteTheme playableTheme={theme} look="senja">
         <main id="top" className="playable-page">
           <Suspense fallback={<p>Loading featured projects…</p>}>
             <PlayableHero

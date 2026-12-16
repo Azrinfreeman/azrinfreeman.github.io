@@ -1,5 +1,5 @@
 import { formatChapterTime, readProjectId, studyLocation } from '../portfolioRoutes';
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import {
   ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowTopRightIcon, ChevronRightIcon, EnvelopeClosedIcon,
   MobileIcon, CodeIcon, RocketIcon, FileTextIcon, MoonIcon, OpenInNewWindowIcon, PlayIcon, SpeakerModerateIcon,
@@ -16,11 +16,19 @@ import type { SkyMode } from '../hooks/useTheme';
 import { playUiSound, useUiSound } from '../hooks/useUiSound';
 import { LiveProjectDemo } from './LiveProjectDemo';
 import { BackendPlayground, type ReplayControls } from './BackendPlayground';
-import { PlayableBackground, PlayableContact } from './PlayableBackground';
+import { PlayableAbout, PlayableBackground, PlayableContact } from './PlayableBackground';
+import { HowIBuild, TestimonialsStack } from './PlayableProcess';
 import { PortfolioTour } from './PortfolioTour';
 import { PlayableCatalogue, type CatalogueProps } from './PlayableCatalogue';
 import { YardHorizon } from './YardHorizon';
+import { SectionMap } from './SectionMap';
+import { Songket } from './motifs/Songket';
+import { BackToTop } from './BackToTop';
+import { KampungCursor } from './KampungCursor';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useSectionTint } from '../hooks/useSectionTint';
 import './playableHero.css';
+import '../styles/senja.css';
 
 const storyIcons: Record<string, typeof RocketIcon> = { Games: RocketIcon, Apps: MobileIcon, Backend: CodeIcon };
 
@@ -118,6 +126,8 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
   const nav = useSectionNav();
   const kotaBharu = useKotaBharuTime();
   const { enabled: soundEnabled, toggleSound } = useUiSound();
+  useSectionTint();
+  useScrollReveal();
   const [wide, setWide] = useState(desktop.matches);
   const { session, start, leaveGame, applyFilter } = useDemoSession();
   const playing = session?.origin === 'hero';
@@ -152,6 +162,21 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
   const wauTimerRef = useRef<number | undefined>(undefined);
   const [tourOpen, setTourOpen] = useState(false);
   const [stop, setStop] = useState<KampungSection | null>(null);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.look = 'senja';
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.content = theme === 'dark' ? '#1d0b20' : '#fbf5e9';
+    }
+    return () => {
+      delete root.dataset.look;
+      if (themeColor) {
+        themeColor.content = root.classList.contains('dark') ? '#101211' : '#ffffff';
+      }
+    };
+  }, [theme]);
 
   function navigate(event: MouseEvent<HTMLAnchorElement>) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
@@ -410,7 +435,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
   return (
     <>
       <a href="#projects" className="skip-link" onClick={navigate}>Skip to projects</a>
-      <div className="playable portfolio-header" data-playing={Boolean(session)} data-sky={sky}>
+      <div className="playable portfolio-header glass" data-playing={Boolean(session)} data-sky={sky}>
         <header>
           <a className="identity" href="#top" onClick={navigate}>
             <img src="/media/azrin.webp" alt="" />{PROFILE.name}
@@ -418,7 +443,9 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
           <nav ref={nav} aria-label="Portfolio">
             <a href="#projects" onClick={navigate}>Work</a>
             <a href="#replay" onClick={navigate} className="lab-link">Backend lab</a>
+            <a href="#process" onClick={navigate}>Process</a>
             <a href="#experience" onClick={navigate}>Experience</a>
+            <a href="#about" onClick={navigate}>About</a>
             <a href="#contact" onClick={navigate}>Contact</a>
             {import.meta.env.DEV && (
               <button onClick={visitTour} aria-haspopup="dialog">
@@ -426,11 +453,12 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
               </button>
             )}
           </nav>
-          <button onClick={handleCycleSky} aria-label={skyLabel(sky)}>
+          <button className="glass" onClick={handleCycleSky} aria-label={skyLabel(sky)}>
             <SkyIcon sky={sky} />
           </button>
           <button
             type="button"
+            className="glass"
             onClick={toggleSound}
             aria-pressed={soundEnabled}
             aria-label="Interface sounds"
@@ -442,11 +470,12 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
           </a>
         </header>
       </div>
-      <section ref={heroSectionRef} className="playable hero" aria-label="Featured work" data-sky={sky}>
+      <section ref={heroSectionRef} className="playable hero" id="featured" tabIndex={-1} aria-label="Featured work" data-sky={sky}>
+        <Songket />
         <div className={playing ? 'feature expanded' : 'feature'}>
           {!playing && (
             <div ref={introRef} className="intro">
-              <h1>Game <em>&amp;</em> software developer<span>.</span></h1>
+              <h1><b>Game <em>&amp;</em> software</b> developer<span>.</span></h1>
               <p>I build Unity games for Malaysian schools, Flutter apps and Laravel APIs.</p>
               <small>
                 {kotaBharu ? (
@@ -463,7 +492,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
               </div>
             </div>
           )}
-          <section ref={showcaseRef} tabIndex={-1} aria-label="Project preview" className="showcase">
+          <section ref={showcaseRef} tabIndex={-1} aria-label="Project preview" className="showcase glass">
             <div
               className="choices"
               role="group"
@@ -691,13 +720,23 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
       {import.meta.env.DEV && (
         <PortfolioTour open={tourOpen} setOpen={setTourOpen} theme={theme} stop={stop} setStop={setStop} />
       )}
-      {catalogueView}
-      <div className="playable-lab">
-        <BackendPlayground guided replayRef={replay}
-          onReturn={isBackend ? returnToWalkthrough : undefined} />
+      <div className="senja-body">
+        <SectionMap onNavigate={navigate} />
+        <div className="senja-content">
+          {catalogueView}
+          <div className="playable-lab">
+            <BackendPlayground guided replayRef={replay}
+              onReturn={isBackend ? returnToWalkthrough : undefined} />
+          </div>
+          <HowIBuild />
+          <PlayableBackground onStudy={openStudy} />
+          <PlayableAbout />
+          <TestimonialsStack />
+        </div>
       </div>
-      <PlayableBackground onStudy={openStudy} />
       <PlayableContact paused={scenePaused} litHouses={housesCustomized ? litHouses : undefined} />
+      {!session && <BackToTop onNavigate={navigate} />}
+      <KampungCursor />
     </>
   );
 }
