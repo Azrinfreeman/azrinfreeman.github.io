@@ -17,7 +17,7 @@ import { playUiSound, useUiSound } from '../hooks/useUiSound';
 import { LiveProjectDemo } from './LiveProjectDemo';
 import { BackendPlayground, type ReplayControls } from './BackendPlayground';
 import { PlayableAbout, PlayableBackground, PlayableContact } from './PlayableBackground';
-import { HowIBuild, TestimonialsStack } from './PlayableProcess';
+import { HowIBuild, HowIWork } from './PlayableProcess';
 import { PortfolioTour } from './PortfolioTour';
 import { PlayableCatalogue, type CatalogueProps } from './PlayableCatalogue';
 import { YardHorizon } from './YardHorizon';
@@ -731,7 +731,7 @@ export default function PlayableHero({ theme, sky, cycleSky, ...catalogue }: Her
           <HowIBuild />
           <PlayableBackground onStudy={openStudy} />
           <PlayableAbout />
-          <TestimonialsStack />
+          <HowIWork />
         </div>
       </div>
       <PlayableContact paused={scenePaused} litHouses={housesCustomized ? litHouses : undefined} />

@@ -32,7 +32,7 @@ viewer keep the teal and sage system described under "Theme & Colour".
   the first one full width and the rest in two columns from 700 px. The archive keeps
   ruled rows inside one card. Filters are glass pill chips. This replaces the selected
   work row layout described under "Playable homepage".
-- **Process and Kind words** (`process.css`): How I build is four steps joined by the ijuk rope, vertical on mobile. Kind words is a stacked-paper carousel that renders only when `TESTIMONIALS` has approved quotes; drafts appear in dev only.
+- **How I build and How I work** (`process.css`): How I build is four steps joined by the ijuk rope, vertical on mobile. How I work is a stacked-paper carousel of first-person opinions from `OPINIONS`.
 - **Motion** (`motion.css`): elements that start below the screen fade in from a blur once (`useScrollReveal`); `KampungCursor` adds a dotted ring with LIHAT/BUKA labels for mouse users. Both are off under reduced motion, and the native cursor stays.
 - **Background** (`src/styles/background.css`): experience hangs on an ijuk rope with
   ketupat nodes, three columns where there is room. Skills are tiles that flood from the
